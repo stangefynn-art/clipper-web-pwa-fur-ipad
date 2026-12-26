@@ -28,9 +28,10 @@ Das Original wird nie komplett gelesen, sondern über `File.slice` stückweise.
 | @huggingface/transformers | 4.3.2 (Apache-2.0) | Whisper mit Wortzeiten, optional kleines Sprachmodell | WebGPU und WASM in einem Paket; WebLLM würde ein zweites Laufzeitsystem bedeuten |
 | @ffmpeg/ffmpeg + core | 0.13.0 (MIT / **GPL-2.0+**) | Notweg für exotische Formate | bindet Datei per WORKERFS ein, ohne sie zu laden |
 | @mediapipe/tasks-vision | 1.5.0 (Apache-2.0) | Gesichtserkennung | Modell (230 KB) liegt im Projekt |
-| @ricky0123/vad-web (nur Modelldatei) | siehe package.json | Silero-Spracherkennung (Pausen überspringen) | verhindert, dass Whisper bei Spielton Text erfindet |
+| Silero VAD v5 (Modelldatei, MIT) | public/models | Silero-Spracherkennung (Pausen überspringen) | verhindert, dass Whisper bei Spielton Text erfindet |
 | preact / @preact/signals | 11.3.0 / 2.12.0 | Oberfläche | klein |
 | fflate | 0.8.4 | ZIP | klein |
+| onnxruntime-web | 1.31.0-dev.20260914 (wie von transformers verlangt) | Laufzeit für Whisper und Silero | muss dieselbe Version sein |
 | @anthropic-ai/sdk | 1.25.0 | nur bei eigenem Key | `dangerouslyAllowBrowser` ist der dokumentierte Weg im Browser |
 | vite 8.4.6, typescript 7.1.2, vitest 5.1.2, @playwright/test 1.63.0 | | Bau und Tests | |
 
