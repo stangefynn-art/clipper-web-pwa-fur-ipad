@@ -1,0 +1,18 @@
+import type { Candidate, Clip, Rejected, Transcript, VideoRecord, Meta } from './types';
+import { FORMAT_VERSION, SCORE_KEYS } from './types';
+const KEYS: (keyof Candidate)[] = ['id', 'start', 'end', 'category', 'hook', 'punchline', 'punchline_t', 'standalone', 'standalone_reason', 'scores', 'score', 'reason', 'titles', 'hashtags', 'risks', 'meme_texts'];
+export const toCandidate = (c: Clip): Candidate => Object.fromEntries(KEYS.filter(k => c[k] !== undefined).map(k => [k, c[k]])) as unknown as Candidate;
+export const candidatesFile = (video: string, cs: Clip[]) => ({ version: FORMAT_VERSION, video, candidates: cs.filter(c => c.status !== 'aussortiert').map(toCandidate) });
+export const rejectedFile = (video: string, cs: Clip[]) => ({ version: FORMAT_VERSION, video, rejected: cs.filter(c => c.status === 'aussortiert').map(c => ({ ...toCandidate(c), rejected_reason: c.rejected_reason ?? '' })) as Rejected[] });
+/** selection.json: was ich geprüft und bearbeitet habe. */
+export const selectionFile = (video: string, cs: Clip[]) => ({ version: FORMAT_VERSION, video, selection: cs.filter(c => c.status === 'ja' || c.status === 'vielleicht' || c.status === 'nein').map(c => ({ id: c.id, decision: c.status, start: c.start, end: c.end, parts: c.parts, title: c.title, description: c.description, hashtags: c.tags, template: c.template, campaign_id: c.campaign_id, caption_words: c.caption_words, effects: c.effects, thumb: c.thumb ?? null, note: c.note ?? '' })) });
+export function metaFile(v: VideoRecord): Meta { return { version: FORMAT_VERSION, name: v.name, size: v.size, duration: v.duration, width: v.width, height: v.height, fps: v.fps, video_codec: v.video_codec, audio_codec: v.audio_codec, range: v.range, created_at: v.created_at, ...(v.source_url ? { source_url: v.source_url } : {}), ...(v.campaign_id ? { campaign_id: v.campaign_id } : {}) }; }
+export function readCandidates(o: any): (Candidate & { rejected_reason?: string })[] {
+  const a = Array.isArray(o) ? o : o?.candidates ?? o?.rejected; if (!Array.isArray(a)) throw new Error('Das ist keine gültige candidates.json.');
+  return a.filter((c: any) => isFinite(c?.start) && isFinite(c?.end) && c.end > c.start).map((c: any, i: number) => ({ id: String(c.id ?? 'imp' + i), start: +c.start, end: +c.end, category: String(c.category ?? 'Sonstiges'), hook: String(c.hook ?? ''), punchline: String(c.punchline ?? ''), punchline_t: isFinite(c.punchline_t) ? +c.punchline_t : +c.end, standalone: c.standalone !== false, standalone_reason: String(c.standalone_reason ?? ''), scores: Object.fromEntries(SCORE_KEYS.map(k => [k, Number(c.scores?.[k]) || 5])) as Candidate['scores'], score: Number(c.score) || 5, reason: String(c.reason ?? ''), titles: (c.titles ?? []).map(String), hashtags: (c.hashtags ?? []).map(String), risks: (c.risks ?? []).map(String), ...(c.rejected_reason ? { rejected_reason: String(c.rejected_reason) } : {}) }));
+}
+/** Erkennt eine eingelesene JSON-Datei am Inhalt, nicht am Namen. */
+export function sniffJson(o: any): 'transcript' | 'signals' | 'candidates' | 'chat' | 'sicherung' | 'meta' | null {
+  if (!o || typeof o !== 'object') return null; if (o.clipper_backup) return 'sicherung'; if (Array.isArray(o.segments)) return 'transcript'; if (Array.isArray(o.loudness_db)) return 'signals'; if (Array.isArray(o.candidates) || Array.isArray(o.rejected)) return 'candidates'; if (Array.isArray(o.comments)) return 'chat'; if (Array.isArray(o) && o[0] && ('content_offset_seconds' in o[0])) return 'chat'; if (o.range && o.name) return 'meta'; return null;
+}
+export const describeTranscript = (t: Transcript) => `${t.segments.length} Abschnitte, ${t.segments.reduce((a, s) => a + s.words.length, 0)} Wörter`;
