@@ -14,6 +14,14 @@ Macht auf dem iPad oder iPhone aus langen Streams kurze Clips für TikTok und Yo
 
 Empfohlen ist iPadOS 26 oder neuer, denn erst dort gibt es WebGPU und das direkte Lesen und Schreiben von Ton. Mindestens nötig ist Safari 16.4.
 
+## Einmalig: Veröffentlichung einschalten
+
+GitHub Pages ist bei kostenlosen Konten nur für öffentliche Repositories verfügbar.
+
+1. **Settings → General → Danger Zone → Change visibility → Public** (oder GitHub Pro nutzen).
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. **Actions → Testen und veröffentlichen → Run workflow.**
+
 ## Ablauf
 
 1. **Video wählen.** Aus Dateien oder Fotos, oder aus einer anderen App hineinziehen. Wähle den Abschnitt, der untersucht werden soll.

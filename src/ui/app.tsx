@@ -1,24 +1,21 @@
 import { signal } from '@preact/signals';
-import { lazy, Suspense } from 'preact/compat';
 import { settings, saveSettings } from '../data/db';
 import { Overlays, Page, route } from './kit';
 import { Home } from './home';
 import { VideoPage } from './video';
 import { SearchPage } from './search';
 import { ReviewPage } from './review';
+// Alle Seiten sind fest eingebunden: Nachladen spart kaum etwas, und WebKit holt eine beim Netzabriss verpasste Datei auch nach dem Neuladen nicht mehr.
+import { ClipPage } from './clip';
+import { DonePage } from './done';
+import { AccountsPage as Accounts, PostPage } from './accounts';
+import { CampaignsPage as Campaigns, CampaignPage as CampaignEdit } from './campaigns';
+import { MorePage as More } from './more';
+import { SelfTest } from './selftest';
 import { renderState } from '../media/render';
 import { progress } from '../media/analyze';
 import { autoState } from '../brain/brain';
 import { useState } from 'preact/hooks';
-
-const ClipPage = lazy(() => import('./clip').then(m => ({ default: m.ClipPage })));
-const DonePage = lazy(() => import('./done').then(m => ({ default: m.DonePage })));
-const Accounts = lazy(() => import('./accounts').then(m => ({ default: m.AccountsPage })));
-const PostPage = lazy(() => import('./accounts').then(m => ({ default: m.PostPage })));
-const Campaigns = lazy(() => import('./campaigns').then(m => ({ default: m.CampaignsPage })));
-const CampaignEdit = lazy(() => import('./campaigns').then(m => ({ default: m.CampaignPage })));
-const More = lazy(() => import('./more').then(m => ({ default: m.MorePage })));
-const SelfTest = lazy(() => import('./selftest').then(m => ({ default: m.SelfTest })));
 
 const waiting = signal<ServiceWorker | null>(null);
 (window as any).__update = (w: ServiceWorker) => { waiting.value = w; };
@@ -29,7 +26,7 @@ export function App() {
   const [, a, b] = route.value.split('?')[0]!.split('/');
   const page = !a ? <Home /> : a === 'video' ? <VideoPage id={b!} key={b} /> : a === 'suche' ? <SearchPage id={b!} key={b} /> : a === 'pruefen' ? <ReviewPage id={b} key={b} /> : a === 'clip' ? <ClipPage id={b!} key={b} /> : a === 'fertig' ? <DonePage /> : a === 'konten' ? <Accounts /> : a === 'posten' ? <PostPage id={b!} key={b} /> : a === 'kampagnen' ? <Campaigns /> : a === 'kampagne' ? <CampaignEdit id={b!} key={b} /> : a === 'mehr' ? <More sub={b} /> : a === 'selbsttest' ? <SelfTest /> : <Page title="Nicht gefunden"><p>Diese Seite gibt es nicht. <a href="#/">Zur Startseite</a></p></Page>;
   return <>
-    <Suspense fallback={<main><p class="mute">Einen Moment …</p></main>}>{page}</Suspense>
+    {page}
     {waiting.value && !busy() && <div class="toast row nowrap" style="z-index:50"><span class="grow">Eine neue Version ist da.</span><button class="sm" onClick={() => { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); waiting.value?.postMessage('skipWaiting'); waiting.value = null; }}>Aktualisieren</button></div>}
     <Overlays />
   </>;
