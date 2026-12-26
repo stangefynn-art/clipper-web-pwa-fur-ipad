@@ -42,14 +42,14 @@ export async function saveBench(b: Bench): Promise<void> { bench.value = b; awai
 export interface WhisperModel { id: string; label: string; hint: string; gpu: number; wasm: number }
 /** Größen in MB, am 26.12.2026 bei Hugging Face abgelesen (gpu: Encoder fp32 + Decoder q4, wasm: beide 8 Bit). */
 export const MODELS: WhisperModel[] = [
-  { id: 'onnx-community/whisper-tiny_timestamped', label: 'Klein', hint: 'schnell, macht mehr Fehler', gpu: 120, wasm: 41 },
+  { id: 'onnx-community/whisper-tiny_timestamped', label: 'Klein', hint: 'macht viele Fehler, nur für ältere Geräte', gpu: 120, wasm: 41 },
   { id: 'onnx-community/whisper-base_timestamped', label: 'Mittel', hint: 'guter Kompromiss', gpu: 206, wasm: 77 },
   { id: 'onnx-community/whisper-small_timestamped', label: 'Genau', hint: 'beste Texte, braucht ein neueres iPad', gpu: 586, wasm: 249 },
 ];
 export interface WhisperPlan { model: WhisperModel; device: 'webgpu' | 'wasm'; dtype: any; asyncify: boolean; threads: number; mb: number }
-export function whisperPlan(c: Caps, b: Bench | null = bench.value): WhisperPlan {
+export function whisperPlan(c: Caps): WhisperPlan {
   const s = settings.value, device = s.device === 'wasm' || !c.webgpu ? 'wasm' : 'webgpu';
-  const auto = device === 'webgpu' ? 1 : b?.whisper_x && b.whisper_x > 6 ? 1 : 0, model = MODELS.find(m => m.id === s.model) ?? MODELS[auto]!;
+  const model = MODELS.find(m => m.id === s.model) ?? MODELS[1]!; // „Mittel“: versteht Deutsch viel besser als „Klein“ und ist kaum langsamer
   // Safari vor 26 verträgt die Asyncify-Variante nicht; ohne WebGPU ist sie auch unnötig.
   return { model, device, dtype: device === 'webgpu' ? { encoder_model: 'fp32', decoder_model_merged: 'q4' } : 'q8', asyncify: c.webgpu, threads: c.sab ? Math.min(4, Math.max(1, c.cores - 2)) : 1, mb: device === 'webgpu' ? model.gpu : model.wasm };
 }
@@ -63,7 +63,7 @@ export const routeLabel: Record<Route, string> = { webcodecs: 'Schnell (Video-Ch
 /** Geschätzte Sekunden für `sec` Sekunden Video. */
 export function estimate(kind: 'analyse' | 'render', sec: number, c: Caps, b: Bench | null = bench.value): number {
   if (kind === 'render') { const r = renderRoute(c); return r === 'webcodecs' ? sec / (b?.render_x ?? 1.5) + 4 : r === 'recorder' ? sec + 5 : sec * 40; }
-  const p = whisperPlan(c, b), rel = [1, 0.55, 0.2][MODELS.indexOf(p.model)]!, base = [1, 0.55, 0.2][Math.max(0, MODELS.findIndex(m => m.id === b?.whisper_model))]!;
+  const p = whisperPlan(c), rel = [1, 0.7, 0.25][MODELS.indexOf(p.model)]!, base = [1, 0.7, 0.25][Math.max(0, MODELS.findIndex(m => m.id === b?.whisper_model))]!;
   const x = b?.whisper_x ? b.whisper_x * rel / base : (p.device === 'webgpu' ? 14 : 3) * rel; return sec / x + sec / (b?.audio_x ?? 60) + (settings.value.cool_down ? sec / x * 0.08 : 0);
 }
 let lock: any = null, want = 0;

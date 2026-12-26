@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test';
+import { FIX, pick, start, toReview, watch, withSrt } from './helpers';
+const db = (page: any, t: string) => page.evaluate(async (t: string) => { const d: IDBDatabase = await new Promise(r => { const q = indexedDB.open('clipper', 1); q.onsuccess = () => r(q.result); }); const l = await new Promise<any[]>(r => { const q = d.transaction(t).objectStore(t).getAll(); q.onsuccess = () => r(q.result); }); d.close(); return JSON.parse(JSON.stringify(l)); }, t);
+
+test('Einführung und Startseite', async ({ page }) => {
+  const err = watch(page); await page.goto('/'); for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Weiter' }).click(); await page.getByRole('button', { name: 'Gerät prüfen und loslegen' }).click(); await expect(page.getByText('Was dein Gerät kann')).toBeVisible(); await page.getByRole('link', { name: 'Zur Startseite' }).click(); await expect(page.getByText('Aus Dateien oder Fotos')).toBeVisible(); expect(err).toEqual([]);
+});
+test('Alle Seiten: keine Fehler, nichts ragt über den Rand, Knöpfe haben Namen', async ({ page }) => {
+  const err = watch(page); await start(page);
+  for (const h of ['/', '/fertig', '/konten', '/kampagnen', '/mehr', '/mehr/suche', '/mehr/aussehen', '/mehr/beispiele', '/mehr/musik', '/mehr/sprache', '/mehr/sicherung', '/mehr/speicher', '/mehr/hinweise', '/selbsttest', '/gibtsnicht']) {
+    await page.goto('/#' + h); await expect(page.locator('main')).not.toContainText('Einen Moment'); await page.waitForTimeout(150);
+    const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, noname: [...document.querySelectorAll('button,a,input,select,textarea')].filter(e => { const x = e as HTMLInputElement; return !(x.textContent?.trim() || x.getAttribute('aria-label') || x.labels?.length || x.closest('label')); }).map(e => e.outerHTML.slice(0, 120)), small: [...document.querySelectorAll('button,.btn')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height < 43.5; }).map(e => e.textContent) }));
+    expect(r.over, h).toBeLessThanOrEqual(0); expect(r.noname, h).toEqual([]); expect(r.small, h).toEqual([]);
+  }
+  expect(err).toEqual([]);
+});
+test('Links: YouTube wird erklärt, Befehl und Kampagne', async ({ page }) => {
+  await start(page); await page.getByText('Ich habe einen Link').click(); await page.getByLabel('Link', { exact: true }).fill('https://www.youtube.com/watch?v=dQw4w9WgXcQ'); await page.getByRole('button', { name: 'Prüfen', exact: true }).click(); await expect(page.getByText(/nicht selbst laden/)).toBeVisible();
+  await page.getByLabel(/^Von/).fill('1:05:00'); await page.getByLabel('Bis').fill('1:20:00'); await page.getByLabel('Bis').blur(); await expect(page.locator('dialog pre')).toContainText('yt-dlp'); await expect(page.locator('dialog pre')).toContainText('1:05:00'); await page.getByLabel(/Link in einer Kampagne/).selectOption('neu'); await page.getByRole('button', { name: 'Link speichern' }).click(); await expect.poll(async () => (await db(page, 'campaigns'))[0]?.source_links[0]).toContain('youtube.com');
+});
+test('Brücke lehnt Unsinn ab und behält den Fortschritt', async ({ page }) => {
+  await start(page); await pick(page); await withSrt(page); await page.getByRole('button', { name: 'Beste Clips finden' }).click(); await page.getByRole('button', { name: 'Von Hand einfügen' }).click();
+  await page.getByLabel('Antwort von Claude').fill('Gerne! Hier sind ein paar Ideen.'); await page.getByRole('button', { name: 'Antwort übernehmen' }).click(); await expect(page.getByText(/nur gültiges JSON/)).toBeVisible();
+  await page.getByLabel('Antwort von Claude').fill('{"candidates":[{"start":9000,"end":9040,"hook":"x","punchline":"y","scores":{}}]}'); await page.getByRole('button', { name: 'Antwort übernehmen' }).click(); await expect(page.getByRole('alert')).toBeVisible(); await expect(page.getByText('0 fertig')).toBeVisible();
+});
+test('Prüfen mit Wischen, Bearbeiten, Sicherung und Rückholen', async ({ page, browserName }, info) => {
+  const err = watch(page); await start(page); await pick(page); await withSrt(page); await toReview(page);
+  const box = (await page.locator('.swipe .stage').boundingBox())!; await page.mouse.move(box.x + box.width / 2, box.y + 60); await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 80, box.y + 60, { steps: 4 }); await page.mouse.move(box.x + box.width / 2 + 170, box.y + 62, { steps: 4 }); if (info.project.name !== 'webkit-iphone') await page.screenshot({ path: `test-results/wischen-${info.project.name}.png` }); await page.mouse.up(); await expect(page.getByText('Alles geprüft')).toBeVisible();
+  await page.getByRole('button', { name: 'Rückgängig' }).click(); await page.getByRole('button', { name: 'Anpassen' }).click(); await expect(page.getByRole('tab', { name: 'Schnitt' })).toBeVisible(); const a = (await db(page, 'clips'))[0];
+  await page.getByRole('button', { name: '+0,1' }).first().click(); await expect.poll(async () => (await db(page, 'clips'))[0].start).toBeCloseTo(a.start + 0.1, 1);
+  await page.locator('.words button.in').nth(5).click(); await expect.poll(async () => (await db(page, 'clips'))[0].start).toBeGreaterThan(a.start + 0.5);
+  await page.getByRole('slider', { name: 'Ende des Clips' }).focus(); await page.keyboard.press('ArrowLeft'); await expect.poll(async () => (await db(page, 'clips'))[0].end).toBeLessThan(a.end);
+  await page.getByRole('tab', { name: 'Texte' }).click(); await page.getByLabel(/^Titel/).fill('Neuer Titel'); await page.getByLabel(/^Titel/).blur(); await page.getByLabel(/Untertitel verbessern/).fill('Das hier ist jetzt ganz anders'); await page.getByLabel(/Untertitel verbessern/).blur(); await expect.poll(async () => (await db(page, 'clips'))[0].caption_words?.length).toBe(6);
+  await page.getByRole('tab', { name: 'Bild' }).click(); await page.getByLabel('Aufteilung').selectOption('facecam_oben_gameplay_unten'); await expect(page.getByLabel(/Bereich Kamera/)).toBeVisible();
+  await page.getByRole('tab', { name: 'Extras' }).click(); await page.getByText('Stimme verändern').click(); await page.getByText('Standbild beim Höhepunkt').click(); await expect.poll(async () => { const c = (await db(page, 'clips'))[0]; return [c.effects.voice.on, c.effects.freeze.on, c.template]; }).toEqual([true, true, 'facecam_oben_gameplay_unten']);
+  await page.waitForTimeout(400); await page.screenshot({ path: `test-results/bearbeiten-${info.project.name}.png` }); for (const n of ['Stimme verändern', 'Standbild beim Höhepunkt']) await expect(page.getByRole('switch', { name: n })).toBeChecked(); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  // Sicherung: enthält alles, aber nie den API-Key
+  await page.evaluate(async () => { const d: IDBDatabase = await new Promise(r => { const q = indexedDB.open('clipper', 1); q.onsuccess = () => r(q.result); }); await new Promise<void>(r => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put({ id: 'api_key', value: 'sk-ant-GEHEIM' }); t.oncomplete = () => r(); }); d.close(); });
+  await page.goto('/#/mehr/sicherung'); await page.getByRole('button', { name: 'Sicherung vorbereiten' }).click(); const dl = page.waitForEvent('download'); await page.getByRole('button', { name: 'In Dateien sichern' }).click(); const f = await (await dl).path(); const { readFileSync } = await import('node:fs'), { unzipSync, strFromU8 } = await import('fflate'), z = unzipSync(new Uint8Array(readFileSync(f))), names = Object.keys(z); for (const n of ['transcript.json', 'transcript.srt', 'candidates.json', 'selection.json', 'meta.json']) expect(names.some(k => k.endsWith(n)), n).toBe(true); expect(Object.values(z).map(x => strFromU8(x)).join('')).not.toContain('GEHEIM');
+  await page.goto('/#/'); await page.getByRole('button', { name: /aus der Liste entfernen/ }).click(); await page.getByRole('button', { name: 'Entfernen', exact: true }).last().click(); await expect.poll(async () => (await db(page, 'clips')).length).toBe(0);
+  await page.goto('/#/mehr/sicherung'); await page.locator('input[type=file]').setInputFiles({ name: 's.zip', mimeType: 'application/zip', buffer: readFileSync(f) }); await page.getByRole('button', { name: 'Einlesen' }).click(); await expect.poll(async () => (await db(page, 'clips'))[0]?.title).toBe('Neuer Titel'); void browserName; void FIX; expect(err).toEqual([]);
+});
+test('Kampagne aus Text, Regeln und Reihenfolge', async ({ page }) => {
+  await start(page, '#/kampagnen'); await page.getByLabel('Text der Kampagne').fill('Kampagne: Super Creator Clips\n$2 per 1000 views\nBudget: $500\nTikTok only\nPflicht: #supercreator\nmindestens 15 Sekunden\nDeadline: 2027-03-01'); await page.getByRole('button', { name: 'Schnell ohne Claude' }).click(); await expect(page.getByRole('heading', { name: 'Angaben' })).toBeVisible(); const c = (await db(page, 'campaigns'))[0]; expect(c.pay_per_1000).toBe(2); expect(c.required_tags).toContain('#supercreator'); await expect(page.getByText(/Kein Nachweis über Auszahlungen/)).toBeVisible();
+});

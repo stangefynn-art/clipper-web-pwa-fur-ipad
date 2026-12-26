@@ -1,0 +1,51 @@
+import { signal } from '@preact/signals';
+import type { QcItem } from '../core/types';
+import { fmtBytes, fmtDuration } from '../core/time';
+import { defaultEffects } from '../core/defaults';
+import { DEFAULT_REGIONS } from '../core/layout';
+import type { Plan } from '../core/compose';
+import { settings } from '../data/db';
+import { removeFile, readFile } from '../data/files';
+import { awake, bench, caps, detect, estimate, renderRoute, routeLabel, saveBench, whisperPlan, type Bench, type Caps } from '../media/capabilities';
+import { loadWhisper, modelCached } from '../media/analyze';
+import { getPcm, lastRoute } from '../media/audio';
+import { asset, media, render, whisper } from '../media/remotes';
+import { act, ask, Bar, copy, Note, Page, Pill } from './kit';
+
+type Row = [string, QcItem['level'], string];
+const ok = (b: boolean, yes: string, no: string, lvl: QcItem['level'] = 'warnung'): [QcItem['level'], string] => [b ? 'gut' : lvl, b ? yes : no];
+export function rows(c: Caps): Row[] {
+  const free = c.quota - c.usage, r = renderRoute(c); return [
+    ['Videos erstellen', ...(r === 'webcodecs' ? ['gut', 'Schneller Weg über den Video-Chip'] : r ? ['warnung', `Es geht, aber nur ${r === 'recorder' ? 'in Echtzeit' : 'langsam und für kurze Clips'}`] : ['fehler', 'Geht auf diesem Gerät nicht']) as [any, string]],
+    ['Video lesen (H.264)', ...ok(c.h264_decode, 'Geht schnell', 'Nur über den langsamen Notweg')], ['Video lesen (HEVC, iPhone-Aufnahmen)', ...ok(c.hevc_decode, 'Geht', 'HEVC-Videos bitte als „Maximale Kompatibilität“ aufnehmen oder umwandeln')], ['Video schreiben (H.264)', ...ok(c.h264_encode, 'Geht', 'Es wird ein Ersatzweg benutzt')],
+    ['Ton lesen', ...ok(c.audio_decoder, 'Direkt', 'Über einen Ersatzweg, funktioniert auch', 'gut')], ['Ton schreiben', ...ok(c.audio_encoder, 'Direkt', 'Über ein eingebautes Ersatzprogramm, funktioniert auch', 'gut')],
+    ['Aufnahme in Echtzeit (Ersatzweg)', ...ok(!!c.recorder && /mp4/.test(c.recorder), `Geht (${c.recorder})`, c.recorder ? `Nur als ${c.recorder}` : 'Nicht vorhanden')],
+    ['Grafikchip für KI (WebGPU)', ...ok(c.webgpu, `Vorhanden${c.gpu_name ? ` (${c.gpu_name})` : ''}`, 'Nicht vorhanden, der Prozessor übernimmt (langsamer)')], ['Mehrere Rechenkerne gleichzeitig', ...ok(c.sab, `Ja (${c.cores} Kerne)`, 'Noch nicht. Bitte die App einmal neu laden.')], ['Hintergrund-Arbeiter', ...ok(c.workers, 'Vorhanden', 'Fehlen, die App kann nicht arbeiten', 'fehler')], ['Zeichnen im Hintergrund', ...ok(c.offscreen, 'Geht', 'Geht nicht, Videos entstehen in Echtzeit')],
+    ['Speicher der App', ...ok(c.idb && c.opfs, 'Geht', c.idb ? 'Nur einfacher Speicher' : 'Geht nicht. Bist du im privaten Modus?', c.idb ? 'warnung' : 'fehler')], ['Freier Platz für die App', ...ok(free > 3e9, `etwa ${fmtBytes(free)}`, `nur etwa ${fmtBytes(free)}`, free > 5e8 ? 'warnung' : 'fehler')], ['Speicher vor Löschen geschützt', ...ok(c.persisted, 'Ja', c.standalone ? 'Nein, bitte regelmäßig sichern' : 'Noch nicht. Installiere die App auf dem Home-Bildschirm.')],
+    ['Videos teilen', ...ok(c.share_files, 'Das Teilen-Menü geht', 'Geht nicht, Videos werden stattdessen geladen')], ['Text kopieren', ...ok(c.clipboard_write, 'Geht', 'Bitte von Hand kopieren')], ['Text einfügen', ...ok(c.clipboard_read, 'Geht', 'Bitte von Hand einfügen')], ['Bildschirm anlassen', ...ok(c.wake_lock, 'Geht', 'Bitte die automatische Sperre in den Einstellungen ausschalten')],
+    ['Auf dem Home-Bildschirm installiert', ...ok(c.standalone, 'Ja', 'Nein. In Safari: Teilen → Zum Home-Bildschirm')], ['Bildschirm', 'gut', c.screen]];
+}
+const state = signal<{ p: number; t: string } | null>(null);
+export async function runBench(withModel: boolean): Promise<Bench> {
+  const c = caps.value ?? await detect(), b: Bench = { decode_x: null, audio_x: null, whisper_x: null, whisper_model: null, render_x: null, at: new Date().toISOString(), notes: [] }, step = async (p: number, t: string, f: () => Promise<void>) => { state.value = { p, t }; try { await f(); } catch (e: any) { console.warn(t, e); b.notes.push(`${t}: ${e.message}`); } }, time = async (f: () => Promise<any>) => { const t = performance.now(); await f(); return Math.max(0.001, (performance.now() - t) / 1000); };
+  await awake(async () => {
+    const resp = await fetch(asset('probe.mp4')); if (!resp.ok) throw new Error('Das Testvideo fehlt. Bitte die App neu laden.'); const f = new File([await resp.blob()], 'probe.mp4', { type: 'video/mp4' }); let pcm: Float32Array | null = null;
+    await step(0.05, 'Testvideo lesen', async () => { const im: (ImageBitmap | null)[] = []; b.decode_x = 10 / await time(async () => { im.push(...await media.call('stills', { file: f, times: Array.from({ length: 300 }, (_, i) => i / 30), width: 64 })); }); if (!im.some(Boolean)) { b.decode_x = null; throw new Error('Kein Bild gelesen'); } im.forEach(x => x?.close()); });
+    await step(0.3, 'Ton lesen', async () => { b.audio_x = 10 / await time(async () => { pcm = (await getPcm(f, 0, 0, 10, { rate: 16000, mono: true }))[0] ?? null; }); b.notes.push('Ton-Weg: ' + lastRoute); });
+    await step(0.45, '5 Sekunden Video erstellen', async () => { if (renderRoute(c) !== 'webcodecs') throw new Error('Schneller Weg nicht vorhanden, Videos entstehen über den Ersatzweg.'); const s = settings.value, plan: Plan = { variant: 'tiktok', W: 1080, H: 1920, fps: 30, bitrate: s.bitrate, edl: { parts: [{ s: 0, e: 5 }], duration: 5 }, src_w: 1280, src_h: 720, template: 'gameplay_mitte_unscharf', regions: DEFAULT_REGIONS, pages: [{ s: 0, e: 5, words: [{ w: 'Das', s: 0, e: 1 }, { w: 'ist', s: 1, e: 2 }, { w: 'ein', s: 2, e: 3 }, { w: 'Test', s: 3, e: 5 }] }], safe: s.safe.tiktok, style: s.caption, hook: null, meme: null, switches: defaultEffects().layout_switches, zooms: [], freeze: null, track: [] }, au = await getPcm(f, 0, 0, 5, { rate: 48000 }); b.render_x = 5 / await time(async () => { const r = await render.call('render', { file: f, plan, audio: au, rate: 48000, name: 'selbsttest.mp4' }); const o = r.blob ?? await readFile('selbsttest.mp4'); if (!o || o.size < 5000) throw new Error('Das Testergebnis ist leer'); }); await removeFile('selbsttest.mp4'); });
+    if (withModel && pcm) await step(0.65, 'Sprache erkennen', async () => { const pl = whisperPlan(c); await loadWhisper(pl, undefined, (l, t) => { state.value = { p: 0.65 + 0.2 * l / t, t: `Sprachmodell wird geladen: ${fmtBytes(l)}` }; }); state.value = { p: 0.88, t: 'Sprache erkennen' }; await whisper.call('transcribe', { pcm: pcm!.slice(0, 32000), offset: 0, language: 'german' }); let r: any; b.whisper_x = 10 / await time(async () => { r = await whisper.call('transcribe', { pcm: pcm!.slice(), offset: 0, language: 'german' }); }); b.whisper_model = pl.model.id; b.notes.push(`Erkannt (${pl.device === 'webgpu' ? 'Grafikchip' : 'Prozessor'}): ${r.words.map((w: any) => w.w).join(' ') || 'nichts'}`); });
+  }).finally(() => { state.value = null; whisper.stop(); });
+  await saveBench(b); return b;
+}
+const x = (n: number | null) => n == null ? 'nicht gemessen' : `${n.toFixed(1).replace('.', ',')}-fache Geschwindigkeit`;
+export function report(c: Caps, b: Bench | null): string { return ['Clipper Selbsttest ' + new Date().toLocaleString('de-DE'), 'Version ' + __APP_VERSION__, navigator.userAgent, '', ...rows(c).map(([n, l, t]) => `[${l === 'gut' ? 'OK' : l === 'warnung' ? 'ACHTUNG' : 'PROBLEM'}] ${n}: ${t}`), '', ...(b ? [`Video lesen: ${x(b.decode_x)}`, `Ton lesen: ${x(b.audio_x)}`, `Sprache erkennen: ${x(b.whisper_x)}${b.whisper_model ? ` (${b.whisper_model.split('/')[1]})` : ''}`, `Video erstellen: ${x(b.render_x)}`, `1 Stunde Stream untersuchen: etwa ${fmtDuration(estimate('analyse', 3600, c, b))}`, ...b.notes] : ['Tempo-Test noch nicht gelaufen']), '', 'Rohdaten: ' + JSON.stringify(c)].join('\n'); }
+export function SelfTest() {
+  const c = caps.value, b = bench.value, s = state.value;
+  const run = act(async () => { const cc = caps.value ?? await detect(), pl = whisperPlan(cc), have = await modelCached(pl), m = have || await ask('Spracherkennung mittesten?', `Dafür lädt die App einmalig etwa ${pl.mb} MB. Das Modell brauchst du später sowieso. Am besten im WLAN.`, `${pl.mb} MB laden`, { cancel: 'Ohne Sprache testen' }); await runBench(m); await detect(); });
+  return <Page title="Gerät prüfen" right={<button class="sm" onClick={act(detect)}>Neu prüfen</button>}>
+    {!c ? <p>Dein Gerät wird geprüft …</p> : <div class="two"><section class="card"><h2>Was dein Gerät kann</h2><div class="list">{rows(c).map(([n, l, t]) => <div key={n}><Pill level={l} /><span class="grow"><b>{n}</b><br /><span class="mute small" style="overflow-wrap:anywhere">{t}</span></span></div>)}</div></section>
+      <div class="col" style="gap:16px"><section class="card"><h2>Wie schnell ist es?</h2>{s ? <><Bar p={s.p} /><p>{s.t} …</p><p class="mute small">Bitte App offen lassen.</p></> : <button class="primary big" onClick={run}>{b ? 'Tempo noch einmal testen' : 'Tempo testen'}</button>}
+        {b && !s && <><div class="list">{([['Video lesen', b.decode_x], ['Ton lesen', b.audio_x], ['Sprache erkennen', b.whisper_x], ['Video erstellen', b.render_x]] as const).map(([l, v]) => <div key={l}><span class="grow">{l}</span><b class="num">{x(v)}</b></div>)}</div><Note><b>1 Stunde Stream untersuchen dauert etwa {fmtDuration(estimate('analyse', 3600, c, b))}</b>{b.whisper_x == null && <span class="small"> (grob geschätzt, Sprache wurde nicht getestet)</span>}<br /><span class="small">Ein Clip von 40 Sekunden: etwa {fmtDuration(estimate('render', 40, c, b))} pro Version. Weg: {renderRoute(c) ? routeLabel[renderRoute(c)!] : 'keiner'}. Wird das iPad warm, dauert es länger.</span></Note>{b.notes.filter(n => !/^(Ton-Weg|Erkannt)/.test(n)).map(n => <Note level="warnung" key={n}>{n}</Note>)}</>}</section>
+      <section class="card"><h2>Ergebnis schicken</h2><p class="mute">Kopiere das Ergebnis und schicke es an Claude, wenn etwas nicht klappt.</p><button onClick={() => copy(report(c, b), 'Ergebnis kopiert')}>Ergebnis kopieren</button><details><summary>Ergebnis ansehen</summary><pre class="note pre small" style="margin:0">{report(c, b)}</pre></details></section><a class="btn primary" href="#/">Zur Startseite</a></div></div>}
+  </Page>;
+}

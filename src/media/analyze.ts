@@ -2,7 +2,8 @@ import { signal } from '@preact/signals';
 import type { Signals, Transcript, VideoRecord, Word } from '../core/types';
 import { FORMAT_VERSION } from '../core/types';
 import { emptySignals, finishSignals, packRegions, secondFeatures, type Region } from '../core/signals';
-import { cleanWords, wordsToSegments, allWords } from '../core/transcript';
+import { allWords, cleanWords, wordsToSegments } from '../core/transcript';
+import { listen } from '../core/listen';
 import { chatSignal } from '../core/chat';
 import { get, patch, put, settings } from '../data/db';
 import { awake, caps, detect, whisperPlan, type WhisperPlan } from './capabilities';
@@ -46,7 +47,11 @@ async function work(v: VideoRecord, file: File, s: AbortSignal): Promise<void> {
     // Spricht jemand über die Stück-Grenze hinweg, beginnt das nächste Stück erst bei diesem Satz.
     let stop = end; const last = regions.at(-1); if (!imported && last && end < to && last.e > end - at - 0.4 && last.s > 20) { const cut = Math.floor(last.s); if (cut >= 20) { stop = at + cut; } }
     const use = regions.filter(r => at + r.s < stop).map(r => ({ s: r.s, e: Math.min(r.e, stop - at + 0.3) }));
-    if (!imported) for (const r of packRegions(use)) { const part = pcm.slice(Math.floor(r.s * RATE), Math.ceil(r.e * RATE)); if (part.length < RATE * 0.25) continue; const x = await whisper.call<{ words: Word[] }>('transcribe', { pcm: part, offset: at + r.s, language: v.language }, { transfer: [part.buffer], signal: s }); const ws = cleanWords(x.words, Math.max(at + r.s, tr.segments.at(-1)?.end ?? 0), at + r.e); tr.segments = [...tr.segments, ...wordsToSegments(ws, tr.segments.length)]; }
+    const hear = async (s1: number, e1: number, floor: number) => { const part = pcm.slice(Math.floor(s1 * RATE), Math.ceil(e1 * RATE)); if (part.length < RATE * 0.25) return []; const x = await whisper.call<{ words: Word[] }>('transcribe', { pcm: part, offset: at + s1, language: v.language }, { transfer: [part.buffer], signal: s }); return cleanWords(x.words, Math.max(at + s1, floor), at + e1); };
+    if (!imported) for (const r of packRegions(use)) {
+      const floor = tr.segments.at(-1)?.end ?? 0, ws = await listen({ s: at + r.s, e: at + r.e }, use.map(q => ({ s: at + q.s, e: at + q.e })), (x, y) => hear(x - at, y - at, floor));
+      tr.segments = [...tr.segments, ...wordsToSegments(ws, tr.segments.length)];
+    }
     const f = secondFeatures(pcm.subarray(0, Math.round((stop - at) * RATE)), RATE, regions); sig.loudness_db.push(...f.loudness_db); sig.laugh.push(...f.laugh); sig.speech.push(...f.speech); at = stop;
     await put('transcripts', tr); await put('signals', sig); await patch('videos', v.id, { analyzed_to: at }); work += performance.now() - w0;
     if (settings.value.cool_down && work > 20000) { await sleep(Math.min(6000, work * 0.08), s); work = 0; }

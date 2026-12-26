@@ -61,3 +61,11 @@ export function validateTranscript(o: any): Transcript {
   }
   return { version: 1, language: String(o.language ?? ''), duration: Number(o.duration) || segments.at(-1)?.end || 0, model: String(o.model ?? 'import'), source: String(o.source ?? ''), segments };
 }
+/** Sprachbereiche, zu denen Whisper keinen (oder kaum) Text geliefert hat. */
+export function missedRegions(words: Word[], regions: { s: number; e: number }[], minLen = 1.2): { s: number; e: number }[] {
+  return regions.filter(r => r.e - r.s >= minLen && words.reduce((a, w) => a + Math.max(0, Math.min(w.e, r.e) - Math.max(w.s, r.s)), 0) < (r.e - r.s) * 0.3);
+}
+/** Setzt nachträglich erkannte Wörter an der richtigen Stelle ein. */
+export function fillWords(words: Word[], extra: Word[]): Word[] {
+  if (!extra.length) return words; const a = extra[0]!.s, b = extra.at(-1)!.e; return [...words.filter(w => w.s < a - 0.01 && (w.s + w.e) / 2 < a), ...extra, ...words.filter(w => (w.s + w.e) / 2 > b)].map((w, i, l) => i + 1 < l.length && w.e > l[i + 1]!.s ? { ...w, e: Math.max(w.s + 0.02, l[i + 1]!.s) } : w);
+}

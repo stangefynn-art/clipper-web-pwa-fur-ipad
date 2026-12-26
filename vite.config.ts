@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 /** Schreibt nach dem Bau den Service Worker mit der genauen Dateiliste. */
@@ -13,6 +13,8 @@ function serviceWorker(): Plugin {
     closeBundle() {
       const files: string[] = [];
       const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(relative(out, p).replaceAll('\\', '/')); } };
+      // Vite legt die ONNX-Laufzeit doppelt ab; benutzt wird nur die Kopie unter vendor/ort.
+      for (const f of readdirSync(join(out, 'assets'))) if (/^ort-wasm.*\.wasm$/.test(f)) rmSync(join(out, 'assets', f));
       walk(out);
       const lock = createHash('sha1').update(readFileSync('package-lock.json')).digest('hex').slice(0, 8);
       // Große Teile (KI-Laufzeiten) werden erst bei Gebrauch gespeichert.

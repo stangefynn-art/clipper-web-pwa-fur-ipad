@@ -135,3 +135,22 @@ describe('Signale', () => {
   });
   it('Stücke ≤ 28 s', () => { const p = packRegions([{ s: 0, e: 70 }, { s: 71, e: 72 }, { s: 90, e: 95 }]); for (const r of p) expect(r.e - r.s).toBeLessThanOrEqual(28); expect(p.at(-1)).toEqual({ s: 90, e: 95 }); expect(p.reduce((a, r) => a + r.e - r.s, 0)).toBeGreaterThanOrEqual(76); });
 });
+
+describe('Lücken im Text', () => {
+  const W = (w: string, s: number, e: number) => ({ w, s, e });
+  it('findet Sprache ohne Text und setzt Nachgehörtes richtig ein', async () => {
+    const { missedRegions, fillWords } = await import('../../src/core/transcript');
+    const ws = [W('a', 0, 1), W('b', 1, 2), W('z', 10, 12)], gaps = missedRegions(ws, [{ s: 0, e: 2 }, { s: 4, e: 8 }, { s: 8.5, e: 9 }, { s: 10, e: 12 }]);
+    expect(gaps).toEqual([{ s: 4, e: 8 }]);
+    expect(fillWords(ws, [W('c', 4, 5), W('d', 5, 7)]).map(w => w.w).join('')).toBe('abcdz'); expect(fillWords(ws, [])).toBe(ws);
+  });
+});
+
+describe('Vollständig abhören', () => {
+  it('hört weiter, wenn das Modell nach dem ersten Satz aufhört', async () => {
+    const { listen } = await import('../../src/core/listen'), calls: number[] = [];
+    const ws = await listen({ s: 0, e: 20 }, [{ s: 0, e: 4 }, { s: 6, e: 10 }, { s: 12, e: 19 }], async s => { calls.push(s); return s < 1 ? [{ w: 'a', s: 0, e: 4 }] : s < 8 ? [{ w: 'b', s: 6, e: 10 }] : s < 15 ? [{ w: 'c', s: 12, e: 18.5 }] : []; });
+    expect(ws.map(w => w.w)).toEqual(['a', 'b', 'c']); expect(calls.length).toBe(3);
+  });
+  it('bleibt bei Stille oder ohne Fortschritt nicht hängen', async () => { const { listen } = await import('../../src/core/listen'); let n = 0; await listen({ s: 0, e: 20 }, [{ s: 0, e: 20 }], async () => { n++; return []; }); expect(n).toBeLessThan(4); n = 0; await listen({ s: 0, e: 20 }, [{ s: 0, e: 20 }], async s => { n++; return [{ w: 'x', s, e: s + 0.1 }]; }); expect(n).toBeLessThan(4); });
+});

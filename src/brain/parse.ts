@@ -13,13 +13,13 @@ export function extractJson(raw: string): any {
   const fence = [...t.matchAll(/```(?:json)?\s*\n?([\s\S]*?)```/gi)].map(m => m[1]!).filter(x => /[\[{]/.test(x)).sort((a, b) => b.length - a.length)[0];
   if (fence) t = fence;
   const i = t.search(/[\[{]/);
-  if (i < 0) throw new AnswerError('In der Antwort ist kein JSON. Bitte Claude bitten: „Antworte nur mit gültigem JSON.“');
+  if (i < 0) throw new AnswerError('Diese Antwort ist unbrauchbar. Bitte Claude bitten: nur gültiges JSON.');
   t = t.slice(i);
   const end = balancedEnd(t);
   if (end > 0) t = t.slice(0, end);
   const fixed = fixJson(t);
   for (const s of [t, fixed, closeTruncated(fixed)]) { try { return JSON.parse(s); } catch { /* nächster Versuch */ } }
-  throw new AnswerError('Die Antwort ist kein gültiges JSON. Bitte Claude bitten: „Bitte nur gültiges JSON, ohne weiteren Text.“');
+  throw new AnswerError('Die Antwort ist beschädigt oder unvollständig. Bitte Claude bitten: nur gültiges JSON.');
 }
 
 /** Besucht alle Zeichen außerhalb von Zeichenketten. */
