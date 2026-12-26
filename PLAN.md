@@ -54,6 +54,10 @@ Das Original wird nie komplett gelesen, sondern über `File.slice` stückweise.
 2. „Spielton leiser, solange jemand spricht“ geht nur, wenn die Aufnahme getrennte Tonspuren hat. Bei gemischtem Ton wird nur eigene Musik abgesenkt.
 3. Safe-Zonen sind nicht offiziell in Pixeln veröffentlicht. Es gelten vorsichtige Startwerte, einstellbar.
 4. Lacher-Erkennung ist eine Faustregel (Rhythmus der Lautstärke), kein KI-Modell.
+- Standard-Sprachmodell ist „Mittel“ (whisper-base): Das kleinste Modell machte im deutschen Testvideo deutlich mehr Fehler.
+- Whisper hört oft nach einem Satz auf. `src/core/listen.ts` setzt dort neu an und hört übersprungene Stellen nach.
+- Posten-Ablauf: erst Text kopieren, dann Video teilen. So liegt der Text schon bereit, wenn TikTok oder YouTube aufgeht.
+- Kann der Browser keine Dateien als Blob speichern (privater Modus), legt die App Rohdaten ab.
 
 ## Meilensteine
 M0 Gerüst/Selbsttest · M1 Import · M2 Analyse · M3 Gehirn · M4 Prüfen · M5 Rendern · M6 Effekte/Meme/Musik · M7 Kampagnen · M8 Konten/Posten · M9 Sicherung · M10 Abnahme

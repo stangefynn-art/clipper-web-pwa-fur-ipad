@@ -28,7 +28,7 @@ jobs:
       matrix:
         include:
           - { projekt: chromium, tests: 'ui fallback flow extras' }
-          - { projekt: webkit-ipad, tests: 'ui selftest' }
+          - { projekt: webkit-ipad, tests: 'ui selftest flow' }
           - { projekt: webkit-iphone, tests: ui }
     steps:
       - uses: actions/checkout@v7

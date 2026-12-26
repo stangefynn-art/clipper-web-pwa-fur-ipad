@@ -30,21 +30,28 @@ async function run<T>(t: Table, mode: IDBTransactionMode, f: (s: IDBObjectStore)
   }); };
   try { return await go(); } catch (e: any) { if (e?.name !== 'InvalidStateError') throw e; dbp = null; return go(); } // Safari trennt die Verbindung im Hintergrund
 }
+/** Safari im privaten Modus kann keine Blobs in IndexedDB ablegen. Dann werden sie als Rohdaten gespeichert und beim Lesen zurückverwandelt. */
+async function pack(v: any): Promise<any> { const o = { ...v }; for (const k in o) if (o[k] instanceof Blob) o[k] = { __raw: await o[k].arrayBuffer(), type: o[k].type }; return o; }
+function unpack<T>(v: T): T { if (v && typeof v === 'object') for (const k in v) { const x: any = v[k]; if (x?.__raw instanceof ArrayBuffer) (v as any)[k] = new Blob([x.__raw], { type: x.type }); } return v; }
+async function store(t: Table, vs: any[]): Promise<void> {
+  const save = (l: any[]) => run(t, 'readwrite', o => { for (const v of l) o.put(v); });
+  try { await save(vs); } catch (e: any) { if (/voll/.test(e?.message ?? '') || !vs.some(v => Object.values(v).some(x => x instanceof Blob))) throw e; await save(await Promise.all(vs.map(pack))); }
+}
 const live = new Map<Table, Signal<any[]>>();
 const loaded = new Map<Table, Promise<void>>();
 /** Reaktive Liste einer Tabelle (lädt beim ersten Zugriff). */
 export function table<T extends Table>(t: T): Signal<Tables[T][]> {
   let s = live.get(t);
-  if (!s) { s = signal<any[]>([]); live.set(t, s); loaded.set(t, run<any[]>(t, 'readonly', o => o.getAll()).then(v => { s!.value = v; })); }
+  if (!s) { s = signal<any[]>([]); live.set(t, s); loaded.set(t, run<any[]>(t, 'readonly', o => o.getAll()).then(v => { s!.value = v.map(unpack); })); }
   return s;
 }
 export const ready = (...ts: Table[]) => Promise.all(ts.map(t => { table(t); return loaded.get(t); }));
-export const get = <T extends Table>(t: T, id: string): Promise<Tables[T] | undefined> => run(t, 'readonly', o => o.get(id));
-export const all = <T extends Table>(t: T): Promise<Tables[T][]> => run(t, 'readonly', o => o.getAll());
+export const get = <T extends Table>(t: T, id: string): Promise<Tables[T] | undefined> => run<any>(t, 'readonly', o => o.get(id)).then(unpack);
+export const all = <T extends Table>(t: T): Promise<Tables[T][]> => run<any[]>(t, 'readonly', o => o.getAll()).then(l => l.map(unpack));
 export async function put<T extends Table>(t: T, ...vs: Tables[T][]): Promise<void> {
   if (!vs.length) return;
   const s = live.get(t); if (s) { await loaded.get(t); const m = new Map(s.value.map(v => [v.id, v])); for (const v of vs) m.set(v.id, v); s.value = [...m.values()]; }
-  await run(t, 'readwrite', o => { for (const v of vs) o.put(v); });
+  await store(t, vs);
 }
 export async function del(t: Table, ...ids: string[]): Promise<void> {
   const s = live.get(t); if (s) { await loaded.get(t); s.value = s.value.filter(v => !ids.includes(v.id)); }

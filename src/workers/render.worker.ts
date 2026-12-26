@@ -16,7 +16,7 @@ serve({
     const cv = new OffscreenCanvas(plan.W, plan.H), ctx = cv.getContext('2d', { alpha: false })!, out = new Output({ format: new Mp4OutputFormat({ fastStart: sync ? false : 'in-memory' }), target }), vs = new CanvasSource(cv, { codec: 'avc', bitrate: plan.bitrate * 1e6, keyFrameInterval: 2, latencyMode: 'quality' }), as = audio.length ? new AudioSampleSource({ codec: 'aac', bitrate: 160000 }) : null;
     out.addVideoTrack(vs, { frameRate: plan.fps }); if (as) out.addAudioTrack(as);
     try {
-      await out.start(); const frames = Math.max(1, Math.round(plan.edl.duration * plan.fps)), first = await v.getFirstTimestamp(); let box: Box | null = null, i = 0, aPos = 0; const block = rate; // 1 s Ton je Schritt
+      await out.start(); const frames = Math.max(1, Math.round(plan.edl.duration * plan.fps)), first = await v.getFirstTimestamp(); let box: Box | null = null, i = 0, aPos = 0; const block = 1024; // genau ein AAC-Paket: WebKit gibt sonst allen Paketen eines Blocks denselben Zeitstempel (Ton stottert)
       const pushAudio = async (until: number) => { while (as && aPos < audio[0]!.length && aPos / rate < until) { const n = Math.min(block, audio[0]!.length - aPos), d = new Float32Array(n * audio.length); audio.forEach((c, k) => d.set(c.subarray(aPos, aPos + n), k * n)); const s = new AudioSample({ data: d, format: 'f32-planar', numberOfChannels: audio.length, sampleRate: rate, timestamp: aPos / rate }); await as.add(s); s.close(); aPos += n; } };
       const times = function* () { for (let k = 0; k < frames; k++) yield Math.max(first, srcTimeAt(plan, (k + 0.5) / plan.fps)); };
       let have = false;
