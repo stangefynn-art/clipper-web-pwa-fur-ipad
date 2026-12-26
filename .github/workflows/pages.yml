@@ -1,0 +1,50 @@
+name: Testen und veröffentlichen
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist, include-hidden-files: true }
+      - uses: actions/upload-artifact@v7
+        with: { name: dist, path: dist, include-hidden-files: true, retention-days: 3 }
+  browser:
+    needs: bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { projekt: chromium, tests: 'ui fallback flow extras' }
+          - { projekt: webkit-ipad, tests: 'ui selftest' }
+          - { projekt: webkit-iphone, tests: ui }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng && scripts/testvideo.sh
+      - run: npx playwright install --with-deps chromium webkit
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - run: npx playwright test ${{ matrix.tests }} --project ${{ matrix.projekt }} --trace off --workers 2
+  veroeffentlichen:
+    needs: [bauen, browser]
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

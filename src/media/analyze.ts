@@ -29,7 +29,7 @@ export async function loadWhisper(p: WhisperPlan, s?: AbortSignal, on?: (l: numb
 export async function analyze(v: VideoRecord): Promise<void> {
   if (ac) throw new Error('Es läuft schon eine Analyse. Bitte warten oder abbrechen.'); const file = fileOf(v.id); if (!file) throw new Error('Bitte das Video zuerst wieder auswählen.'); if (!v.audio_tracks) throw new Error('Das Video hat keinen Ton. Ohne Sprache kann die App keine Clips finden.');
   ac = new AbortController(); const s = ac.signal; analysisError.value = null;
-  try { await awake(() => work(v, file, s)); } catch (e: any) { if (e.name !== 'AbortError') { analysisError.value = { video: v.id, text: e.message }; throw e; } } finally { ac = null; progress.value = null; }
+  try { await awake(() => work(v, file, s)); } catch (e: any) { if (e.name !== 'AbortError') analysisError.value = { video: v.id, text: e.message }; throw e; /* auch Abbruch weitergeben, sonst hielte die Seite es für fertig */ } finally { ac = null; progress.value = null; }
 }
 async function work(v: VideoRecord, file: File, s: AbortSignal): Promise<void> {
   const c = caps.value ?? await detect(), plan = whisperPlan(c), [from, to] = v.range, total = to - from, set = (p: Partial<Progress>) => { progress.value = { video: v.id, stage: 'text', done: 0, total, eta: null, text: '', ...progress.value, ...p }; };

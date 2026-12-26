@@ -12,11 +12,11 @@ test('Ganzer Weg: Video → Sprache zu Text (echtes Whisper) → Daten', async (
   expect(err).toEqual([]);
 });
 test('Brücke → Prüfen → Rendern → Qualität → Posten', async ({ page, browserName }) => {
-  test.setTimeout(300_000); // WebKit rechnet hier ohne Video-Chip
+  test.setTimeout(700_000); // WebKit rechnet hier ohne Video-Chip
   const err = watch(page); await start(page); await pick(page); await withSrt(page); await toReview(page);
   await expect(page.getByRole('heading', { name: 'Mein Chef hat meine Katze befördert' })).toBeVisible(); await page.keyboard.press('a'); await expect(page.getByText('Alles geprüft')).toBeVisible();
   await page.getByRole('button', { name: 'Videos erstellen' }).click(); await page.getByRole('button', { name: 'Alle erstellen' }).click();
-  await expect(page.getByRole('button', { name: 'TikTok ✓' })).toBeVisible({ timeout: 200_000 }); await expect(page.getByRole('button', { name: 'Shorts ✓' })).toBeVisible({ timeout: 200_000 });
+  await expect(page.getByRole('button', { name: 'TikTok ✓' })).toBeVisible({ timeout: 400_000 }); await expect(page.getByRole('button', { name: 'Shorts ✓' })).toBeVisible({ timeout: 400_000 });
   const rs = await page.evaluate(async () => { const db: IDBDatabase = await new Promise(r => { const q = indexedDB.open('clipper', 1); q.onsuccess = () => r(q.result); }); return new Promise<any[]>(r => { const q = db.transaction('renders').objectStore('renders').getAll(); q.onsuccess = () => r(q.result.map((x: any) => ({ ...x, sheet: !!x.sheet }))); }); });
   console.log(browserName, rs.map(r => `${r.variant} ${r.route} ${r.width}x${r.height} ${r.duration.toFixed(2)}s ${(r.bytes / 1e6).toFixed(1)}MB ${r.qc.map((q: any) => q.key + '=' + q.level + (q.level === 'gut' ? '' : '(' + q.text + ')')).join(' ')}`).join('\n'));
   for (const r of rs) { expect(r.width).toBe(1080); expect(r.height).toBe(1920); expect(r.qc.filter((q: any) => q.level === 'fehler')).toEqual([]); }
