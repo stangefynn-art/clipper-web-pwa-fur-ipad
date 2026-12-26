@@ -28,6 +28,16 @@ Unter **Konten** verteilst du Clips auf deine Konten. Der Schnellablauf führt d
 
 **Bitte die App offen lassen**, solange sie arbeitet. iPadOS hält Apps im Hintergrund an. Der Fortschritt ist nach jeder Minute Video gesichert.
 
+## Widget für Home- und Sperrbildschirm
+
+`widget/clipper-widget.js` ist ein eigenes Widget für die kostenlose App **Scriptable**. Es zeigt die nächste Aktion, die Checkliste pro Video, Post-Zeiten und Fristen und schickt Mitteilungen. Es postet nie selbst und nutzt kein Internet.
+
+1. [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) laden, **+** tippen, den ganzen Inhalt der Datei einfügen, das Skript `Clipper-Widget` nennen.
+2. Mit ▶ starten, Mitteilungen erlauben, Videos und Konten anlegen.
+3. Home-Bildschirm lange drücken → Bearbeiten → Widget hinzufügen → Scriptable. Dann das Widget lange drücken → Widget bearbeiten → Script: `Clipper-Widget`.
+
+Ein Tipp auf einen Schritt hakt ihn ab, öffnet dabei aber kurz Scriptable. Das Widget führt eine eigene Liste, es liest die Daten der Clipper-App noch nicht. Getestet ist es mit einer Nachbildung von Scriptable (`tests/unit/widget.test.ts`), nicht auf einem echten Gerät.
+
 ## Was nicht geht und was stattdessen
 
 | Geht nicht | Grund | Ersatz |

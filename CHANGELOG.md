@@ -1,5 +1,9 @@
 # Änderungen
 
+## Unveröffentlicht
+
+- Widget für Home- und Sperrbildschirm (App Scriptable): nächste Aktion, Checkliste pro Video, Post-Zeiten, Fristen, Mitteilungen, Sicherung
+
 ## 1.0.0 – 2026-12-26
 
 Erste Version.
