@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.1.1 – 2026-12-26
+
+- Behoben: In der installierten App startete die Spracherkennung nicht („Importing a module script failed“). Der nötige Programmteil ist jetzt fest eingebaut und wird nicht mehr nachgeladen.
+
 ## 1.1.0 – 2026-12-26
 
 - Direkte Knöpfe „An TikTok“ und „An YouTube“ an jedem fertigen Clip, mit kopiertem Text und der richtigen Version

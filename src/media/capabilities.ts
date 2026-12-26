@@ -46,12 +46,11 @@ export const MODELS: WhisperModel[] = [
   { id: 'onnx-community/whisper-base_timestamped', label: 'Mittel', hint: 'guter Kompromiss', gpu: 206, wasm: 77 },
   { id: 'onnx-community/whisper-small_timestamped', label: 'Genau', hint: 'beste Texte, braucht ein neueres iPad', gpu: 586, wasm: 249 },
 ];
-export interface WhisperPlan { model: WhisperModel; device: 'webgpu' | 'wasm'; dtype: any; asyncify: boolean; threads: number; mb: number }
+export interface WhisperPlan { model: WhisperModel; device: 'webgpu' | 'wasm'; dtype: any; threads: number; mb: number }
 export function whisperPlan(c: Caps): WhisperPlan {
   const s = settings.value, device = s.device === 'wasm' || !c.webgpu ? 'wasm' : 'webgpu';
   const model = MODELS.find(m => m.id === s.model) ?? MODELS[1]!; // „Mittel“: versteht Deutsch viel besser als „Klein“ und ist kaum langsamer
-  // Safari vor 26 verträgt die Asyncify-Variante nicht; ohne WebGPU ist sie auch unnötig.
-  return { model, device, dtype: device === 'webgpu' ? { encoder_model: 'fp32', decoder_model_merged: 'q4' } : 'q8', asyncify: c.webgpu, threads: c.sab ? Math.min(4, Math.max(1, c.cores - 2)) : 1, mb: device === 'webgpu' ? model.gpu : model.wasm };
+  return { model, device, dtype: device === 'webgpu' ? { encoder_model: 'fp32', decoder_model_merged: 'q4' } : 'q8', threads: c.sab ? Math.min(4, Math.max(1, c.cores - 2)) : 1, mb: device === 'webgpu' ? model.gpu : model.wasm };
 }
 export type Route = 'webcodecs' | 'recorder' | 'ffmpeg';
 export function renderRoute(c: Caps, videoDecodable = true): Route | null {

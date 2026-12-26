@@ -1,10 +1,11 @@
-import { env, pipeline, TextStreamer, type TextGenerationPipeline } from '@huggingface/transformers';
+import { pipeline, TextStreamer, type TextGenerationPipeline } from '@huggingface/transformers';
 import { serve } from '../media/rpc';
+import { setupOrt } from './ort';
 let pipe: TextGenerationPipeline | null = null, name = '';
 serve({
   async load({ base, model }, { progress }) {
     if (pipe && name === model) return true;
-    const w = env.backends.onnx.wasm as any; w.wasmPaths = { mjs: `${base}vendor/ort/ort-wasm-simd-threaded.asyncify.mjs`, wasm: `${base}vendor/ort/ort-wasm-simd-threaded.asyncify.wasm` }; w.proxy = false; env.allowLocalModels = false;
+    await setupOrt(base, 'webgpu', 1);
     const f = new Map<string, [number, number]>();
     pipe = await pipeline('text-generation', model, { device: 'webgpu', dtype: 'q4f16', progress_callback: (p: any) => { if (p.status === 'progress' && p.total) { f.set(p.file, [p.loaded, p.total]); let a = 0, b = 0; for (const [l, t] of f.values()) { a += l; b += t; } progress({ loaded: a, total: b }); } } }) as TextGenerationPipeline; name = model; return true;
   },

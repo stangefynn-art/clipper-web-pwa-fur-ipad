@@ -20,10 +20,10 @@ const CHUNK = 60, RATE = 16000;
 const sleep = (ms: number, s: AbortSignal) => new Promise<void>((r, j) => { const t = setTimeout(r, ms); s.addEventListener('abort', () => { clearTimeout(t); j(new DOMException('Abgebrochen', 'AbortError')); }, { once: true }); });
 export async function modelCached(p: WhisperPlan): Promise<boolean> { try { const c = await caches.open('transformers-cache'); return (await c.keys()).some(k => k.url.includes(p.model.id + '/') && k.url.includes(p.device === 'webgpu' ? 'encoder_model.onnx' : 'encoder_model_quantized.onnx')); } catch { return false; } }
 export async function loadWhisper(p: WhisperPlan, s?: AbortSignal, on?: (l: number, t: number) => void): Promise<void> {
-  const base = asset(''); try { await whisper.call('load', { base, model: p.model.id, device: p.device, dtype: p.dtype, asyncify: p.asyncify, threads: p.threads }, { signal: s, onProgress: x => on?.(x.loaded, x.total) }); }
+  const base = asset(''); try { await whisper.call('load', { base, model: p.model.id, device: p.device, dtype: p.dtype, threads: p.threads }, { signal: s, onProgress: x => on?.(x.loaded, x.total) }); }
   catch (e: any) { if (e.name === 'AbortError') { whisper.stop(); throw e; } if (p.device === 'webgpu') { // Grafikchip macht nicht mit → Prozessor
       console.warn('WebGPU', e); whisper.stop(); Object.assign(p, { device: 'wasm', dtype: 'q8', mb: p.model.wasm }); return loadWhisper(p, s, on); }
-    if (/fetch|network|load failed/i.test(e.message)) throw new Error('Das Sprachmodell konnte nicht geladen werden. Bitte die Internetverbindung prüfen und noch einmal starten.'); throw e; }
+    if (/fetch|network|load failed/i.test(e.message)) throw new Error('Das Sprachmodell konnte nicht geladen werden. Bitte die Internetverbindung prüfen und noch einmal starten.'); if (/backend|wasm|module script/i.test(e.message)) throw new Error(`Die Spracherkennung konnte nicht starten. Schließe die App ganz, öffne sie neu und versuche es noch einmal. Hilft das nicht, schick mir diesen Text: ${e.message}`); throw e; }
 }
 /** Hauptablauf: Ton in 60-Sekunden-Stücken → Sprache finden → Text → Signale. Nach jedem Stück wird gespeichert. */
 export async function analyze(v: VideoRecord): Promise<void> {
@@ -43,7 +43,7 @@ async function work(v: VideoRecord, file: File, s: AbortSignal): Promise<void> {
     if (s.aborted) throw new DOMException('Abgebrochen', 'AbortError');
     const end = Math.min(to, at + CHUNK), sp = (performance.now() - t0) / 1000; set({ stage: 'text', done: at - from, mb: undefined, eta: at > at0 ? sp / (at - at0) * (to - at) : null, text: imported ? 'Lautstärke wird gemessen' : 'Sprache wird zu Text' }); const w0 = performance.now();
     const [pcm] = await getPcm(file, track, at, end, { rate: RATE, mono: true, signal: s }); if (!pcm) throw new Error('Der Ton konnte nicht gelesen werden.');
-    const { regions } = await whisper.call<{ regions: Region[] }>('vad', { base: asset(''), pcm, asyncify: plan.asyncify, threads: plan.threads }, { signal: s });
+    const { regions } = await whisper.call<{ regions: Region[] }>('vad', { base: asset(''), pcm, device: plan.device, threads: plan.threads }, { signal: s });
     // Spricht jemand über die Stück-Grenze hinweg, beginnt das nächste Stück erst bei diesem Satz.
     let stop = end; const last = regions.at(-1); if (!imported && last && end < to && last.e > end - at - 0.4 && last.s > 20) { const cut = Math.floor(last.s); if (cut >= 20) { stop = at + cut; } }
     const use = regions.filter(r => at + r.s < stop).map(r => ({ s: r.s, e: Math.min(r.e, stop - at + 0.3) }));
