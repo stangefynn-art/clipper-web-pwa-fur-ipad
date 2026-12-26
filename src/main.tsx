@@ -17,7 +17,7 @@ async function sw() {
 }
 (async () => {
   const root = document.getElementById('app')!;
-  try { await loadSettings(); await ready('videos', 'clips', 'renders', 'campaigns', 'accounts', 'queue', 'posted', 'performance', 'examples', 'music'); } catch (e: any) { root.textContent = String(e.message ?? e); return; }
+  try { await loadSettings(); await ready('videos', 'clips', 'renders', 'campaigns', 'accounts', 'queue', 'posted', 'performance', 'examples', 'folders', 'music'); } catch (e: any) { root.textContent = String(e.message ?? e); return; }
   effect(() => { const t = settings.value.theme; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t; });
   render(<App />, root); void detect(); void loadBench(); void sw(); void navigator.storage?.persist?.().catch(() => {});
 })();

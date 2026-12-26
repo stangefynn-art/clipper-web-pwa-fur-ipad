@@ -11,10 +11,10 @@ import { clipFromCandidate } from '../core/defaults';
 import { all, get, loadSettings, patch, put, saveSettings, settings, table, type Table } from './db';
 
 /** Was in die Sicherung kommt. Bewusst nicht: API-Key (kv), große Videos, Dateizugriffe. */
-export const BACKUP: Table[] = ['videos', 'transcripts', 'signals', 'chat', 'clips', 'campaigns', 'accounts', 'queue', 'posted', 'performance', 'examples', 'brain'];
+export const BACKUP: Table[] = ['videos', 'transcripts', 'signals', 'chat', 'clips', 'campaigns', 'accounts', 'queue', 'posted', 'performance', 'examples', 'folders', 'brain'];
 export async function makeBackup(): Promise<Blob> {
   const files: Record<string, Uint8Array> = {}, j = (n: string, o: any) => { files[n] = strToU8(JSON.stringify(o, null, 1)); }; const data: any = { clipper_backup: FORMAT_VERSION, created_at: new Date().toISOString(), tables: {} }; for (const t of BACKUP) data.tables[t] = await all(t); data.tables.settings = [settings.value];
-  j('sicherung.json', data); const pick = (t: any) => data.tables[t]; j('campaigns.json', { version: 1, campaigns: pick('campaigns') }); j('posted.json', { version: 1, posted: pick('posted') }); j('performance.json', { version: 1, performance: pick('performance') }); j('accounts.json', { version: 1, accounts: pick('accounts') }); j('examples.json', { version: 1, examples: pick('examples') });
+  j('sicherung.json', data); const pick = (t: any) => data.tables[t]; j('campaigns.json', { version: 1, campaigns: pick('campaigns') }); j('posted.json', { version: 1, posted: pick('posted') }); j('performance.json', { version: 1, performance: pick('performance') }); j('accounts.json', { version: 1, accounts: pick('accounts') }); j('examples.json', { version: 1, examples: pick('examples') }); j('folders.json', { version: 1, folders: pick('folders') });
   for (const v of pick('videos')) { const d = 'videos/' + safe(v.name) + '_' + v.id + '/'; for (const [n, o] of Object.entries(await videoFiles(v.id))) files[d + n] = strToU8(o); }
   return new Blob([zipSync(files, { level: 6 }) as any], { type: 'application/zip' });
 }

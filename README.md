@@ -30,7 +30,10 @@ GitHub Pages ist bei kostenlosen Konten nur für öffentliche Repositories verf�
    - Die Antwort in Claude kopieren, zurückkommen, **Antwort einfügen** tippen. iOS fragt dabei nach „Einsetzen“.
    - Für jeden Block wiederholen. Zum Schluss folgt eine Endrunde. Der Stand bleibt gespeichert.
 3. **Prüfen.** Nach rechts wischen: nehmen. Nach links: weg. Nach oben: vielleicht. Mit Tastatur: A, R, V, Leertaste, Pfeile.
-4. **Fertig und Teilen.** Je eine Version für TikTok und Shorts, mit automatischer Prüfung. „Video sichern“ im Teilen-Menü legt das Video in Fotos ab.
+4. **Fertig und Teilen.** Je eine Version für TikTok und Shorts, mit automatischer Prüfung. „Sichern“ und dann „Video sichern“ legt das Video in Fotos ab.
+   - **An TikTok / An YouTube:** kopiert den Text und öffnet das Teilen-Menü gleich mit der passenden Version. Dort wählst du die App. iOS erlaubt nicht, sie vorzuwählen. Ins Protokoll kommt der Clip erst, wenn du „Ja, gepostet“ tippst.
+   - **Einordnen:** in Ordner legen und für Kanäle vormerken, auch mehrere Clips auf einmal. Vorgemerkte Clips stehen in der Warteschlange des Kontos.
+   - **Finden:** nach Ordner, Stand, Kanal, Favoriten oder Suchwort filtern.
 
 Unter **Konten** verteilst du Clips auf deine Konten. Der Schnellablauf führt durch Text kopieren, Video teilen und Bestätigen. Auf „Posten“ tippst immer du.
 
@@ -58,7 +61,7 @@ Entwickelt wurde ohne iPad. Getestet ist die App in Chromium und in WebKit für 
 - [ ] Dasselbe mit einem Video aus **Fotos** (iOS erstellt dabei evtl. erst eine Kopie)
 - [ ] Claude-Brücke: Kopieren und Einfügen klappt mit der Claude-App
 - [ ] Einen Clip erstellen: Ton und Lippen passen zusammen, Untertitel sitzen richtig
-- [ ] Teilen: TikTok und YouTube erscheinen im Menü, „Video sichern“ legt es in Fotos ab
+- [ ] „An TikTok“ und „An YouTube“: Das Menü geht auf, die App erscheint darin, der Text lässt sich dort einfügen, „Video sichern“ legt es in Fotos ab
 - [ ] App mitten in der Analyse schließen, öffnen, Datei wählen, **Weitermachen**
 - [ ] Flugmodus: Die App startet und erstellt einen Clip
 - [ ] Sicherung in Dateien ablegen und zurückholen

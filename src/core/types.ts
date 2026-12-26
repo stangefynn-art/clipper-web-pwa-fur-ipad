@@ -45,6 +45,7 @@ export interface Clip extends Candidate {
   video_id: string; status: ClipStatus; rejected_reason?: string; parts: Part[] | null;
   title: string; description: string; tags: string[]; caption_words: Word[] | null; captions_on: boolean;
   template: TemplateId | null; campaign_id: string | null; effects: ClipEffects;
+  folder_id?: string | null; star?: boolean;
   thumb?: 'up' | 'down'; note?: string; created_at: string; ai_failed?: boolean;
 }
 
@@ -66,6 +67,7 @@ export interface Campaign {
   source_links: string[]; deadline: string | null; payout_proof: string; voice_effects: 'erlaubt' | 'verboten'; music: 'erlaubt' | 'verboten';
   profanity: 'unveraendert' | 'untertitel' | 'stumm'; notes: string; unclear: string[]; raw: string; prepayment: boolean; asks_credentials: boolean; checked_rules: Record<string, boolean>;
 }
+export interface Folder { id: string; name: string; color: string; order: number }
 export interface Account { id: string; name: string; platform: Platform; handle: string; color: string; order: number }
 export interface QueueItem { id: string; account_id: string; clip_id: string; when: string | null; text_variant: number; campaign_id: string | null; order: number }
 export interface Posted { id: string; clip_id: string; platform: Platform; account_id: string; account: string; campaign_id: string | null; date: string; title: string; duplicate_confirmed?: boolean }

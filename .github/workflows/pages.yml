@@ -27,10 +27,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { projekt: chromium, tests: 'ui fallback flow extras' }
-          - { projekt: webkit-ipad, tests: 'ui selftest' }
+          - { projekt: chromium, tests: 'ui library fallback flow extras' }
+          - { projekt: webkit-ipad, tests: 'ui library selftest' }
           - { projekt: webkit-ipad, tests: flow } # eigener Rechner: Rendern ohne Video-Chip lastet ihn aus
-          - { projekt: webkit-iphone, tests: ui }
+          - { projekt: webkit-iphone, tests: 'ui library' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

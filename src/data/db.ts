@@ -1,17 +1,17 @@
 import { signal, type Signal } from '@preact/signals';
-import type { Account, Campaign, Clip, Example, MusicFile, Performance, Posted, QueueItem, RenderRecord, Settings, Signals, Transcript, VideoRecord } from '../core/types';
+import type { Account, Campaign, Clip, Example, Folder, MusicFile, Performance, Posted, QueueItem, RenderRecord, Settings, Signals, Transcript, VideoRecord } from '../core/types';
 import { DEFAULT_SETTINGS } from '../core/defaults';
 
 /** Alle dauerhaften Daten. Jeder Eintrag hat eine `id`. */
 export interface Tables {
   settings: Settings; videos: VideoRecord; transcripts: Transcript & { id: string }; signals: Signals & { id: string }; chat: { id: string; times: number[] };
   clips: Clip; renders: RenderRecord; campaigns: Campaign; accounts: Account; queue: QueueItem; posted: Posted; performance: Performance;
-  examples: Example; music: MusicFile; brain: BrainJob; kv: { id: string; value: any }; handles: { id: string; handle: any }; blobs: { id: string; blob: Blob };
+  examples: Example; folders: Folder; music: MusicFile; brain: BrainJob; kv: { id: string; value: any }; handles: { id: string; handle: any }; blobs: { id: string; blob: Blob };
 }
 export interface BrainJob { id: string; blocks: { index: number; start: number; end: number; answer: Clip['id'][] | null; problems: string[] }[]; found: import('../core/types').Candidate[]; stage: 'suche' | 'finale' | 'fertig'; hash: string }
 export type Table = keyof Tables;
-const TABLES: Table[] = ['settings', 'videos', 'transcripts', 'signals', 'chat', 'clips', 'renders', 'campaigns', 'accounts', 'queue', 'posted', 'performance', 'examples', 'music', 'brain', 'kv', 'handles', 'blobs'];
-const NAME = 'clipper', VERSION = 1;
+const TABLES: Table[] = ['settings', 'videos', 'transcripts', 'signals', 'chat', 'clips', 'renders', 'campaigns', 'accounts', 'queue', 'posted', 'performance', 'examples', 'folders', 'music', 'brain', 'kv', 'handles', 'blobs'];
+const NAME = 'clipper', VERSION = 2;
 
 let dbp: Promise<IDBDatabase> | null = null;
 function open(): Promise<IDBDatabase> {

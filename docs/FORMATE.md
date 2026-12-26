@@ -12,7 +12,7 @@ Die Formate wurden hier festgelegt, weil in diesem Repository keine Vorlage des 
 | `candidates.json` | `version, source, candidates[…]`: Start, Ende, Kategorie, Hook, Pointe mit Zeit, `standalone`, Einzelnoten, Gesamtnote, Begründung, Titel, Hashtags, Risiken |
 | `rejected.json` | wie `candidates.json`, dazu `rejected_reason` |
 | `selection.json` | angenommene Clips mit Schnittteilen, Texten und Effekten |
-| `campaigns.json`, `posted.json`, `performance.json`, `accounts.json`, `examples.json` | jeweils `{version, <name>: […]}` |
+| `campaigns.json`, `posted.json`, `performance.json`, `accounts.json`, `examples.json`, `folders.json` | jeweils `{version, <name>: […]}` |
 | `sicherung.json` | alles zusammen, zum Zurückholen in dieser App |
 
 Den genauen Typ jedes Feldes zeigt `src/core/types.ts`. Der API-Key ist in keiner Datei enthalten.

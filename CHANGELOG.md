@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.1.0 – 2026-12-26
+
+- Direkte Knöpfe „An TikTok“ und „An YouTube“ an jedem fertigen Clip, mit kopiertem Text und der richtigen Version
+- Ordner, Favoriten, Suche und Filter; Clips für Kanäle vormerken, einzeln oder mehrere zugleich
+- Fertige Videos werden erst beim Tippen geladen, das spart Speicher
+
 ## 1.0.0 – 2026-12-26
 
 Erste Version.

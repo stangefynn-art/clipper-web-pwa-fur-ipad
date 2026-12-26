@@ -49,3 +49,7 @@ dialog{border:0;border-radius:22px;padding:20px;max-width:min(94vw,640px);width:
 details>summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer;gap:8px}details>summary::before{content:"▸";color:var(--mute)}details[open]>summary::before{content:"▾"}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Ordner und Kanäle */
+.fields.lib{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.chips{flex-wrap:wrap}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button.ghost[aria-pressed=true]{background:transparent;color:var(--acc)}.send{color:#fff;border:1px solid var(--line)}.send.tiktok{background:#111}.send.youtube{background:#b80f0a}

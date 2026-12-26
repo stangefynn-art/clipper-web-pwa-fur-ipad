@@ -1,0 +1,10 @@
+import { expect, test } from 'vitest';
+import { clipState, DEFAULT_FILTER as D, filterClips, folderOf, NO_FOLDER, variantFor } from '../../src/core/library';
+const c = (id: string, o: any = {}) => ({ id, title: 'Titel ' + id, description: '', tags: [], score: 8, created_at: '2026-01-0' + id, ...o });
+const fs = [{ id: 'o1', name: 'Lustig', color: '#111111', order: 0 }], cs = [c('1', { folder_id: 'o1', tags: ['#Katze'] }), c('2', { star: true, score: 9.5 }), c('3', { folder_id: 'weg' }), c('4')];
+const d = { renders: [{ clip_id: '1', variant: 'tiktok' as const }, { clip_id: '2', variant: 'tiktok' as const }, { clip_id: '3', variant: 'tiktok' as const }], queue: [{ clip_id: '2', account_id: 'a' }, { clip_id: '3', account_id: 'b' }], posted: [{ clip_id: '3', account_id: 'a' }] };
+const ids = (p: any) => filterClips(cs, { ...D, ...p }, fs, d).map(x => x.id);
+test('Stand eines Clips: gepostet geht vor vorgemerkt', () => { expect(cs.map(x => clipState(x.id, d))).toEqual(['fertig', 'vorgemerkt', 'gepostet', 'offen']); });
+test('Ordner: gelöschter Ordner lässt keinen Clip verschwinden', () => { expect(folderOf(cs[2]!, fs)).toBeNull(); expect(ids({ folder: 'o1' })).toEqual(['1']); expect(ids({ folder: NO_FOLDER })).toEqual(['4', '3', '2']); });
+test('Filter nach Stand, Kanal, Favorit, Suche und Reihenfolge', () => { expect(ids({ state: 'ungepostet' })).toEqual(['4', '2', '1']); expect(ids({ state: 'fertig' })).toEqual(['1']); expect(ids({ account: 'a' })).toEqual(['3', '2']); expect(ids({ star: true })).toEqual(['2']); expect(ids({ text: 'KATZE titel' })).toEqual(['1']); expect(ids({ sort: 'note' })[0]).toBe('2'); expect(ids({ sort: 'titel' })).toEqual(['1', '2', '3', '4']); });
+test('Plattform bekommt ihre eigene Version', () => { expect(variantFor('youtube', 'tiktok')).toBe('youtube'); expect(variantFor('tiktok', 'meme')).toBe('meme'); });
