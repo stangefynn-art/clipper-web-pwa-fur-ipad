@@ -1,0 +1,20 @@
+{
+  "name": "Clipper – Kurzclips aus Streams",
+  "short_name": "Clipper",
+  "description": "Macht auf dem Gerät aus langen Videos die besten Kurzclips.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./index.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101418",
+  "theme_color": "#101418",
+  "categories": ["photo", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": { "action": "./index.html", "method": "GET", "params": { "title": "titel", "text": "text", "url": "link" } }
+}

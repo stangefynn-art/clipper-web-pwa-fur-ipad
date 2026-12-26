@@ -1,0 +1,36 @@
+{
+  "name": "clipper-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@ffmpeg/core": "0.13.0",
+    "@ffmpeg/ffmpeg": "0.13.0",
+    "@huggingface/transformers": "4.3.2",
+    "@mediabunny/aac-encoder": "1.66.8",
+    "@mediapipe/tasks-vision": "1.5.0",
+    "@preact/signals": "2.12.0",
+    "fflate": "0.8.4",
+    "mediabunny": "1.66.8",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@preact/preset-vite": "2.10.6",
+    "@ricky0123/vad-web": "0.0.31",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "npm run vendor && vite",
+    "build": "npm run vendor && tsc && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  }
+}
