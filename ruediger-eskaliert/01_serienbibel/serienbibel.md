@@ -1,5 +1,7 @@
 # Rüdiger eskaliert: Serienbibel
 
+> **Hinweis:** Die Folgenliste (Kapitel 4), das Rüdometer und Rüdiger als Sprecher sind überholt. Es gilt der [Staffelplan](staffelplan.md).
+
 **In einem Satz:** Rüdiger, 56, erledigt winzige Alltagsaufgaben so gründlich, dass das Universum Schaden nimmt, und meldet diesen danach ordnungsgemäß der Versicherung.
 
 **Der eigene Dreh:** Jede Folge ist eine Schadensmeldung. Rüdiger erzählt selbst und untertreibt grob, während das Bild die Wahrheit zeigt. Er sagt: "Ich habe die Tonne dann leicht angeschoben." Man sieht: Die Tonne verlässt die Atmosphäre.
