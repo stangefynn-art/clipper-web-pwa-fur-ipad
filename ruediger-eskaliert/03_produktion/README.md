@@ -1,20 +1,19 @@
 # Produktion
 
-## Folge 1
+Alle Folgen sind 59,9 Sekunden lang, geschnitten auf 126,95 Schläge pro Minute. Zeile n im Text gehört zur Einstellung n im Schnitt.
 
-Die gedrehte Fassung ist 60 Sekunden lang und schneller als das Drehbuch (70 Sekunden). Alle Schnitte liegen auf einem Raster von 126,95 Schlägen pro Minute. Die Reihenfolge und die Gags sind unverändert.
+| Schritt | Datei |
+|---|---|
+| Figuren und Kulissen | `blender/bausteine.py`, `blender/szenen.py`, `blender/werkzeug.py` |
+| Szenen einer Folge | `blender/folge_NN.py` |
+| Startzeiten für den Sprecher | `python plan.py <Folge>` schreibt `ton/sprecher/folge_NN.txt` |
+| Testbilder | `python testbilder.py <Folge> <Ordner>` |
+| Ton mischen | `python ton/ton_serie.py <Folge> <Stimmordner oder -> <Musik oder -> <aus.wav> <untertitel.json>` |
+| Untertitel und Anzeigen | `python einblendungen_serie.py <Folge> <untertitel.json oder -> <Ordner>` |
+| Alles zusammen am PC | `../START_HIER.bat` |
 
-1. `blender/folge_01.py` rendert die Bilder: `python blender/folge_01.py bilder 1920 12 1 alle`
-2. `ton/ton_folge_01.py` mischt Stimmen, Geräusche und auf Wunsch Musik und schreibt die Untertitelzeiten
-3. `einblendungen.py` zeichnet Stempel, Zollstock und Untertitel
-4. `zusammensetzen.sh` baut daraus das fertige Video
+Der Ton für den PC gehört nach `../ton/folge_NN.wav` und `../ton/folge_NN.json`.
 
-Bereits gerenderte Bilder werden übersprungen. Nach einem Abbruch einfach denselben Befehl noch einmal starten.
+Fertige Bilder werden beim Rendern übersprungen, nach einem Abbruch also einfach neu starten. **Wenn eine Szene geändert wurde, ihre alten Bilder vorher aus `ausgabe/folge_NN/bilder` löschen.**
 
-## Programme
-
-Python 3.13 mit `bpy`, `numpy`, `pillow`, `pyworld`, `setuptools<81` und `piper-tts`, dazu `ffmpeg`.
-
-## Sprecherzeilen
-
-Die Texte stehen in `ton/sprecher.txt` im Format `Name|Text|Stimme|Länge` und werden mit Piper erzeugt.
+Programme: Python 3.13 und die Pakete aus `../pc/pakete.txt`. Die Skripte `ton_folge_01.py`, `erzaehler*.py`, `sprecher*` und `zusammensetzen.sh` stammen aus älteren Fassungen.

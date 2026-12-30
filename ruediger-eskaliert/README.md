@@ -4,15 +4,15 @@ Deutschsprachiger 3D-Kurzvideo-Kanal (9:16, 60-75 Sekunden). Dieser Ordner ist u
 
 ## Stand
 
-| Schritt | Ordner | Status |
+| Was | Wo | Status |
 |---|---|---|
 | Referenzanalyse | `00_analyse/` | freigegeben |
-| Phase 1: Serienbibel | `01_serienbibel/` | freigegeben |
-| Phase 2: Drehbücher | `02_drehbuecher/` | freigegeben |
-| Phase 3: Produktion | `03_produktion/` | läuft: Folge 1 wird mit klarerer Handlung und neuer Stimme überarbeitet |
-| Kanal: Bilder, Texte, Anleitung | `04_kanal/` | fertig zur Durchsicht |
-
-Ordner entstehen erst, wenn die jeweilige Phase beginnt.
+| Serienbibel, Staffelplan, Erzählstil | `01_serienbibel/` | Staffelplan zur Durchsicht |
+| Erzähltexte und Szenenpläne, Folgen 1 bis 30 | `02_drehbuecher/texte/alle_folgen.md` | zur Durchsicht |
+| Szenen, Folgen 1 bis 5 | `03_produktion/blender/folge_01.py` bis `folge_05.py` | gebaut, zur Durchsicht |
+| Rendern am PC | `START_HIER.bat`, `pc/ANLEITUNG.md` | auf Windows noch nicht getestet |
+| Kanaltexte und Bilder | `04_kanal/` | zur Durchsicht |
+| Offen | Erzählerstimme und Rüdigers Satz | Aufnahme fehlt |
 
 ## Regeln
 
@@ -21,14 +21,8 @@ Ordner entstehen erst, wenn die jeweilige Phase beginnt.
 - Sounds und Musik nur mit freier Lizenz, jede Quelle wird notiert.
 - Nach jeder Phase folgt eine Freigabe.
 
-## Drehbücher ändern
+## Texte ändern
 
-Text in `02_drehbuecher/daten/folge_XX.txt` bearbeiten, dann `python3 02_drehbuecher/bauen.py` ausführen. Das erzeugt die lesbaren Tabellen (`.md`) und die Daten für die Produktion (`.json`) neu.
+Text in `02_drehbuecher/texte/*.txt` bearbeiten (Zeile: `Text|Bild`, `R` steht für "Das ham wa gleich."), dann `python 02_drehbuecher/texte/bauen.py`. Das prüft die Stilregeln und schreibt `alle_folgen.md` neu.
 
-## Standbilder rendern
-
-Braucht Python 3.13 und `pip install bpy`, keine separate Blender-Installation:
-
-    python 03_produktion/blender/standbilder.py ganz bild.png 1920 32
-
-Motive: `ganz`, `gesicht`, `knopf`. Figuren und Kulissen stehen in `03_produktion/blender/bausteine.py`. Lizenzen stehen in `03_produktion/quellen.md`.
+Die älteren Tabellen `02_drehbuecher/folge_01.md` bis `folge_03.md` zeigen die erste Fassung mit Weltall und gelten nicht mehr.

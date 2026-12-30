@@ -14,17 +14,17 @@ Nimm auf allen drei Plattformen denselben Namen und sichere ihn dir am selben Ta
 
 **TikTok** (höchstens 80 Zeichen)
 
-> Kleine Aufgabe. Knappe Frist. Universum versichert. Noch. 🗑️ Di + Fr
+> Kleine Aufgabe. Knappe Frist. Deutschland zittert. 🗑️ Di + Fr
 
 **Instagram** (höchstens 150 Zeichen)
 
 > Rüdiger, 56. Kleine Aufgabe, knappe Frist.
-> Das Universum ist versichert. Noch.
+> Deutschland zittert. „Das ham wa gleich.“
 > 🗑️ Neue Schadensmeldung: Di + Fr
 
 **YouTube, Kanalbeschreibung**
 
-> Rüdiger, 56, hat jede Folge eine winzige Aufgabe und viel zu wenig Zeit. Müll rausbringen. Brötchen holen. Rasen mähen. Er erledigt das. Danach fehlt meistens etwas: ein Zaun, eine Stadt, ein Stück vom Mond.
+> Rüdiger, 56, hat jede Folge eine winzige Aufgabe und viel zu wenig Zeit. Müll rausbringen. Brötchen holen. Rasen mähen. Er erledigt das. Danach fehlt meistens etwas: ein Zaun, eine Straße, die Nordsee.
 >
 > Neue Folgen dienstags und freitags. Schreib in die Kommentare, was Rüdiger als Nächstes erledigen soll.
 >
@@ -36,7 +36,7 @@ Nimm auf allen drei Plattformen denselben Namen und sichere ihn dir am selben Ta
 |---|---|
 | `profilbild_1000x1000.png` | Profilbild überall |
 | `youtube_banner_2560x1440.png` | Banner bei YouTube |
-| `titelbild_folge_01_1080x1920.png` | Titelbild der ersten Folge |
+| `titelbild_folge_XX_1080x1920.png` | Titelbilder der Folgen 1 bis 5 |
 
 ## Folge 1: Texte zum Hochladen
 
@@ -46,20 +46,21 @@ Nimm auf allen drei Plattformen denselben Namen und sichere ihn dir am selben Ta
 
 **TikTok und Instagram, Beschreibung**
 
-> Es waren drei Meter bis zur Straße. Drei. 🗑️🌚 Was soll Rüdiger als Nächstes erledigen?
+> Es waren drei Meter bis zur Straße. Drei. 🗑️🌊 Was soll Rüdiger als Nächstes erledigen?
 >
 > #rüdigereskaliert #animation #3danimation #humor #müll
 
 **Erster Kommentar, zum Anpinnen**
 
-> Schadensmeldung Nr. 1: vier Zäune, eine Wolke, ein Mond (leicht gebraucht). Welche Aufgabe kriegt Rüdiger als Nächstes?
+> Schadensmeldung Nr. 1: vier Zäune, eine Wolke, eine Nordsee (leicht verschoben). Welche Aufgabe kriegt Rüdiger als Nächstes?
 
 **Antworten in Rüdigers Ton**
 
 - „Das war schon so.“
 - „Ist notiert. Morgen, acht Uhr.“
-- „1 Rüd hätte gereicht.“
-- „Bitte wenden Sie sich an Frau Petersen.“
+- „Das ham wa gleich.“
+
+Titel, Beschreibung und ersten Kommentar für alle 30 Folgen findest du in [posts.md](posts.md).
 
 ## Postingplan
 
@@ -82,7 +83,7 @@ Die Zeiten sind Startwerte. Nach zehn Folgen zählen deine eigenen Zahlen.
 
 ## Musik
 
-- **Eigener Phonk-Track:** in Arbeit, für alle Plattformen.
+- **YouTube und Instagram:** Fassung ohne Musik hochladen.
 - **ACIDTEKK:** nur auf TikTok. Am saubersten ist es, das Video ohne Musik hochzuladen und den Song in der TikTok-App leise dazuzulegen.
 
 ## Vor dem Start prüfen
