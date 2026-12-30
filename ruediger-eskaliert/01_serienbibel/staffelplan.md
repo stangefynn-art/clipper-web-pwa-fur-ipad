@@ -8,13 +8,13 @@ Status: **Entwurf, noch nicht freigegeben.** Er ersetzt Kapitel 4 der Serienbibe
 - **Jeder Schritt folgt aus dem vorigen.** Rüdiger hat immer einen vernünftigen Grund.
 - **Ein neutraler Erzähler** führt durch die Folge, die Figuren sprechen nicht.
 - **Keine Skala mehr am Rand.** Uhrzeit, Ort und Untertitel bleiben.
-- **Bleibt:** Knopf-Ritual, "Das ham wir gleich", Taube, Frühauf, Gisela und Frau Petersen.
+- **Bleibt:** Knopf-Ritual, "Das ham wa gleich", Taube, Frühauf, Gisela und Frau Petersen.
 
 ## Bauplan jeder Folge (60 Sekunden)
 
 | Sekunde | Baustein |
 |---|---|
-| 0-7 | Auftrag, Frist, "Das ham wir gleich" |
+| 0-7 | Auftrag, Frist, "Das ham wa gleich" |
 | 7-20 | zwei Stationen, noch halbwegs normal |
 | 20-32 | ruhiger Gag, dann die dritte Station |
 | 32-47 | zweiter ruhiger Gag, dann der Höhepunkt |

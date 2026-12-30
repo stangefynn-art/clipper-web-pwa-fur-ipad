@@ -37,7 +37,7 @@
 
 ### Catchphrase
 
-**"Das ham wir gleich."** Fällt einmal pro Folge, beim ersten Knopf, und ist immer gelogen. Betonung: "ham" angehoben, "gleich" lang gezogen mit fallendem Ton. Die Kamera zoomt in drei Rucken heran, auf jedes betonte Wort einer.
+**"Das ham wa gleich."** Fällt einmal pro Folge, beim ersten Knopf, und ist immer gelogen. Betonung: "ham" angehoben, "gleich" lang gezogen mit fallendem Ton. Die Kamera zoomt in drei Rucken heran, auf jedes betonte Wort einer.
 
 Dazu gehört ein festes Schlusswort: **"Erledigt."** Es fällt direkt vor der Pointe.
 
@@ -194,7 +194,7 @@ Jede Folge bleibt ohne Vorwissen verständlich.
 ### Fünf Namen
 
 1. **Rüdiger eskaliert** (Empfehlung: Figur und Prinzip in zwei Wörtern)
-2. Das ham wir gleich
+2. Das ham wa gleich
 3. Ein Rüd hätte gereicht
 4. Rüdigers Schadensmeldung
 5. Der siebte Knopf

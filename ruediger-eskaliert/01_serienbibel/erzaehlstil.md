@@ -2,7 +2,7 @@
 
 Status: Signature-Satz mindestens dreimal pro Folge ist **entschieden**. Die übrigen Regeln sind ein Vorschlag und noch nicht freigegeben.
 
-## Signature-Satz: "Das ham wir gleich."
+## Signature-Satz: "Das ham wa gleich."
 
 Er fällt in jeder Folge mindestens dreimal, immer im Wortlaut und immer nach einem Knopf. Was sich ändert, ist die Lage drumherum.
 
@@ -29,4 +29,4 @@ Ein Beamter, der ein Protokoll vorliest und alles normal findet.
 
 Fester Anfang: "Rüdiger [Aufgabe]. [Weg oder Menge]. [Frist]."
 Pointe: "... ist leider ..."
-Fester Schluss: "Rüdiger muss [nächste Aufgabe]. [Ort] zittert." Danach Rüdiger: "Das ham wir gleich."
+Fester Schluss: "Rüdiger muss [nächste Aufgabe]. [Ort] zittert." Danach Rüdiger: "Das ham wa gleich."
