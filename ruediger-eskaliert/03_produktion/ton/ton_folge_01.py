@@ -1,6 +1,6 @@
 """Mischt den Ton von Folge 1. Aufruf: python ton_folge_01.py <Ordner mit Sprecher-wavs> <Musik.wav oder -> <aus.wav> <untertitel.json>
 Alle Geräusche werden hier erzeugt, es gibt keine fremden Samples."""
-import sys, wave, json, numpy as np, pyworld as pw
+import sys, wave, json, subprocess, numpy as np
 from pathlib import Path
 R = 44100; T = lambda b: 0 if b == 0 else .36+.47263*b; ENDE = T(126); N = int(ENDE*R); rng = np.random.default_rng(3)
 Q = Path(sys.argv[1])
@@ -8,41 +8,31 @@ def lade(p):
     w = wave.open(str(p)); a = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768; r = w.getframerate()
     return a, r
 def auf(a, r): return np.interp(np.arange(int(len(a)*R/r))*r/R, np.arange(len(a)), a)
-def welt(name, span=1.6, halb=-1, formant=1, karte=None):
-    """karte: Liste (Quelle von, bis, Ziel von, bis, Halbton Anfang, Halbton Ende, Pegel)"""
-    x, r = lade(Q/f'{name}.wav'); x = np.ascontiguousarray(x, dtype=np.float64); f, t = pw.harvest(x, r, f0_floor=60, f0_ceil=380); s = pw.cheaptrick(x, f, t, r); a = pw.d4c(x, f, t, r); v = f > 0; m = np.log(f[v]).mean()
-    g = f.copy(); g[v] = np.exp(m+(np.log(f[v])-m)*span+halb*np.log(2)/12)
-    if formant != 1:
-        k = np.arange(s.shape[1]); s = np.array([np.interp(k/formant, k, z) for z in s])
-    if karte:
-        n = int(karte[-1][3]/.005); G, S_, A = np.zeros(n), np.full((n, s.shape[1]), 1e-12), np.ones((n, a.shape[1]))
-        for q0, q1, z0, z1, h0, h1, p in karte:
-            for i in range(int(z0/.005), min(n, int(z1/.005))):
-                u = (i*.005-z0)/(z1-z0); j = min(len(f)-1, int((q0+(q1-q0)*u)/.005)); G[i] = g[j]*2**((h0+(h1-h0)*u)/12); S_[i] = s[j]*p**2; A[i] = a[j]
-        g, s, a = G, np.ascontiguousarray(S_), np.ascontiguousarray(A)
-    g = np.where(g > 0, np.clip(g, 52, 420), 0); y = auf(pw.synthesize(g, np.ascontiguousarray(s), a, r), r); laut = np.abs(y) > .02*np.abs(y).max(); i = np.flatnonzero(laut); y = y[max(0,i[0]-200):i[-1]+1500]
-    return y*.13/np.sqrt((y[np.abs(y) > .05*np.abs(y).max()]**2).mean())
+ZEITEN = json.load(open(Q/'zeiten.json'))
+def zeile(name, tonhoehe=1, tempo=1):
+    """Lädt die beste Aufnahme. Tonhöhe und Tempo ändert Rubber Band, ohne die Stimme zu zerhacken."""
+    e = ZEITEN[name]; q = Q/'v'/e['datei']; a = f'aresample={R}' + (f',rubberband=pitch={tonhoehe}:tempo={tempo}:formant=shifted' if (tonhoehe, tempo) != (1, 1) else '')
+    y = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(q),'-af',a,'-ac','1','-f','s16le','-'], capture_output=True, check=True).stdout, np.int16)/32768
+    v = max(0, e['von']/tempo-.06); y = y[int(v*R):int((e['bis']/tempo+.22)*R)].copy(); f = int(.02*R); y[:f] *= np.linspace(0,1,f); y[-3*f:] *= np.linspace(1,0,3*f)
+    return y*.13/np.sqrt((y[np.abs(y) > .05*np.abs(y).max()]**2).mean()), [[x/tempo-v, z/tempo-v] for x, z in e['worte']], e['text'].split()
 stimme, sfx, mus = np.zeros(N), np.zeros(N), np.zeros(N)
 def dazu(spur, x, t, g=1):
     i = int(t*R)
     if i < 0: x = x[-i:]; i = 0
     x = x[:max(0, N-i)]; spur[i:i+len(x)] += x*g
 # --- Sprecher und Untertitelzeiten
-Z = [('r01',.22,'Um acht kommt die Müllabfuhr.',{}),('r02',2.15,'Es ist 7:58 Uhr.',{}),('r03',4.12,'Das Rad klemmt.',{}),('r04',5.02,'Ärgerlich.',{}),
- ('r05',7.72,'Ich habe die Tonne leicht angeschoben.',{}),('r06',11.45,'Am Ortsausgang wurde sie etwas schneller.',{}),('m1',16.85,'War das eine von uns?',dict(span=1.7,halb=-3,formant=.88)),('r07',20.50,'Dann hing sie oben fest.',{}),('r08',21.95,'Ich habe die Klappleiter geholt.',{}),
- ('r09',28.42,'Es kam zu einer leichten Verlagerung des Mondes.',{}),('r10',36.42,'Blau ist Papier.',{}),('r11',37.68,'Gelb ist Verpackung.',{}),('f1',39.02,'Ach. Heute erst?',dict(span=1.9,halb=4,formant=1.07)),('r12',41.62,'Schwarz ist Restmüll.',dict(span=1.7,halb=-2.5)),
- ('r13',47.45,'Erledigt.',dict(span=1.7,halb=-1.5)),('m2',50.0,'Heute ist Altpapier.',dict(span=1.8,halb=-3,formant=.88)),('p1',53.35,'War der Mond vorher schon beschädigt?',dict(span=1.35,halb=0))]
+c0 = 5.74; SCHNITT = [T(b) for b in (4,8,10,11.2,15,21,30,39,41,45,52,59,65,75,81,85,87,93,98,102,111,118)]
+# Name, Startzeit, Tonhöhe, Tempo, spätestes Ende
+Z = [('r01',.15,1,1,2.3),('r02',2.45,1,1,4.05),('r03',4.15,1,1,5.6),('c1',None,1,1,7.35),('r05',7.75,1,1,10.2),('r06',11.40,1,1,14.4),('m1',16.85,.86,1,18.7),('r07',19.85,1,1,24.4),('r09',27.75,1,1,31.6),('r10',35.55,1,1,38.8),
+ ('f1',39.0,1.16,1,40.5),('r12',41.55,1,1,44.2),('r13',47.05,1,1,48.55),('m2',50.0,.86,1,51.7),('p1',53.3,1,1,56.0)]
 U = []
-for n, t, text, o in Z:
-    y = welt(n, **o); dazu(stimme, y, t, 1.4 if n == 'p1' else 1); d = len(y)/R-.03; W = text.split(); g = [len(w)+1.6+(2.5 if w[-1] in '.?' and w != W[-1] else 0) for w in W]
-    if n == 'r02': g = [2,2.2,13,4]
-    s = t
-    for w, x in zip(W, g): e = s+d*x/sum(g); U.append([round(s,3), round(e,3), w]); s = e
-    U[-1][1] = min(U[-1][1]+.18, min([T(b) for b in (4,8,10,11.2,15,21,30,39,41,45,52,59,65,75,81,85,87,93,98,102,111,118) if T(b) > U[-1][1]] or [99])); print(n, round(t,2), round(t+d,2))
-c0 = 5.74   # Catchphrase: jedes Wort auf einen Zoom-Ruck
-karte = [(.0,.30,.0,.30,0,-1,1.0),(.36,.56,.34,.60,1,3.5,1.25),(.56,.68,.60,.74,1,1,1.0),(.68,1.22,.76,1.42,5.5,-6,1.45)]
-dazu(stimme, welt('c1', 1.4, -1, 1, karte), c0, 1.12)
-U += [[c0,c0+.33,'Das'],[c0+.33,c0+.60,'ham'],[c0+.60,c0+.75,'wir'],[c0+.75,c0+1.55,'gleich!']]
+for n, t, h, tempo, ende in Z:
+    y, W, text = zeile(n, h, tempo)
+    if n == 'c1': t = c0+.72-W[-1][0]          # "gleich" trifft den dritten Zoom
+    d = W[-1][1]
+    if t+d > ende: y, W, text = zeile(n, h, tempo*min(1.18, d/(ende-t))); t = c0+.72-W[-1][0] if n == 'c1' else t
+    dazu(stimme, y, t, 1.25 if n in ('p1','c1') else 1); print(n, round(t,2), round(t+W[-1][1],2), 'Grenze', ende)
+    for i, w in enumerate(text): U.append([round(t+W[i][0],3), round(t+(W[i+1][0] if i+1 < len(W) and W[i+1][0]-W[i][1] < .35 else W[i][1]+.16),3), w])
 # --- Geräusche
 z = lambda s: np.arange(int(s*R))/R
 def rausch(s, lo, hi): x = np.fft.rfft(rng.normal(size=int(s*R))); f = np.fft.rfftfreq(int(s*R), 1/R); x *= ((f > lo) & (f < hi)); y = np.fft.irfft(x, int(s*R)); return y/np.abs(y).max()
