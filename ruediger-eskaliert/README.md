@@ -6,8 +6,8 @@ Deutschsprachiger 3D-Kurzvideo-Kanal (9:16, 60-75 Sekunden). Dieser Ordner ist u
 
 | Schritt | Ordner | Status |
 |---|---|---|
-| Referenzanalyse | `00_analyse/` | fertig, wartet auf Freigabe |
-| Phase 1: Serienbibel | `01_serienbibel/` | offen |
+| Referenzanalyse | `00_analyse/` | freigegeben |
+| Phase 1: Serienbibel | `01_serienbibel/` | fertig, wartet auf Freigabe |
 | Phase 2: Drehbücher | `02_drehbuecher/` | offen |
 | Phase 3: Produktion | `03_produktion/` | offen |
 
