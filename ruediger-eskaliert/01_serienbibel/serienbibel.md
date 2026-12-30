@@ -192,7 +192,7 @@ Jede Folge bleibt ohne Vorwissen verständlich.
 ### Fünf Namen
 
 1. **Rüdiger eskaliert** (Empfehlung: Figur und Prinzip in zwei Wörtern)
-2. Das haben wir gleich
+2. Das ham wir gleich
 3. Ein Rüd hätte gereicht
 4. Rüdigers Schadensmeldung
 5. Der siebte Knopf
