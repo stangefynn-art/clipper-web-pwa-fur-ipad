@@ -1,16 +1,16 @@
-"""Verbindet Text und Schnitt der Folgen ab 2. Zeile n im Text gehört zur Einstellung n im Schnitt, die letzte Zeile ("Das ham wa gleich.") zum Schluss.
+"""Verbindet Text und Schnitt der Folgen. Zeile n im Text gehört zur Einstellung n im Schnitt, die letzte Zeile ("Das ham wa gleich.") zum Schluss.
 Liest nur Textdateien, braucht kein Blender. Aufruf: python plan.py <Folge>  -> schreibt ton/sprecher/folge_NN.txt (Startzeiten für die Aufnahme)"""
 import re, sys, json
 from pathlib import Path
 HIER = Path(__file__).parent; SATZ = 'Das ham wa gleich.'; T = lambda b: 0 if b == 0 else .36+.47263*b
 def folge(n):
     n = int(n); quelle = (HIER/'blender'/f'folge_{n:02d}.py').read_text(encoding='utf-8'); L, b = {}, 0
-    for name, takte in re.findall(r"\('(K?\d+)',(\d+),", quelle.split('SCHNITTE = plan(')[1].split('\n')[0]): L[name] = (T(b), T(b+int(takte))); b += int(takte)
-    ort = eval(re.search(r'^ORT = (\{.*\})', quelle, re.M).group(1)); texte = HIER.parent/'02_drehbuecher'/'texte'
-    for f in sorted(texte.glob('*-*.txt')):
+    for name, takte in re.findall(r"\('(K?\d+)[a-z]?',(\d+),", quelle.split('SCHNITTE = plan(')[1].split('\n')[0]): L[name] = (L[name][0] if name in L else T(b), T(b+int(takte))); b += int(takte)   # 07 und 07b sind zwei Bilder zu Zeile 7
+    weg = re.search(r'^WEG = (\{.*\})', quelle, re.M); ort = eval(re.search(r'^ORT = (\{.*\})', quelle, re.M).group(1)); texte = HIER.parent/'02_drehbuecher'/'texte'
+    for f in sorted(texte.glob('[0-9]*.txt')):
         for block in re.split(r'^# ', f.read_text(encoding='utf-8'), flags=re.M)[1:]:
             k, *z = block.strip().split('\n'); nr, titel, von, bis = k.split('|')
-            if int(nr) == n: return dict(nr=n, titel=titel, von=von, bis=bis, zeilen=[x.split('|')[0] for x in z], schnitt=L, ort=ort, dauer=T(b))
+            if int(nr) == n: return dict(nr=n, titel=titel, von=von, bis=bis, zeilen=[x.split('|')[0] for x in z], schnitt=L, ort=ort, weg=eval(weg.group(1)) if weg else {}, dauer=T(b))
     raise SystemExit(f'Folge {n} nicht gefunden')
 def zeiten(f):
     """[(Kennung, Start, Ende, Text, ist Rüdiger)]"""

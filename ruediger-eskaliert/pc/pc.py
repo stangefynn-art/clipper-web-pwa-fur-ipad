@@ -33,10 +33,7 @@ def rendern(n, wahl, ziel, samples, gesamt):
     return zeiten
 def video(n):
     bilder = AUS/f'folge_{n:02d}'/'bilder'; ein = AUS/f'folge_{n:02d}'/'einblendungen'; ton = P/'ton'/f'folge_{n:02d}.wav'; ut = P/'ton'/f'folge_{n:02d}.json'; print('  Untertitel und Anzeigen zeichnen ...'); shutil.rmtree(ein, ignore_errors=True); k = max(1, min(8, (os.cpu_count() or 4)-1))
-    if n == 1:
-        if not ut.exists(): print('  Für Folge 1 fehlt', ut, '- das Video bekommt noch keine Untertitel.'); kopf = None
-        else: kopf = [PY, str(PROD/'einblendungen.py'), str(ut), str(ein)]
-    else: kopf = [PY, str(PROD/'einblendungen_serie.py'), str(n), str(ut) if ut.exists() else '-', str(ein)]
+    kopf = [PY, str(PROD/'einblendungen_serie.py'), str(n), str(ut) if ut.exists() else '-', str(ein)]
     if kopf:
         with ThreadPoolExecutor(k) as pool: r = list(pool.map(lambda i: subprocess.run(kopf+[f'{i}/{k}'], env=UMG).returncode, range(k)))
         if any(r): sys.exit('  FEHLER beim Zeichnen der Untertitel.')

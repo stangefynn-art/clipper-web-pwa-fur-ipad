@@ -1,0 +1,18 @@
+e01|0.15|4.09|Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten.
+e02|4.29|5.51|Das Rad klemmt.
+e03|5.58|6.93|Das ham wa gleich.
+e04|7.6|10.24|Er schiebt mit Gefühl. Das Gefühl ist Wut.
+e05|10.44|13.54|Er wird geblitzt. Zu Fuß.
+e06|13.74|17.32|Die Müllabfuhr macht Pause. Seit 2009.
+e07|17.52|22.05|Zwei Richter geben neun Komma fünf. Der dritte ist sein Nachbar.
+e08|22.25|25.36|Die Tonne parkt in einer Wolke. Ohne Parkschein.
+e09|26.37|27.72|Das ham wa gleich.
+e10|27.92|30.09|Er holt die kleine Leiter.
+e11|30.29|33.87|Reihe zwölf hat für die Aussicht extra bezahlt.
+e12|34.07|37.65|Ein sanfter Tritt. Die Nordsee ist jetzt woanders.
+e13|37.85|40.48|Der Angler bleibt sitzen. Er hat Urlaub.
+e14|40.68|45.68|Rüdiger nimmt die Welle. Der Bus kommt erst um neun.
+e15|45.88|48.99|Acht Uhr. Die Tonne steht. Mit Beilage.
+e16|49.19|53.24|Heute ist leider Altpapier.
+e17|53.44|58.01|Rüdiger muss Brötchen holen. Deutschland zittert.
+e18|58.18|59.86|Das ham wa gleich.

@@ -1,5 +1,5 @@
 """Gemeinsames für alle Folgen ab 2: Auftragszettel, Catchphrase-Zoom, Schluss, Figuren und Kulissen."""
-from folge_01 import *
+from werkzeug import *
 TAKT = .47263
 OCKER, GRUEN = (.85,.62,.20), (.12,.30,.045)
 def plan(L):

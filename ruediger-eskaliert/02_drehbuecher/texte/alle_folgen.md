@@ -1,6 +1,31 @@
 # Erzähltexte und Szenenpläne, Folgen 1 bis 30
 
-Fassung 1, zum Feilen. **R** = Rüdiger selbst: "Das ham wa gleich." Alles andere spricht der Erzähler. Folge 1 steht in [folge_01_text.md](../folge_01_text.md).
+Fassung 1, zum Feilen. **R** = Rüdiger selbst: "Das ham wa gleich." Alles andere spricht der Erzähler.
+
+## 1. Rüdiger bringt den Müll raus
+
+Start 07:58, Frist 08:00, 105 Wörter
+
+| Nr. | Text | Bild |
+|---|---|---|
+| 1 | Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten. | Er trabt zur Tonne, dann Zettel "TONNE AN DIE STRASSE! 8:00" |
+| 2 | Das Rad klemmt. | Rad in Nahaufnahme, er rüttelt |
+| 3 | **R: Das ham wa gleich.** | Zoom in drei Rucken, danach Knopf |
+| 4 | Er schiebt mit Gefühl. Das Gefühl ist Wut. | Mit der Tonne durch vier Zäune |
+| 5 | Er wird geblitzt. Zu Fuß. | Innenstadt, Blitzer, Foto "200 STATT 30" |
+| 6 | Die Müllabfuhr macht Pause. Seit 2009. | Ruhiger Gag: zwei Müllwerker mit Brot, hinten rast die Tonne vorbei |
+| 7 | Zwei Richter geben neun Komma fünf. Der dritte ist sein Nachbar. | Skischanze, dann Jury mit 9,5, 9,5 und 6,0 |
+| 8 | Die Tonne parkt in einer Wolke. Ohne Parkschein. | Tonne steckt wackelnd in der Wolke |
+| 9 | **R: Das ham wa gleich.** | Knopf, Zoom |
+| 10 | Er holt die kleine Leiter. | Leiter fährt aus, bis über die Wolken |
+| 11 | Reihe zwölf hat für die Aussicht extra bezahlt. | Ruhiger Gag: Rüdiger klettert am Flugzeugfenster vorbei und nickt |
+| 12 | Ein sanfter Tritt. Die Nordsee ist jetzt woanders. | Tritt, Tonne schlägt ins Meer ein |
+| 13 | Der Angler bleibt sitzen. Er hat Urlaub. | Ruhiger Gag: Angler auf dem Trockenen |
+| 14 | Rüdiger nimmt die Welle. Der Bus kommt erst um neun. | Er surft auf der Riesenwelle nach Hause |
+| 15 | Acht Uhr. Die Tonne steht. Mit Beilage. | Tonne an der Straße, Fisch auf dem Deckel |
+| 16 | Heute ist leider Altpapier. | Müllauto fährt vor, Schild "ALTPAPIER" |
+| 17 | Rüdiger muss Brötchen holen. Deutschland zittert. | Neuer Zettel fällt herunter |
+| 18 | **R: Das ham wa gleich.** | Schluss |
 
 ## 2. Rüdiger holt Brötchen
 
@@ -668,7 +693,7 @@ Start 10:57, Frist 11:00, 96 Wörter
 
 ## 29. Rüdiger packt einen Koffer
 
-Start 05:55, Frist 06:00, 107 Wörter
+Start 05:55, Frist 06:00, 106 Wörter
 
 | Nr. | Text | Bild |
 |---|---|---|
@@ -680,7 +705,7 @@ Start 05:55, Frist 06:00, 107 Wörter
 | 6 | Eine Dampfwalze fährt vor. Und zurück. | Walze, Koffer unverändert |
 | 7 | Der Fahrer hat Frühstückspause. Das Brot ist jetzt sehr dünn. | Ruhiger Gag: Er hält es gegen das Licht |
 | 8 | Rüdiger packt noch eine Jacke ein. Für abends. | Ganz kleine Falte |
-| 9 | Falls es dort kein Haus gibt, nimmt er seins mit. | Er schaut am Haus hoch |
+| 9 | Das Haus nimmt er auch mit. Falls eins fehlt. | Er schaut am Haus hoch |
 | 10 | **R: Das ham wa gleich.** | Knopf |
 | 11 | Er faltet es. An der gestrichelten Linie. | Haus klappt nach und nach zusammen |
 | 12 | Gisela frühstückt weiter. Seitlich. | Ruhiger Gag: Gisela im halb gefalteten Zimmer |
