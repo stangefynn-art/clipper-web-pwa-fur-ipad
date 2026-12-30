@@ -34,7 +34,7 @@ Z = [('r01',.22,'Um acht kommt die Müllabfuhr.',{}),('r02',2.15,'Es ist 7:58 Uh
  ('r13',47.45,'Erledigt.',dict(span=1.7,halb=-1.5)),('m2',50.0,'Heute ist Altpapier.',dict(span=1.8,halb=-3,formant=.88)),('p1',53.35,'War der Mond vorher schon beschädigt?',dict(span=1.35,halb=0))]
 U = []
 for n, t, text, o in Z:
-    y = welt(n, **o); dazu(stimme, y, t); d = len(y)/R-.03; W = text.split(); g = [len(w)+1.6+(2.5 if w[-1] in '.?' and w != W[-1] else 0) for w in W]
+    y = welt(n, **o); dazu(stimme, y, t, 1.4 if n == 'p1' else 1); d = len(y)/R-.03; W = text.split(); g = [len(w)+1.6+(2.5 if w[-1] in '.?' and w != W[-1] else 0) for w in W]
     if n == 'r02': g = [2,2.2,13,4]
     s = t
     for w, x in zip(W, g): e = s+d*x/sum(g); U.append([round(s,3), round(e,3), w]); s = e
@@ -108,7 +108,7 @@ if sys.argv[2] != '-':
     teil(0, T(65), 0); teil(T(65), T(98), T(73)); teil(T(118)-T(15)+.0, ENDE, 0)
     def dumpf(a, b, fg):
         i, j = int(a*R), int(b*R); X = np.fft.rfft(mus[i:j]); f = np.fft.rfftfreq(j-i, 1/R); X *= 1/(1+(f/fg)**4); mus[i:j] = np.fft.irfft(X, j-i)*1.15
-    dumpf(T(30), T(39), 260); dumpf(T(111), T(118), 320); dumpf(T(98), T(111), 900)
+    dumpf(T(30), T(39), 260); dumpf(T(111), T(118), 320); mus[int(T(111)*R):int(T(118)*R)] *= .6; dumpf(T(98), T(111), 900)
     mus *= .062/np.sqrt((mus[int(8*R):int(14*R)]**2).mean())
     h = np.sqrt(np.convolve(stimme**2, np.ones(4410)/4410, 'same')); mus *= 1-.50*np.minimum(1, h/.05); mus[-int(.25*R):] *= np.linspace(1,0,int(.25*R))
 mix = stimme*1.75+sfx*.21+mus; mix = np.tanh(mix*1.15)/1.05
