@@ -33,13 +33,9 @@
 - Beschreibt Katastrophen als Kleinigkeit und Kleinigkeiten als Katastrophe
 - Beispiele: "Es kam zu einer leichten Verlagerung des Mondes." / "Die Tüte war gerissen. Das war der schlimmste Moment."
 
-### Catchphrase: fünf Vorschläge
+### Catchphrase
 
-1. **"Das haben wir gleich."** Meine Empfehlung: Jeder kennt den Satz, er passt zu jeder Aufgabe und ist hier immer gelogen
-2. "Wenn, dann richtig."
-3. "Kleinigkeit."
-4. "Muss ja."
-5. "Das hält jetzt."
+**"Das haben wir gleich."** Fällt einmal pro Folge, beim ersten Knopf, und ist immer gelogen.
 
 Dazu gehört ein festes Schlusswort: **"Erledigt."** Es fällt direkt vor der Pointe.
 

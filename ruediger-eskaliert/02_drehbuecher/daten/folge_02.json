@@ -1,0 +1,235 @@
+{
+ "titel": "Folge 2: Rüdiger holt Brötchen",
+ "szenen": [
+  {
+   "start": 0.0,
+   "ende": 2.5,
+   "bild": "Rüdiger betritt eine Bäckerei. Hinter der Theke steht die Bäckerin vor leeren Körben",
+   "kamera": "Von der Theke aus, Zoom auf ihn",
+   "sprecher": "RÜDIGER",
+   "text": "Der Bäcker schließt um eins.",
+   "sound": "Türglocke",
+   "einblendung": "Stempel: BÄCKEREI, 12:57"
+  },
+  {
+   "start": 2.5,
+   "ende": 5.0,
+   "bild": "Giselas Zettel: „2 BRÖTCHEN. 13:00.“",
+   "kamera": "Detail",
+   "sprecher": "RÜDIGER",
+   "text": "Es ist zwölf Uhr siebenundfünfzig.",
+   "sound": "Papier, Uhr tickt",
+   "einblendung": "Frist: 13:00"
+  },
+  {
+   "start": 5.0,
+   "ende": 8.0,
+   "bild": "Frühauf geht mit den letzten zwei Brötchen an ihm vorbei nach draußen",
+   "kamera": "Nah auf die Tüte, dann auf Frühauf",
+   "sprecher": "FRÜHAUF",
+   "text": "Ach. Heute erst?",
+   "sound": "Tüte knistert, Türglocke",
+   "einblendung": "Zollstock klappt auf: 1 Rüd, hätte gereicht"
+  },
+  {
+   "start": 8.0,
+   "ende": 10.0,
+   "bild": "RITUAL: Knopf 1",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": "RÜDIGER",
+   "text": "Das haben wir gleich.",
+   "sound": "PLOPP",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 10.0,
+   "ende": 13.5,
+   "bild": "Er knetet auf der Theke. Der Teig wächst und hebt das Dach der Bäckerei ab",
+   "kamera": "Kamera weicht rückwärts aus der Tür zurück",
+   "sprecher": "RÜDIGER",
+   "text": "Ich habe etwas Teig angesetzt.",
+   "sound": "Kneten, Ziegel klappern",
+   "einblendung": "9 Rüd, Nachbar riecht was"
+  },
+  {
+   "start": 13.5,
+   "ende": 14.7,
+   "bild": "RITUAL: Knopf 2, Mehl auf dem Finger",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, Mehlwolke",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 14.7,
+   "ende": 18.5,
+   "bild": "Er reibt ein ganzes Weizenfeld mit der Küchenreibe zu Mehl. Zurück bleibt ein kahler Hügel",
+   "kamera": "Drohnenblick, er zieht eine schnurgerade Bahn",
+   "sprecher": "RÜDIGER",
+   "text": "Es fehlte noch eine Prise Mehl.",
+   "sound": "Ratschen, sehr schnell",
+   "einblendung": "Stempel: LANDKREIS, 12:58. 510 Rüd, Nachbar niest"
+  },
+  {
+   "start": 18.5,
+   "ende": 19.7,
+   "bild": "RITUAL: Knopf 3",
+   "kamera": "Extreme Nahaufnahme von unten",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP mit Hall",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 19.7,
+   "ende": 23.0,
+   "bild": "Ein Stadion ist die Rührschüssel. Rüdiger steht auf dem Dach und hält ein gewaltiges Handrührgerät",
+   "kamera": "Weit von oben",
+   "sprecher": "RÜDIGER",
+   "text": "Dann brauchte ich eine größere Schüssel.",
+   "sound": "Rührgerät dröhnt",
+   "einblendung": "Stempel: STADION, 12:58. 40.000 Rüd, Nachbar hat Hunger"
+  },
+  {
+   "start": 23.0,
+   "ende": 27.5,
+   "bild": "RUHE 1: Auf dem Spielfeld steht der Schiedsrichter bis zur Hüfte im Teig. Er zeigt dem Teig ernst die Gelbe Karte",
+   "kamera": "Feste Kamera, symmetrisch",
+   "sprecher": null,
+   "text": "",
+   "sound": "Ein einzelner Pfiff, dumpfes Blubb",
+   "einblendung": "Spielstand: HEIM 0, TEIG 1"
+  },
+  {
+   "start": 27.5,
+   "ende": 28.7,
+   "bild": "RITUAL: Knopf 4",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 28.7,
+   "ende": 32.5,
+   "bild": "Er setzt den Teig auf einen Vulkan und deckt ihn mit einem Geschirrtuch zu",
+   "kamera": "Totale, Lava leuchtet unter dem Tuch",
+   "sprecher": "RÜDIGER",
+   "text": "Hefeteig muss an einem warmen Ort ruhen.",
+   "sound": "Brodeln, er klopft das Tuch zurecht",
+   "einblendung": "Stempel: VULKAN, 12:59. 8 Mio. Rüd, Kontinent geht auf"
+  },
+  {
+   "start": 32.5,
+   "ende": 35.0,
+   "bild": "Der Teig geht auf und hebt wie ein Ballon ins All ab. Rüdiger hält sich am Geschirrtuch fest",
+   "kamera": "Blick aus dem Orbit",
+   "sprecher": "RÜDIGER",
+   "text": "Er ist gut aufgegangen.",
+   "sound": "Quietschen wie ein Luftballon, dann Stille",
+   "einblendung": "Stempel: ORBIT, 12:59"
+  },
+  {
+   "start": 35.0,
+   "ende": 40.0,
+   "bild": "RUHE 2: Eine Astronomin schaut durchs Teleskop. Sie schreibt „Neuer Planet“ auf und ergänzt nach kurzem Schnuppern: „Weizen“",
+   "kamera": "Feste Kamera, nur eine Schreibtischlampe",
+   "sprecher": null,
+   "text": "",
+   "sound": "Stift, Schnuppern",
+   "einblendung": "Stempel: STERNWARTE, 12:59"
+  },
+  {
+   "start": 40.0,
+   "ende": 41.2,
+   "bild": "RITUAL: Knopf 5",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, tiefer",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 41.2,
+   "ende": 45.0,
+   "bild": "Er schleppt den Teigplaneten am Geschirrtuch durchs All und bestreut ihn mit einem Asteroidengürtel",
+   "kamera": "Seitliche Mitfahrt",
+   "sprecher": "RÜDIGER",
+   "text": "Mit Sesam. Man gönnt sich ja sonst nichts.",
+   "sound": "Asteroiden rieseln wie Körner",
+   "einblendung": "Stempel: ASTEROIDENGÜRTEL, 12:59. 120 Mrd. Rüd, Sonne heizt vor"
+  },
+  {
+   "start": 45.0,
+   "ende": 46.4,
+   "bild": "RITUAL: Knopf 6. Er zieht danach Topflappen an",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, völlige Stille",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 46.4,
+   "ende": 50.0,
+   "bild": "Er legt den Teigplaneten auf die Sonne. Die Kruste reißt goldbraun auf",
+   "kamera": "Weit, Rüdiger winzig vor dem Feuerball",
+   "sprecher": "RÜDIGER",
+   "text": "Kurz bei fünftausend Grad. Ober- und Unterhitze.",
+   "sound": "Zischen, gewaltiges Knuspern",
+   "einblendung": "Stempel: SONNE, 12:59. Zollstock verkohlt: nicht versichert"
+  },
+  {
+   "start": 50.0,
+   "ende": 54.0,
+   "bild": "Er klopft auf den Planeten und horcht",
+   "kamera": "Nah, Ohr an der Kruste",
+   "sprecher": "RÜDIGER",
+   "text": "Klingt hohl. Also ist er durch.",
+   "sound": "Klopf, klopf, hohler Hall",
+   "einblendung": "-"
+  },
+  {
+   "start": 54.0,
+   "ende": 57.0,
+   "bild": "Schnitt. Küche. Zwei perfekte Brötchen liegen auf einem Teller, die Topflappen qualmen",
+   "kamera": "Feste Kamera, sehr ordentlich",
+   "sprecher": "RÜDIGER",
+   "text": "Erledigt.",
+   "sound": "Teller klirrt, Küchenuhr schlägt eins",
+   "einblendung": "Stempel: KÜCHE, 13:00"
+  },
+  {
+   "start": 57.0,
+   "ende": 62.0,
+   "bild": "Giselas Hand öffnet das Gefrierfach. Es ist bis oben voll mit Brötchen",
+   "kamera": "Schwenk vom Teller zum Gefrierfach, lange halten",
+   "sprecher": "GISELA",
+   "text": "Ich hab doch noch welche eingefroren.",
+   "sound": "Kühlschrank brummt",
+   "einblendung": "1 Rüd hätte gereicht"
+  },
+  {
+   "start": 62.0,
+   "ende": 65.5,
+   "bild": "Frau Petersen tippt. Vom Ficus fällt ein Blatt in ihren Kaffee",
+   "kamera": "Feste Kamera am Schreibtisch",
+   "sprecher": "PETERSEN",
+   "text": "War die Sonne vorher schon krümelig?",
+   "sound": "Tastatur, leises Platsch",
+   "einblendung": "Stempel: VERSICHERUNG, 13:01"
+  },
+  {
+   "start": 65.5,
+   "ende": 70.0,
+   "bild": "CLIFFHANGER: Das Flurlicht flackert und geht aus. Nur Rüdigers halb offene Augen leuchten im Dunkeln",
+   "kamera": "Langsame Fahrt auf ihn zu",
+   "sprecher": "GISELA",
+   "text": "Rüdiger. Der Flur.",
+   "sound": "Glühbirne sirrt, klick, Uhr tickt",
+   "einblendung": "Was soll Rüdiger als Nächstes erledigen?"
+  }
+ ]
+}

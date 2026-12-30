@@ -1,0 +1,265 @@
+{
+ "titel": "Folge 1: Rüdiger bringt den Müll raus",
+ "szenen": [
+  {
+   "start": 0.0,
+   "ende": 2.5,
+   "bild": "Haustür. Rüdiger steht kerzengerade neben einer schwarzen Mülltonne",
+   "kamera": "Halbtotale, schneller Zoom auf ihn",
+   "sprecher": "RÜDIGER",
+   "text": "Um acht kommt die Müllabfuhr.",
+   "sound": "Haustür fällt zu, Vogelzwitschern",
+   "einblendung": "Stempel: VORGARTEN, 7:58"
+  },
+  {
+   "start": 2.5,
+   "ende": 5.0,
+   "bild": "Giselas Hand hält einen Zettel ins Bild: „MÜLL. 8:00.“",
+   "kamera": "Detail, Zettel füllt das Bild",
+   "sprecher": "RÜDIGER",
+   "text": "Es ist sieben Uhr achtundfünfzig.",
+   "sound": "Papier raschelt, eine Uhr beginnt zu ticken",
+   "einblendung": "Frist: 8:00"
+  },
+  {
+   "start": 5.0,
+   "ende": 8.0,
+   "bild": "Er zieht an der Tonne. Sie bewegt sich einen Zentimeter",
+   "kamera": "Nah am klemmenden Rad, dann hoch zu seinem Gesicht",
+   "sprecher": "RÜDIGER",
+   "text": "Das Rad klemmt. Ärgerlich.",
+   "sound": "Kurzes Quietschen, Stille",
+   "einblendung": "Zollstock klappt auf: 1 Rüd, hätte gereicht"
+  },
+  {
+   "start": 8.0,
+   "ende": 10.0,
+   "bild": "RITUAL: Er schließt Knopf 1. Die Antenne zuckt",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": "RÜDIGER",
+   "text": "Das haben wir gleich.",
+   "sound": "Stoff, sattes PLOPP",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 10.0,
+   "ende": 13.0,
+   "bild": "Die Tonne schießt durch vier Gartenzäune. In jedem bleibt ein sauberes Loch in Tonnenform",
+   "kamera": "Kamera sitzt hinter der Tonne",
+   "sprecher": "RÜDIGER",
+   "text": "Ich habe die Tonne leicht angeschoben.",
+   "sound": "Knall, viermal Holz, Alarmanlage",
+   "einblendung": "12 Rüd, Nachbar guckt"
+  },
+  {
+   "start": 13.0,
+   "ende": 14.2,
+   "bild": "RITUAL: Knopf 2",
+   "kamera": "Extreme Nahaufnahme, etwas enger",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 14.2,
+   "ende": 18.0,
+   "bild": "Die Tonne rast funkensprühend durch die Stadt. Rüdiger geht zügig hinterher, die Häuser fliegen trotzdem vorbei",
+   "kamera": "Seitliche Mitfahrt",
+   "sprecher": "RÜDIGER",
+   "text": "Am Ortsausgang wurde sie etwas schneller.",
+   "sound": "Fahrtwind, Funken, ruhige Pantoffelschritte",
+   "einblendung": "Stempel: INNENSTADT, 7:58. 340 Rüd, Nachbar ruft an"
+  },
+  {
+   "start": 18.0,
+   "ende": 20.5,
+   "bild": "RUHE 1: Zwei Müllwerker essen im Fahrerhaus stumm ihr Brot. Hinter ihnen zieht die brennende Tonne durchs Fenster",
+   "kamera": "Feste Kamera, streng symmetrisch",
+   "sprecher": null,
+   "text": "",
+   "sound": "Kauen, Radio ganz leise, dumpfes Wusch",
+   "einblendung": "Stempel: PAUSE, 7:59"
+  },
+  {
+   "start": 20.5,
+   "ende": 23.5,
+   "bild": "Der eine schaut auf. Der andere kaut weiter und winkt ab",
+   "kamera": "Gleiche Einstellung",
+   "sprecher": "MÜLLWERKER",
+   "text": "War das eine von uns?",
+   "sound": "Stille, dann Kauen",
+   "einblendung": "-"
+  },
+  {
+   "start": 23.5,
+   "ende": 24.7,
+   "bild": "RITUAL: Knopf 3",
+   "kamera": "Extreme Nahaufnahme von unten",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP mit Hall",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 24.7,
+   "ende": 27.0,
+   "bild": "Ein Hügel wird zur Rampe. Die Tonne durchschlägt die Wolken und bleibt darin hängen",
+   "kamera": "Froschperspektive, Schwenk nach oben",
+   "sprecher": "RÜDIGER",
+   "text": "Dann hing sie oben fest.",
+   "sound": "Überschallknall",
+   "einblendung": "Stempel: WOLKEN, 7:59. 18.000 Rüd, Nachbar zieht um"
+  },
+  {
+   "start": 27.0,
+   "ende": 30.5,
+   "bild": "Rüdiger zieht eine Klappleiter aus der Gürteltasche. Sie klappt auf, und klappt auf, und klappt auf, bis ins All",
+   "kamera": "Kamera fährt an der Leiter hoch",
+   "sprecher": "RÜDIGER",
+   "text": "Ich habe die Klappleiter geholt.",
+   "sound": "Klack, klack, klack, immer schneller",
+   "einblendung": "Meterzähler: 3 m, 300 m, 300 km"
+  },
+  {
+   "start": 30.5,
+   "ende": 31.7,
+   "bild": "RITUAL: Knopf 4. Raureif auf dem Stoff",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, fast lautlos",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 31.7,
+   "ende": 34.0,
+   "bild": "Er gibt der Tonne einen Schubs mit dem Pantoffel. Sie schlägt in den Mond ein",
+   "kamera": "Totale, die Erde im Rücken",
+   "sprecher": null,
+   "text": "",
+   "sound": "Stille, dann ein tiefes DONG",
+   "einblendung": "Stempel: MOND, 7:59. 5 Mio. Rüd, Kontinent zieht um"
+  },
+  {
+   "start": 34.0,
+   "ende": 37.5,
+   "bild": "Der Mond rutscht ein Stück nach links. Rüdiger rückt ihn mit dem Zeigefinger zurück, fast gerade",
+   "kamera": "Halbnah, seitlich",
+   "sprecher": "RÜDIGER",
+   "text": "Es kam zu einer leichten Verlagerung des Mondes.",
+   "sound": "Schieben wie von einem schweren Schrank",
+   "einblendung": "-"
+  },
+  {
+   "start": 37.5,
+   "ende": 42.5,
+   "bild": "RUHE 2: Ein Angler sitzt am Meer. Das Wasser verschwindet. Er blättert im Gezeitenkalender und verbessert eine Zahl mit Bleistift",
+   "kamera": "Feste Kamera, sehr weit",
+   "sprecher": null,
+   "text": "",
+   "sound": "Ablaufendes Wasser, Bleistift kratzt",
+   "einblendung": "Stempel: NORDSEE, 7:59"
+  },
+  {
+   "start": 42.5,
+   "ende": 43.7,
+   "bild": "RITUAL: Knopf 5. Sterne spiegeln sich darin",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, tiefer",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 43.7,
+   "ende": 47.5,
+   "bild": "Rüdiger sortiert das All nach Farbe. Er zeigt auf Neptun, dann auf die Sonne",
+   "kamera": "Er steht vor den Planeten wie vor einer Reihe Tonnen",
+   "sprecher": "RÜDIGER",
+   "text": "Blau ist Papier. Gelb ist Verpackung.",
+   "sound": "Zwei saubere Pings",
+   "einblendung": "90 Mrd. Rüd, Sonne beschwert sich"
+  },
+  {
+   "start": 47.5,
+   "ende": 50.0,
+   "bild": "Auf Neptun gießt Frühauf gerade Blumen und winkt",
+   "kamera": "Schneller Zoom auf Neptun",
+   "sprecher": "FRÜHAUF",
+   "text": "Ach. Heute erst?",
+   "sound": "Gießkanne plätschert",
+   "einblendung": "Stempel: NEPTUN, 7:59"
+  },
+  {
+   "start": 50.0,
+   "ende": 51.3,
+   "bild": "RITUAL: Knopf 6. Die Antenne steht senkrecht",
+   "kamera": "Extreme Nahaufnahme, langsamer",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, danach völlige Stille",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 51.3,
+   "ende": 54.0,
+   "bild": "Vor ihm hängt ein riesiges Schwarzes Loch. Er wirft die Tonne hinein",
+   "kamera": "Weit, Rüdiger winzig",
+   "sprecher": "RÜDIGER",
+   "text": "Schwarz ist Restmüll.",
+   "sound": "Tiefes Grollen schwillt an",
+   "einblendung": "Stempel: RAND DES UNIVERSUMS, 7:59"
+  },
+  {
+   "start": 54.0,
+   "ende": 57.0,
+   "bild": "Sterne, Stempel und Zollstock werden mit eingesaugt. Das Loch rülpst leise",
+   "kamera": "Kamera wird mitgezogen",
+   "sprecher": null,
+   "text": "",
+   "sound": "Alles rauscht rückwärts, kurzer Rülpser",
+   "einblendung": "Zollstock bricht: nicht versichert"
+  },
+  {
+   "start": 57.0,
+   "ende": 59.0,
+   "bild": "Schnitt. Vorgarten, Sonnenschein. Rüdiger steht am Bordstein, die Pantoffeln qualmen",
+   "kamera": "Exakt wie Einstellung 1",
+   "sprecher": "RÜDIGER",
+   "text": "Erledigt.",
+   "sound": "Vogelzwitschern, Kirchturm schlägt acht",
+   "einblendung": "Stempel: VORGARTEN, 8:00"
+  },
+  {
+   "start": 59.0,
+   "ende": 63.0,
+   "bild": "Das Müllauto hält. Der Müllwerker beugt sich heraus. Pause. Das Auto fährt weiter",
+   "kamera": "Halbnah, Rüdiger rührt sich nicht",
+   "sprecher": "MÜLLWERKER",
+   "text": "Heute ist Altpapier.",
+   "sound": "Bremse zischt, Motor entfernt sich",
+   "einblendung": "1 Rüd hätte gereicht"
+  },
+  {
+   "start": 63.0,
+   "ende": 66.5,
+   "bild": "Frau Petersen tippt, ohne aufzusehen. Vom Ficus fällt ein Blatt",
+   "kamera": "Feste Kamera am Schreibtisch",
+   "sprecher": "PETERSEN",
+   "text": "War der Mond vorher schon beschädigt?",
+   "sound": "Tastatur, Blatt landet",
+   "einblendung": "Stempel: VERSICHERUNG, 8:01"
+  },
+  {
+   "start": 66.5,
+   "ende": 70.0,
+   "bild": "CLIFFHANGER: Vom Himmel segelt ein verkohlter Zettel: „BRÖTCHEN. 3 MINUTEN.“",
+   "kamera": "Zettel fällt genau in die Kamera",
+   "sprecher": null,
+   "text": "",
+   "sound": "Uhr tickt wieder, Schnitt in Schwarz",
+   "einblendung": "Was soll Rüdiger als Nächstes erledigen?"
+  }
+ ]
+}

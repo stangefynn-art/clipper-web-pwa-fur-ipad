@@ -1,0 +1,225 @@
+{
+ "titel": "Folge 3: Rüdiger wechselt die Glühbirne",
+ "szenen": [
+  {
+   "start": 0.0,
+   "ende": 2.5,
+   "bild": "Dunkler Flur. Rüdiger steht auf einem Hocker unter einer Deckenlampe mit zwei Birnen",
+   "kamera": "Von schräg unten, beide Birnen gut sichtbar",
+   "sprecher": "RÜDIGER",
+   "text": "Um sechs kommt Gisela nach Hause.",
+   "sound": "Dumpfer Schritt, Dielen knarren",
+   "einblendung": "Stempel: FLUR, 17:56"
+  },
+  {
+   "start": 2.5,
+   "ende": 5.0,
+   "bild": "Giselas Zettel klebt an der Wand: „LICHT. 18:00.“",
+   "kamera": "Detail, im Schein eines Streichholzes",
+   "sprecher": "RÜDIGER",
+   "text": "Es ist siebzehn Uhr sechsundfünfzig.",
+   "sound": "Streichholz, Uhr tickt",
+   "einblendung": "Frist: 18:00"
+  },
+  {
+   "start": 5.0,
+   "ende": 8.5,
+   "bild": "Er dreht eine neue Birne ein. Nichts passiert. Er schaut sie lange an",
+   "kamera": "Nah auf die Birne, dann auf sein Gesicht",
+   "sprecher": "RÜDIGER",
+   "text": "Neue Birne. Kein Licht.",
+   "sound": "Quietschen, Stille",
+   "einblendung": "Zollstock klappt auf: 1 Rüd, hätte gereicht"
+  },
+  {
+   "start": 8.5,
+   "ende": 10.5,
+   "bild": "RITUAL: Knopf 1",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": "RÜDIGER",
+   "text": "Das haben wir gleich.",
+   "sound": "PLOPP",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 10.5,
+   "ende": 14.5,
+   "bild": "Er dreht fester. Die Birne bleibt stehen, dafür dreht sich das ganze Haus um ihn",
+   "kamera": "Außen: Das Haus schraubt sich in den Boden",
+   "sprecher": "RÜDIGER",
+   "text": "Ich habe sie noch einmal nachgezogen.",
+   "sound": "Knirschen, Geschirr klirrt",
+   "einblendung": "15 Rüd, Nachbar guckt dreimal"
+  },
+  {
+   "start": 14.5,
+   "ende": 15.7,
+   "bild": "RITUAL: Knopf 2",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 15.7,
+   "ende": 19.5,
+   "bild": "Er steckt eine Mehrfachsteckdose in die nächste, durch die Straße, über Berge, bis zum Horizont",
+   "kamera": "Kamera fliegt am Kabel entlang",
+   "sprecher": "RÜDIGER",
+   "text": "Es lag wohl am Strom.",
+   "sound": "Klick, klick, klick, immer schneller",
+   "einblendung": "Stempel: AUSLAND, 17:57. 700 Rüd, Nachbar hat Kerzen"
+  },
+  {
+   "start": 19.5,
+   "ende": 24.5,
+   "bild": "RUHE 1: Ein Nachtwächter sitzt allein vor einem Geburtstagskuchen mit einer Kerze. Er pustet. Im selben Moment geht im ganzen Land das Licht aus. Er schaut schuldbewusst",
+   "kamera": "Feste Kamera, durchs Fenster sieht man die Stadt",
+   "sprecher": null,
+   "text": "",
+   "sound": "Pusten, das Brummen des Stromnetzes erstirbt",
+   "einblendung": "Stempel: KRAFTWERK, 17:57"
+  },
+  {
+   "start": 24.5,
+   "ende": 25.7,
+   "bild": "RITUAL: Knopf 3, nur vom Streichholz beleuchtet",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP mit Hall",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 25.7,
+   "ende": 30.0,
+   "bild": "Er steht auf dem Dach und fängt ein Gewitter mit der Wäscheleine ein. An den Klammern hängen Blitze",
+   "kamera": "Froschperspektive",
+   "sprecher": "RÜDIGER",
+   "text": "Ich habe ein paar Blitze aufgehängt.",
+   "sound": "Donner, Wäscheklammern klacken",
+   "einblendung": "Stempel: GEWITTER, 17:58. 60.000 Rüd, Nachbar hat Gänsehaut"
+  },
+  {
+   "start": 30.0,
+   "ende": 31.2,
+   "bild": "RITUAL: Knopf 4, die Strickjacke knistert",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, Funken",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 31.2,
+   "ende": 36.0,
+   "bild": "Er schraubt den Mond in die Fassung. Auf der Delle klebt ein Pflaster. Der Flur leuchtet schwach grau",
+   "kamera": "Zuerst im All, dann zurück in den Flur",
+   "sprecher": "RÜDIGER",
+   "text": "Der Mond war leider nur matt.",
+   "sound": "Tiefes Quietschen, schwaches Summen",
+   "einblendung": "Stempel: MOND, 17:58. 9 Mio. Rüd, Kontinent schläft ein"
+  },
+  {
+   "start": 36.0,
+   "ende": 37.2,
+   "bild": "RITUAL: Knopf 5",
+   "kamera": "Extreme Nahaufnahme",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, tiefer",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 37.2,
+   "ende": 41.0,
+   "bild": "Er zieht Ofenhandschuhe an und umfasst die Sonne mit beiden Händen",
+   "kamera": "Weit, Rüdiger winzig vor der Sonne",
+   "sprecher": "RÜDIGER",
+   "text": "Also habe ich die große genommen.",
+   "sound": "Feuer rauscht, Handschuhe zischen",
+   "einblendung": "Stempel: SONNE, 17:59. 300 Mrd. Rüd, Sonne ist überrascht"
+  },
+  {
+   "start": 41.0,
+   "ende": 42.5,
+   "bild": "RITUAL: Knopf 6",
+   "kamera": "Extreme Nahaufnahme, langsamer",
+   "sprecher": null,
+   "text": "",
+   "sound": "PLOPP, völlige Stille",
+   "einblendung": "alles ausgeblendet"
+  },
+  {
+   "start": 42.5,
+   "ende": 45.5,
+   "bild": "Er dreht. Die Sonne flackert, geht aus und löst sich aus dem Himmel",
+   "kamera": "Totale des Sonnensystems, das schlagartig dunkel wird",
+   "sprecher": null,
+   "text": "",
+   "sound": "Quietschen wie bei einer Birne, klick",
+   "einblendung": "Zollstock leuchtet kurz und erlischt: nicht versichert"
+  },
+  {
+   "start": 45.5,
+   "ende": 50.0,
+   "bild": "RUHE 2: Ein Hahn auf dem Misthaufen. Dunkel, er legt sich hin. Hell, er steht auf und kräht halb. Dunkel. Er sieht auf seine Armbanduhr",
+   "kamera": "Feste Kamera",
+   "sprecher": null,
+   "text": "",
+   "sound": "Halbes Kikeriki, Pause, leises Gackern",
+   "einblendung": "Stempel: BAUERNHOF, 17:59"
+  },
+  {
+   "start": 50.0,
+   "ende": 54.0,
+   "bild": "Die Sonne hängt an der Flurdecke. Alles ist gleißend hell, die Tapete rollt sich auf",
+   "kamera": "Exakt wie Einstellung 1",
+   "sprecher": "RÜDIGER",
+   "text": "Im Flur war es jetzt hell. Sonst nirgends.",
+   "sound": "Summen, Tapete knistert",
+   "einblendung": "Stempel: FLUR, 17:59"
+  },
+  {
+   "start": 54.0,
+   "ende": 56.0,
+   "bild": "Rüdiger klopft den Staub von den Händen",
+   "kamera": "Halbnah, stark überstrahlt",
+   "sprecher": "RÜDIGER",
+   "text": "Erledigt.",
+   "sound": "Wanduhr schlägt sechs",
+   "einblendung": "Stempel: FLUR, 18:00"
+  },
+  {
+   "start": 56.0,
+   "ende": 61.0,
+   "bild": "Gisela kommt herein und drückt den Lichtschalter. Neben der Sonne geht brav die zweite, alte Birne an",
+   "kamera": "Nah auf den Schalter, Schwenk zur Lampe, lange halten",
+   "sprecher": "GISELA",
+   "text": "Der Schalter war aus.",
+   "sound": "Klick, sonst nichts",
+   "einblendung": "1 Rüd hätte gereicht"
+  },
+  {
+   "start": 61.0,
+   "ende": 65.0,
+   "bild": "Frau Petersen sitzt bei Kerzenlicht. Vom Ficus fällt ein Blatt, sie leuchtet ihm nach",
+   "kamera": "Feste Kamera am Schreibtisch",
+   "sprecher": "PETERSEN",
+   "text": "Wie viel Watt hatte die Sonne?",
+   "sound": "Tastatur, Kerze flackert",
+   "einblendung": "Stempel: VERSICHERUNG, 18:01"
+  },
+  {
+   "start": 65.0,
+   "ende": 70.0,
+   "bild": "CLIFFHANGER: Rüdiger schaut aus dem Fenster. Die Welt ist stockdunkel, nur Frühaufs Garten liegt in hellem Sonnenschein. Er mäht",
+   "kamera": "Langsamer Zoom durchs Fenster",
+   "sprecher": "FRÜHAUF",
+   "text": "Ach. Heute erst?",
+   "sound": "Rasenmäher, weit entfernt",
+   "einblendung": "Was soll Rüdiger als Nächstes erledigen?"
+  }
+ ]
+}
