@@ -1,0 +1,19 @@
+e01|0.15|4.05|Rüdiger muss die Mülltonne an die Straße stellen. Er hat zwei Minuten.
+e02|4.15|5.60|Leider klemmt ein Rad.
+e03|5.68|7.25|Rüdiger sagt: Das ham wir gleich!
+e04|7.75|10.20|Er schiebt ein bisschen zu fest.
+e05|11.35|14.40|Jetzt muss er die Tonne wieder einholen.
+e06|14.95|18.60|Die Müllabfuhr macht gerade Pause und bekommt nichts mit.
+e07|19.80|21.75|Die Tonne bleibt in einer Wolke hängen.
+e08|21.85|24.85|Zum Glück hat Rüdiger eine Klappleiter dabei.
+e09|25.95|28.20|Er will sie herunterkicken und trifft den Mond.
+e10|28.40|31.00|Den schiebt er schnell wieder zurück.
+e11|31.40|34.70|An der Nordsee fällt deshalb heute die Flut aus.
+e12|35.60|38.50|Im Weltall trennt er noch schnell den Müll.
+e13|38.75|40.50|Sein Nachbar war schon früher da.
+e14|41.55|44.20|Der Restmüll kommt ins Schwarze Loch.
+e15|44.35|46.60|Das Universum leider auch.
+e16|46.95|48.50|Punkt acht steht die Tonne da.
+e17|49.75|52.10|Nur ist heute Altpapier dran.
+e18|52.95|56.00|Die Versicherung hat dazu noch ein paar Fragen.
+e19|56.70|59.60|Aber Rüdiger muss jetzt erst mal Brötchen holen.
