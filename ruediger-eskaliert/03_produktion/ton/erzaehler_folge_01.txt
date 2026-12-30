@@ -1,20 +1,19 @@
 e01|0.15|4.05|Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten.
-e02|4.15|5.62|Das Rad klemmt. Schlecht fürs Rad.
-e03|5.75|7.30|Rüdiger sagt: Das ham wir gleich.
+e02|4.15|5.70|Das Rad klemmt. Schlecht fürs Rad.
+e03|5.75|7.30|Das ham wir gleich.
 e04|7.70|10.30|Er schiebt mit Gefühl. Das Gefühl ist Wut.
-e05|11.30|14.50|Die Tonne fährt jetzt zweihundert. In der Dreißigerzone.
-e06|15.00|18.60|Die Müllabfuhr macht Pause. Seit zweitausendneun.
-e07|19.80|21.75|Die Tonne parkt in einer Wolke.
-e08|21.90|25.60|Rüdiger holt die kleine Leiter. Vierhundert Kilometer.
-e09|25.95|27.05|Ein sanfter Tritt.
-e10|27.35|29.00|Der Mond ist jetzt gebraucht.
-e11|29.15|31.05|Er rückt ihn gerade. Fast.
-e12|31.40|34.80|An der Nordsee ist Ebbe. Bis auf Weiteres.
-e13|35.60|38.60|Er trennt das Sonnensystem. Nach Farben.
-e14|38.75|40.80|Der Nachbar war schon um sechs da.
-e15|41.55|44.20|Die Tonne kommt ins Schwarze Loch. Restmüll.
-e16|44.40|46.60|Das Universum kommt mit.
-e17|46.95|48.60|Acht Uhr. Die Tonne steht.
-e18|49.90|52.10|Heute ist leider Altpapier.
-e19|52.95|56.10|Die Versicherung hat eine Frage. Eigentlich neunhundert.
-e20|56.60|59.75|Rüdiger muss Brötchen holen. Das Universum zittert.
+e05|11.30|14.50|Zweihundert. In der Dreißigerzone. Schönes Foto.
+e06|14.75|18.70|Die Müllabfuhr macht Pause. Seit zweitausendneun.
+e07|19.80|21.60|Die Tonne nimmt die Skischanze.
+e08|21.75|23.60|Haltungsnote: neun Komma fünf.
+e09|23.70|25.40|Jetzt parkt sie in einer Wolke.
+e10|25.55|28.10|Rüdiger holt die kleine Leiter.
+e11|28.60|32.00|Reihe zwölf wollte eigentlich nur Tomatensaft.
+e12|33.05|34.80|Ein sanfter Tritt.
+e13|35.30|37.20|Die Nordsee ist jetzt woanders.
+e14|37.70|40.40|Ein Angler wartet auf Montag.
+e15|41.60|46.40|Zum Glück fährt die Nordsee in seine Richtung.
+e16|46.95|49.40|Acht Uhr. Die Tonne steht.
+e17|49.85|52.10|Heute ist leider Altpapier.
+e18|52.95|56.10|Die Versicherung hat eine Frage. Eigentlich neunhundert.
+e19|56.50|59.75|Rüdiger muss Brötchen holen. Deutschland zittert.
