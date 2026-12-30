@@ -1,0 +1,17 @@
+e01|0.15|3.62|Rüdiger öffnet ein Glas. Ein Glas. Zwei Minuten.
+e02|3.82|6.93|Der Deckel klemmt. Das ist sein gutes Recht.
+e03|7.94|9.29|Das ham wa gleich.
+e04|9.49|13.07|Gummihandschuh. Schraubstock. Freundliche Worte.
+e05|13.27|16.85|Ein Bauer leiht ihm den Traktor. Und das Feld.
+e06|17.05|20.63|Zwei Lokomotiven ziehen. In verschiedene Richtungen.
+e07|20.83|24.41|Ein Fahrgast ist eingestiegen. Er fährt nirgendwohin.
+e08|24.61|27.25|Die Gurken schwimmen ruhig weiter.
+e09|27.45|31.5|Im Hafen gibt es eine Drehbrücke.
+e10|32.52|33.87|Das ham wa gleich.
+e11|34.07|38.12|Der Deckel hält. Die Stadt dreht sich.
+e12|38.32|41.9|Ein Taxi ist nach einer Runde schon da.
+e13|42.1|45.21|Es macht plopp.
+e14|45.41|48.99|Achtzehn Uhr. Die Gäste setzen sich.
+e15|49.19|53.24|Es sind leider Rote Bete.
+e16|53.44|58.01|Rüdiger muss ein Paket annehmen. Der Zoll zittert.
+e17|58.18|59.86|Das ham wa gleich.
