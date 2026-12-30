@@ -82,7 +82,7 @@ Die Zeiten sind Startwerte. Nach zehn Folgen zählen deine eigenen Zahlen.
 
 ## Musik
 
-- **Track „Restmüll“:** eigene Komposition, für alle Plattformen.
+- **Eigener Phonk-Track:** in Arbeit, für alle Plattformen.
 - **ACIDTEKK:** nur auf TikTok. Am saubersten ist es, das Video ohne Musik hochzuladen und den Song in der TikTok-App leise dazuzulegen.
 
 ## Vor dem Start prüfen
