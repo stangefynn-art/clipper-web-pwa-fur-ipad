@@ -341,15 +341,29 @@ def s25():
     return u
 B_ = [('01',0,4,s01),('02',4,8,s02),('03a',8,10,s03),('03b',10,11.2,s03b),('04',11.2,14,s04),('K1',14,15,ritual(1,.47)),('05',15,21,s05),('K2',21,23,ritual(2,.95)),('07',23,30,s07),('08',30,39,s08),('K3',39,41,ritual(3,.95)),('09',41,45,s_schanze),('09b',45,49,s_jury),('10',49,53,s10),('11',53,59,s11),('12',59,67,s_flug),('K4',67,69,ritual(4,.95)),('13',69,73,s_tritt),('14',73,77,s_einschlag),('15',77,85,s15),('K5',85,87,ritual(5,.95)),('16',87,93,s_welle1),('16b',93,98,s_welle2),('22',98,102,s22),('23',102,111,s23),('24',111,118,s24),('25',118,126,s25)]
 SCHNITTE = [(n, T(a), T(b), f) for n,a,b,f in B_]
-if __name__ == '__main__':
+def grafikkarte():
+    """Nutzt eine Nvidia-Karte (OptiX, sonst CUDA). RUEDI_CPU=1 erzwingt den Prozessor."""
+    if os.environ.get('RUEDI_CPU'): return None
+    try: p = bpy.context.preferences.addons['cycles'].preferences
+    except KeyError: return None
+    for art in ('OPTIX', 'CUDA'):
+        try: p.compute_device_type = art; p.refresh_devices() if hasattr(p, 'refresh_devices') else p.get_devices()
+        except Exception: continue
+        d = [x for x in p.devices if x.type == art]
+        if d:
+            for x in p.devices: x.use = x.type == art
+            print('GRAFIKKARTE', art, ', '.join(x.name for x in d), flush=True); return art
+    print('KEINE NVIDIA-KARTE GEFUNDEN, der Prozessor rechnet', flush=True); return None
+def haupt(SCHNITTE):
+    """Rendert eine Folge. SCHNITTE: (Name, Anfang, Ende, Baufunktion) in Sekunden."""
     aus, hoehe, samples, schritt = pathlib.Path(sys.argv[1]).resolve(), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); wahl = sys.argv[5]; teil, teile = map(int, (sys.argv[6] if len(sys.argv) > 6 else '0/1').split('/')); aus.mkdir(parents=True, exist_ok=True)
-    N = int(SCHNITTE[-1][2]*FPS)
+    N = int(SCHNITTE[-1][2]*FPS+1e-6); gpu = grafikkarte()
     liste = range(N) if wahl == 'alle' else [int(x) for x in wahl.split(',')] if ':' not in wahl else range(*map(int, wahl.split(':')))
     for name, a, b, bau in SCHNITTE:
         i0, i1 = math.ceil(a*FPS-1e-6), math.ceil(b*FPS-1e-6); soll = [i for i in liste if i0 <= i < i1 and i % schritt == 0 and (i//schritt) % teile == teil and not (aus/f'{i:05d}.png').exists()]
         if not soll: continue
-        neu(); u = bau(); s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
-        r.resolution_x, r.resolution_y = hoehe*9//16, hoehe; r.threads_mode = 'FIXED'; r.threads = max(1, 4//teile); r.use_persistent_data = False; r.image_settings.file_format = 'PNG'; r.fps = FPS; s.view_settings.view_transform = 'AgX'
+        neu(); u = bau(); s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.device = 'GPU' if gpu else 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.denoiser = 'OPTIX' if gpu == 'OPTIX' else 'OPENIMAGEDENOISE'; c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
+        r.resolution_x, r.resolution_y = hoehe*9//16, hoehe; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('RUEDI_KERNE') or max(1, (os.cpu_count() or 4)//teile)); r.use_persistent_data = False; r.image_settings.file_format = 'PNG'; r.fps = FPS; s.view_settings.view_transform = 'AgX'
         for l in ('AgX - Punchy','Punchy'):
             try: s.view_settings.look = l; break
             except TypeError: pass
@@ -368,3 +382,4 @@ if __name__ == '__main__':
                         if (Vector(p2[k_])-Vector(p1[k_])).length > 6 and pfad == 'location' and o.parent: continue
                         for fr, p in ((9,p0),(10,p1),(11,p2)): setattr(o, pfad, p[k_]); o.keyframe_insert(pfad, frame=fr)
             s.frame_set(10); r.filepath = str(aus/f'tmp_{teil}_{i:05d}.png'); t0 = time.time(); bpy.ops.render.render(write_still=True); os.replace(r.filepath, aus/f'{i:05d}.png'); print('BILD', i, name, round(time.time()-t0, 1), flush=True)
+if __name__ == '__main__': haupt(SCHNITTE)

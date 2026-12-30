@@ -160,7 +160,7 @@ Der Koffer ist beleidigt. Aber noch offen.|Schloss klappt langsam auf
 Eine Dampfwalze fährt vor. Und zurück.|Walze, Koffer unverändert
 Der Fahrer hat Frühstückspause. Das Brot ist jetzt sehr dünn.|Ruhiger Gag: Er hält es gegen das Licht
 Rüdiger packt noch eine Jacke ein. Für abends.|Ganz kleine Falte
-Falls es dort kein Haus gibt, nimmt er seins mit.|Er schaut am Haus hoch
+Das Haus nimmt er auch mit. Falls eins fehlt.|Er schaut am Haus hoch
 R|Knopf
 Er faltet es. An der gestrichelten Linie.|Haus klappt nach und nach zusammen
 Gisela frühstückt weiter. Seitlich.|Ruhiger Gag: Gisela im halb gefalteten Zimmer
