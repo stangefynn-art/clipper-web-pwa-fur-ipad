@@ -44,7 +44,7 @@ def ab():
     return u
 def hecken():
     tag(); boden(); W = gelenk('Garten'); random.seed(3); la = [mat('laub%d'%i,c,.9) for i,c in enumerate(((.10,.26,.05),(.16,.34,.05),(.07,.21,.07)))]; X = [4.5+6*i for i in range(4)]; Bl = []
-    [haus(-8+7*i,14,[(.80,.42,.24),(.85,.66,.38),(.10,.34,.38),(.55,.22,.20)][i%4],4.4) for i in range(5)]
+    [haus(-8+7*i,16,[(.80,.42,.24),(.85,.66,.38),(.10,.34,.38),(.55,.22,.20)][i%4],4.4) for i in range(5)]
     def silh(y, z): return (abs(y) < .55 and z < 1.0) or ((y-.0)**2/.36+(z-1.55)**2/.42 < 1) or (abs(y) < 1.0 and 1.0 < z < 1.4)
     M = [([],[]) for _ in la]
     for x in X:
@@ -54,11 +54,11 @@ def hecken():
                 if silh(y,z): Bl.append((quader((x+random.uniform(-.05,.05),y,z),(.62,.56,.56),la[c],W,.09),x)); continue
                 v, f = M[c]; q = len(v); n = random.uniform(-.09,.09); v += [(x+n+a*.32,y+b*.28,z+d*.28) for a in (-1,1) for b in (-1,1) for d in (-1,1)]; f += [tuple(q+i for i in p) for p in ((0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3))]
     for (v,f),m in zip(M,la): o = netz(v,f,m,W); o.data.shade_flat(); b = o.modifiers.new('b','BEVEL'); b.width = .07; b.segments = 2
-    g, Ra, F = maeher(True); R = ruediger(1,.7); v = 9.0; L0 = [(o,o.location.copy(),x,Vector((random.uniform(3,8),random.uniform(-4,4),random.uniform(1,5)))) for o,x in Bl]; k = Kam(27)
+    g, Ra, F = maeher(True); R = ruediger(1,.7); v = 13.0; L0 = [(o,o.location.copy(),x,Vector((random.uniform(3,8),random.uniform(-4,4),random.uniform(1,5)))) for o,x in Bl]; k = Kam(27)
     def u(t):
         x = -1+v*t; g.location = (x,0,.03+.05*abs(sin(t*25))); g.rotation_euler = (0,0,pi/2); F(t); fliegt(R,t); R.w.rotation_euler[2] = pi/2; R.w.location = (x-2.95,0,.45+.08*sin(t*8))
         for o,p,hx,d in L0: q = max(0,t-(hx-.5+1)/v); o.location = p+d*q+Vector((0,0,-4.9*q*q)); o.rotation_euler = d*q
-        k((x-5.4+.5*sin(t),-3.0,3.0), (x+4.6,.1,1.0), 27, .06*sin(t*3), .02, t)
+        z = e(t,1.9,2.6); h = 1-e(t,.7,1.65); k((31.0-1.5*z,1.9*(1-z),2.5-.8*z+3.6*h), (21-5*h,0,1.45), 27, .04*sin(t*3), stoss(t,1.72,.16)+.006, t)
     return u
 def golf():
     tag(); boden((.17,.42,.06),'gruen'); random.seed(8); [kugel((random.uniform(-26,26),30+random.uniform(0,9),0),(random.uniform(5,9),4,random.uniform(1.5,3.2)),mat('huegel%d'%(i%2),((.10,.30,.05),(.13,.36,.06))[i%2],.9)) for i in range(9)]; [baeume([(x,y,1.5)]) for x,y in ((-7,18),(6.5,16),(11,20),(-12,22))]; kugel((2.6,6,-.10),(1.7,1.1,.16),mat('sand',(.80,.66,.42),1)); 
@@ -146,4 +146,5 @@ def falsch():
         R.ort(-1.25,-.9,0,.25); R.steh(); q = e(t,.9,2.0); R.K.rotation_euler = (0,0,.25+.65*q); Fr.ort(-2.55,.0,0,.45); Fr.arme[1].setze(((.25,0,1.82),(.52,-.15,2.0),(.55+.12*sin(t*9),-.25,2.35))); Fr.K.rotation_euler = (0,.06*sin(t*5),.1); k(mix((-1.6,-7.0,1.7),(2.0,-7.6,1.75),q), mix((-1.65,0,1.55),(1.8,0,1.35),q), 33, 0, 0, t)
     return u
 SCHNITTE = plan([('01',7,auftrag('MITTAGSRUHE\nAB 12:00',.24,None,None,7)),('02',7,nickt),('K1',2,ritual(1,.95)),('03',3,zoom(1)),('04',7,duesen),('05',8,ab),('06',6,hecken),('07',7,golf),('08',9,schafblick),('09',8,stadion()),('10',5,stadion(True)),('11',9,kahl),('K2',2,ritual(2,.95)),('12',3,zoom(2)),('13',9,streifen),('14',9,ruhe),('15',10,falsch),('16',15,schluss('GURKENGLAS!\n2 MINUTEN',.24,15))])
+ORT = {'01':'VORGARTEN','02':'VORGARTEN','04':'VORGARTEN','05':'VORGARTEN','06':'NACHBARSCHAFT','07':'GOLFPLATZ','08':'WEIDE','09':'STADION','10':'STADION','11':'IRGENDWO','13':'DEUTSCHLAND','14':'VORGARTEN','15':'VORGARTEN','16':'VORGARTEN'}
 if __name__ == '__main__': haupt(SCHNITTE)

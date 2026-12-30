@@ -1,0 +1,17 @@
+e01|0.15|3.62|Rüdiger holt Brötchen. Zwei Stück. Drei Minuten.
+e02|3.82|7.4|Die Ampel ist rot. Es kommt niemand.
+e03|8.41|9.76|Das ham wa gleich.
+e04|9.96|13.07|Er nimmt die Abkürzung. Durchs Möbelhaus.
+e05|13.27|15.43|Er hat jetzt Teelichter.
+e06|15.63|19.69|Der Bürostuhl war im Angebot. Die Bremse nicht.
+e07|19.89|24.41|Eine Politesse schreibt ihm einen Zettel. Er unterschreibt.
+e08|24.61|27.25|In der Waschanlage nimmt er Wachs.
+e09|27.45|31.03|Der Bäcker dreht gerade das Schild um.
+e10|32.05|33.39|Das ham wa gleich.
+e11|33.59|35.76|Er kommt rechtzeitig. Mit achtzig.
+e12|35.96|40.48|Die Bäckerei liefert heute aus. Sich selbst.
+e13|40.68|45.21|Eine Kundin bleibt in der Schlange. Sie war dran.
+e14|45.41|48.99|Achtzehn Uhr. Zwei Brötchen.
+e15|49.19|53.24|Gisela hat leider noch welche eingefroren.
+e16|53.44|58.01|Rüdiger muss eine Birne wechseln. Das Stromnetz zittert.
+e17|58.18|59.86|Das ham wa gleich.

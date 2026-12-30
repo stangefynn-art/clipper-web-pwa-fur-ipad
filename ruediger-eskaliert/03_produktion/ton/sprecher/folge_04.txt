@@ -1,0 +1,17 @@
+e01|0.15|3.62|Rüdiger mäht den Rasen. Vier Quadratmeter. Drei Minuten.
+e02|3.82|6.93|Der Mäher springt nicht an. Er hatte ihn gegrüßt.
+e03|7.94|9.29|Das ham wa gleich.
+e04|9.49|12.6|Er nimmt den Motor vom Laubbläser. Alle vier.
+e05|12.8|16.38|Der Rasen ist fertig. Der Mäher nicht.
+e06|16.58|19.22|Vier Hecken sind jetzt Durchgänge.
+e07|19.42|22.52|Auf Loch neun ist jetzt überall Loch neun.
+e08|22.72|26.78|Ein Schaf sieht zu. Es war hier angestellt.
+e09|26.98|30.56|Im Stadion läuft das Finale. Jetzt läuft es weg.
+e10|30.76|32.92|Der Schiedsrichter gibt Abseits.
+e11|33.12|37.18|Der Tank ist fast leer. Deutschland auch.
+e12|38.19|39.54|Das ham wa gleich.
+e13|39.74|43.79|Von oben sieht es sehr ordentlich aus.
+e14|43.99|48.05|Zwölf Uhr. Ruhe.
+e15|48.25|52.77|Es war leider Frühaufs Rasen.
+e16|52.97|58.01|Rüdiger muss ein Glas öffnen. Der Hafen zittert.
+e17|58.18|59.86|Das ham wa gleich.

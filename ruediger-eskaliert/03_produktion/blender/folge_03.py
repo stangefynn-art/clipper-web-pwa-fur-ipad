@@ -148,4 +148,5 @@ def schalter():
     return u
 abend = lambda: flur(.35)
 SCHNITTE = plan([('01',7,auftrag('LICHT IM\nFLUR!\n20:00',.29,None,abend,7)),('02',7,leiter_weg),('K1',2,ritual(1,.95)),('03',3,zoom(1,abend)),('04',8,moebelturm),('05',7,dachluke),('06',8,ausblick),('07',8,waerter),('08',6,fernlicht),('09',7,eindrehen()),('10',5,eindrehen(True)),('K2',2,ritual(2,.95)),('11',3,zoom(2,abend)),('12',8,laufrad),('13',8,landkarte),('14',8,anleger),('15',6,hell),('16',7,schalter),('17',16,schluss('RASEN!\n12:00',.34,16))])
+ORT = {'01':'FLUR','02':'FLUR','04':'FLUR','05':'DACH','06':'STRASSE','07':'LEUCHTTURM','08':'INNENSTADT','09':'FLUR','10':'FLUR','12':'KRAFTWERK','13':'DEUTSCHLAND','14':'VORGARTEN','15':'FLUR','16':'FLUR','17':'VORGARTEN'}
 if __name__ == '__main__': haupt(SCHNITTE)

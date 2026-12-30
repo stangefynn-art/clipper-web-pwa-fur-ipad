@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 T = lambda b: 0 if b == 0 else .36+.47263*b
 FPS, W, H = 24, 1080, 1920; CR, AU, OR = (255,244,222), (62,22,58), (255,118,30); SCHRIFT = str(Path(__file__).parent/'schrift'/'Baloo2-ExtraBold.ttf'); _f = {}
 def F(s): s = max(8,int(s)); _f.setdefault(s, ImageFont.truetype(SCHRIFT, s)); return _f[s]
-U = json.load(open(sys.argv[1]))
+U = json.load(open(sys.argv[1], encoding='utf-8')) if Path(sys.argv[0]).name == 'einblendungen.py' else []
 WICHTIG = {'Tonne','Meter.','Minuten.','klemmt.','Rad.','gleich.','Wut.','200!','Dreißigerzone.','Foto.','2009.','Skischanze.','9,5!','Wolke.','Leiter.','Tomatensaft.','Tritt.','woanders.','Montag.','Richtung.','steht.','Altpapier.','900.','Brötchen','zittert.'}
 FOTO = None if not (Path(__file__).parent/'blitzfoto_folge_01.png').exists() else Image.open(Path(__file__).parent/'blitzfoto_folge_01.png').convert('RGBA')
 ST = [(0,T(14),'VORGARTEN','7:58',0),(T(15),T(21),'NACHBARSCHAFT','7:58',0),(T(23),T(30),'INNENSTADT','7:58',0),(T(30),T(39),'MÜLLABFUHR, PAUSE','7:59',0),(T(41),T(49),'SKISCHANZE','7:59',0),(T(49),T(53),'ÜBER DEN WOLKEN','7:59',0),(T(53),T(59),'LEITER','7:59',0),(T(59),T(67),'FLUG, REIHE ZWÖLF','7:59',0),(T(69),T(73),'ÜBER DEN WOLKEN','7:59',0),(T(73),T(85),'NORDSEE','7:59',0),(T(87),T(98),'DEUTSCHLAND','7:59',0),

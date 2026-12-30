@@ -1,1 +1,5 @@
 __pycache__/
+.pc/
+ausgabe/
+ton/*.wav
+ton/*.json

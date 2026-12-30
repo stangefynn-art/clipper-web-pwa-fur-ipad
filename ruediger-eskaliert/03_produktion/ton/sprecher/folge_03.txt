@@ -1,0 +1,18 @@
+e01|0.15|3.62|Rüdiger wechselt eine Birne. Eine. Vier Minuten.
+e02|3.82|6.93|Die Leiter ist verliehen. Seit neun Jahren.
+e03|7.94|9.29|Das ham wa gleich.
+e04|9.49|13.07|Er stapelt Möbel. Oben wohnt jetzt ein Klavier.
+e05|13.27|16.38|Er kommt an. Etwas zu weit.
+e06|16.58|20.16|Die Birne ist ihm zu schwach. Er kennt eine stärkere.
+e07|20.36|23.94|Der Leuchtturmwärter sucht den Schalter.
+e08|24.14|26.78|Rüdiger hat jetzt Fernlicht.
+e09|26.98|30.09|Sie passt ins Gewinde. Das Gewinde weint.
+e10|30.29|32.45|Nur fehlt etwas Strom.
+e11|33.46|34.81|Das ham wa gleich.
+e12|35.01|38.59|Er hilft im Kraftwerk aus. Ehrenamtlich.
+e13|38.79|42.37|Deutschland ist kurz dunkel. Der Flur nicht.
+e14|42.57|46.16|Im Vorgarten legt eine Fähre an.
+e15|46.36|48.99|Zwanzig Uhr. Gisela kommt.
+e16|49.19|52.3|Der Schalter war leider aus.
+e17|52.5|58.01|Rüdiger muss den Rasen mähen. Der Fußball zittert.
+e18|58.18|59.86|Das ham wa gleich.
