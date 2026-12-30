@@ -75,9 +75,9 @@ def bild(t):
         q = t-T(45); h = 3+int(q/.12)*4 if q < .72 else 27*math.exp((q-.72)*3.62); w = f'{h:,.0f} m'.replace(',','.') if h < 1000 else f'{h/1000:,.0f} km'.replace(',','.'); lege(im, tafel(w), 800, 480, 1+.05*math.sin(q*40), -3)
     for a, b, w in U:
         if a <= t < b:
-            q = min(1, (t-a)/.09); s = .72+.40*q-.12*max(0, min(1, (t-a-.09)/.08)); g = 205 if w == 'gleich.' else 168 if w in WICHTIG else 142; g = min(g, 142*960/max(1, F(142).getlength(w))); y = 1400 if t < T(111) or t > T(118) else 1390; x = 540+(8*math.sin(t*90) if w == 'gleich.' and t-a < .5 else 0); d = ImageDraw.Draw(im); txt(d, (x,y), w, F(g*s), OR if w in WICHTIG else CR, 17); break
+            q = min(1, (t-a)/.09); s = .72+.40*q-.12*max(0, min(1, (t-a-.09)/.08)); g = 205 if w == 'gleich.' else 168 if w in WICHTIG else 142; g = min(g, 142*960/max(1, F(142).getlength(w))); y = 1400 if t < T(118)+1.6 else 1325; x = 540+(8*math.sin(t*90) if w == 'gleich.' and t-a < .5 else 0); d = ImageDraw.Draw(im); txt(d, (x,y), w, F(g*s), OR if w in WICHTIG else CR, 17); break
     if 52.15 <= t < T(111): q = min(1, (t-52.15)/.12); lege(im, band('1 Rüd hätte gereicht.'), 540, 1400, .7+.3*q, -2)
-    if t >= T(118)+1.75: q = min(1, (t-T(118)-1.75)/.15); lege(im, band('Was soll Rüdiger als', 'Nächstes erledigen?'), 540, 1470, .7+.3*q, -2)
+    if t >= T(118)+1.75: q = min(1, (t-T(118)-1.75)/.15); lege(im, band('Was soll Rüdiger als', 'Nächstes erledigen?'), 540, 1550, .7+.3*q, -2)
     for t0, dauer, st in ((T(15),.12,.75),(T(54)+1.2,.14,.8),(T(41)+.76,.08,.45),(T(93)+2.08,.06,.6),(T(118),.10,.6),(c0+.0,0,0)):
         if dauer and t0 <= t < t0+dauer: im = Image.alpha_composite(im, Image.new('RGBA', (W,H), (255,246,228,int(255*st*(1-(t-t0)/dauer)))))
     return im

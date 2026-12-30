@@ -1,6 +1,6 @@
 e01|0.15|4.05|Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten.
 e02|4.15|5.62|Das Rad klemmt. Schlecht fürs Rad.
-e03|5.68|7.30|Rüdiger sagt: Das ham wir gleich.
+e03|5.75|7.30|Rüdiger sagt: Das ham wir gleich.
 e04|7.70|10.30|Er schiebt mit Gefühl. Das Gefühl ist Wut.
 e05|11.30|14.50|Die Tonne fährt jetzt zweihundert. In der Dreißigerzone.
 e06|15.00|18.60|Die Müllabfuhr macht Pause. Seit zweitausendneun.
