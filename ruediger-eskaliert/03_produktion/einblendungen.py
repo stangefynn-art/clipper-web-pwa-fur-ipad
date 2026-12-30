@@ -7,9 +7,17 @@ T = lambda b: 0 if b == 0 else .36+.47263*b
 FPS, W, H = 24, 1080, 1920; CR, AU, OR = (255,244,222), (62,22,58), (255,118,30); SCHRIFT = str(Path(__file__).parent/'schrift'/'Baloo2-ExtraBold.ttf'); _f = {}
 def F(s): s = max(8,int(s)); _f.setdefault(s, ImageFont.truetype(SCHRIFT, s)); return _f[s]
 U = json.load(open(sys.argv[1]))
-WICHTIG = {'Müllabfuhr.','7:58','klemmt.','gleich!','leicht','schneller.','uns?','fest.','Klappleiter','Mondes.','Verlagerung','Papier.','Verpackung.','erst?','Restmüll.','Erledigt.','Altpapier.','Mond','beschädigt?'}
-ST = [(0,T(14),'VORGARTEN','7:58',1),(T(15),T(21),'NACHBARSCHAFT','7:58',0),(T(23),T(30),'INNENSTADT','7:58',0),(T(30),T(39),'MÜLLABFUHR, PAUSE','7:59',0),(T(41),T(45),'ÜBER DEN WOLKEN','7:59',0),(T(45),T(52),'LEITER','7:59',0),(T(54),T(65),'MOND','7:59',0),(T(65),T(73),'NORDSEE','7:59',0),
+WICHTIG = {'acht','Straße.','drei','Meter.','klemmt.','gleich!','weit','zurückholen.','uns?','fest.','Klappleiter.','falsche','Richtung.','trenne','Müll.','erst?','Restmüll.','Erledigt.','Altpapier.','Mond','beschädigt?'}
+ST = [(0,T(14),'VORGARTEN','7:58',0),(T(15),T(21),'NACHBARSCHAFT','7:58',0),(T(23),T(30),'INNENSTADT','7:58',0),(T(30),T(39),'MÜLLABFUHR, PAUSE','7:59',0),(T(41),T(45),'ÜBER DEN WOLKEN','7:59',0),(T(45),T(52),'LEITER','7:59',0),(T(54),T(65),'MOND','7:59',0),(T(65),T(73),'NORDSEE','7:59',0),
  (T(75),T(75)+.55,'MARS','7:59',0),(T(75)+.55,T(75)+1.75,'NEPTUN','7:59',0),(T(75)+1.75,T(81),'SONNE','7:59',0),(T(81),T(85),'NEPTUN','7:59',0),(T(87),T(98),'RAND DES UNIVERSUMS','7:59',0),(T(98),T(111),'VORGARTEN','8:00',0),(T(111),T(118),'VERSICHERUNG','8:01',0),(T(118),T(126),'VORGARTEN','8:01',0)]
+# Roter Faden: Entfernung der Tonne bis zur Straße. Zeitfenster, Anfang, Ende in Metern
+WEG = [(2.3,T(14),3,3),(T(15),T(21),3,420),(T(23),T(30),420,9500),(T(41),T(45),9500,12000),(T(54),T(65),12000,384400e3),(T(75),T(81),384400e3,4.5e12),(T(87),T(93),4.5e12,1e30),(T(98)+.2,T(102)+2.95,0,0)]
+def weg(t):
+    for a, b, v0, v1 in WEG:
+        if a <= t < b:
+            u = min(1, max(0, (t-a-.1)/1.1)); v = v1 if u >= 1 or v0 == v1 else math.exp(math.log(v0)+(math.log(v1)-math.log(v0))*(1-(1-u)**2))
+            w = 'ZU WEIT' if v > 1e20 else f'{v/1e12:.1f} Mrd. km'.replace('.',',',1) if v >= 1e12 else f'{v/1e9:.0f} Mio. km' if v >= 1e9 else f'{v/1e3:,.0f} km'.replace(',','.') if v >= 1000 else f'{v:.0f} m'
+            return 'BIS ZUR STRASSE: '+w, v0 == 0
 # Zeitfenster, Startwert, Endwert, Status, Glieder vorher, nachher
 ZS = [(T(8),T(14),1,1,'hätte gereicht',2,2),(T(15),T(21),1,12,'Nachbar guckt',2,3),(T(23),T(30),12,340,'Nachbar ruft an',3,4),(T(41),T(52),340,18000,'Nachbar zieht um',4,5),(T(54),T(65),18000,5e6,'Kontinent zieht um',5,6),(T(75)+.62,T(81),5e6,9e10,'Sonne beschwert sich',6,8),(T(87),T(98),9e10,9e15,'nicht versichert',8,10)]
 def zahl(v):
@@ -53,6 +61,9 @@ def bild(t):
         if a <= t < b:
             if a == T(87) and saug: q = min(1, saug/1.25)**2; lege(im, stempel(ort,uhr,0), 480+(560-480)*q+240*math.sin(q*7)*(1-q), 250+(800-250)*q, 1-q, 4+500*q); break
             q = t-a; k = 1+.9*max(0, 1-q/.13); s = stempel(ort, uhr, frist and t > 2.3); br = min(1, 960/s.width); lege(im, s, 40+s.width*br/2+4*math.sin(q*60)*math.exp(-q*14), 250+(45 if s.height > 200 else 0), k*br, 2.5, min(1, q/.05+.2)); break
+    q = weg(t)
+    if q:
+        f = F(46); w = int(f.getlength(q[0])); d = ImageDraw.Draw(im); d.rounded_rectangle((52,328,52+w+44,408), 20, fill=(20,125,95) if q[1] else OR, outline=AU, width=6); d.text((74+w/2,367), q[0], font=f, fill=CR, anchor='mm', stroke_width=3, stroke_fill=AU)
     if t < T(93) or saug < 1.5:
         z = zollstock(t)
         if z is not None:
@@ -65,7 +76,7 @@ def bild(t):
     for a, b, w in U:
         if a <= t < b:
             q = min(1, (t-a)/.09); s = .72+.40*q-.12*max(0, min(1, (t-a-.09)/.08)); g = 205 if w == 'gleich!' else 168 if w in WICHTIG else 142; g = min(g, 142*960/max(1, F(142).getlength(w))); y = 1400 if t < T(111) or t > T(118) else 1390; x = 540+(8*math.sin(t*90) if w == 'gleich!' and t-a < .5 else 0); d = ImageDraw.Draw(im); txt(d, (x,y), w, F(g*s), OR if w in WICHTIG else CR, 17); break
-    if 51.45 <= t < T(111): q = min(1, (t-51.45)/.12); lege(im, band('1 Rüd hätte gereicht.'), 540, 1400, .7+.3*q, -2)
+    if 51.7 <= t < T(111): q = min(1, (t-51.7)/.12); lege(im, band('1 Rüd hätte gereicht.'), 540, 1400, .7+.3*q, -2)
     if t >= T(118)+1.75: q = min(1, (t-T(118)-1.75)/.15); lege(im, band('Was soll Rüdiger als', 'Nächstes erledigen?'), 540, 1470, .7+.3*q, -2)
     for t0, dauer, st in ((T(15),.12,.75),(T(54)+1.2,.14,.8),(T(41)+.76,.08,.45),(T(93)+2.08,.06,.6),(T(118),.10,.6),(c0+.0,0,0)):
         if dauer and t0 <= t < t0+dauer: im = Image.alpha_composite(im, Image.new('RGBA', (W,H), (255,246,228,int(255*st*(1-(t-t0)/dauer)))))

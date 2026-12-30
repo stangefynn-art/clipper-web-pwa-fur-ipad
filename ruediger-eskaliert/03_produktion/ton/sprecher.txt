@@ -1,18 +1,15 @@
-r01|Um acht kommt die Müllabfuhr.|thorsten-medium|0.98
-r02|Es ist sieben Uhr achtundfünfzig.|thorsten-medium|0.92
-r03|Das Rad klemmt.|thorsten-medium|1.0
-r04|Ärgerlich.|thorsten-medium|0.85
-c1|Das ham wir gleich.|thorsten-medium|1.25
-r05|Ich habe die Tonne leicht angeschoben.|thorsten-medium|1.0
-r06|Am Ortsausgang wurde sie etwas schneller.|thorsten-medium|1.0
-m1|War das eine von uns?|thorsten-medium|1.0
-r07|Dann hing sie oben fest.|thorsten-medium|0.98
-r08|Ich habe die Klappleiter geholt.|thorsten-medium|1.0
-r09|Es kam zu einer leichten Verlagerung des Mondes.|thorsten-medium|0.98
-r10|Blau ist Papier.|thorsten-medium|0.98
-r11|Gelb ist Verpackung.|thorsten-medium|0.95
-f1|Ach. Heute erst?|thorsten-medium|1.1
-r12|Schwarz ist Restmüll.|thorsten-medium|1.1
-r13|Erledigt.|thorsten-medium|1.2
-m2|Heute ist Altpapier.|thorsten-medium|1.1
-p1|War der Mond vorher schon beschädigt?|kerstin-low|1.05
+r01|Die Tonne muss bis acht an die Straße.|vorlage.wav|0.6|0.4
+r02|Das sind drei Meter.|vorlage.wav|0.6|0.4
+r03|Aber das Rad klemmt.|vorlage.wav|0.6|0.4
+c1|Das ham wir gleich!|vorlage.wav|0.9|0.3
+r05|Sie ist etwas zu weit gerollt.|vorlage.wav|0.6|0.4
+r06|Ich muss sie nur kurz zurückholen.|vorlage.wav|0.6|0.4
+m1|War das eine von uns?|vorlage.wav|0.7|0.4
+r07|Jetzt hängt sie oben fest. Ich hole kurz die Klappleiter.|vorlage.wav|0.6|0.4
+r09|Ich wollte sie runterschubsen. Das war die falsche Richtung.|vorlage.wav|0.6|0.4
+r10|Wenn ich schon mal hier bin, trenne ich gleich den Müll.|vorlage.wav|0.6|0.4
+f1|Ach! Heute erst?|vorlage.wav|1.0|0.3
+r12|Und der Rest kommt in den Restmüll.|vorlage.wav|0.6|0.4
+r13|Tonne steht. Erledigt.|vorlage.wav|0.6|0.4
+m2|Heute ist Altpapier.|vorlage.wav|0.6|0.4
+p1|War der Mond vorher schon beschädigt?|kerstin.wav|0.6|0.4

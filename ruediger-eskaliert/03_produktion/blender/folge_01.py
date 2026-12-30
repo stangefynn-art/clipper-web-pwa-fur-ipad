@@ -35,7 +35,7 @@ def s01():
     return u
 # 2 Giselas Zettel knallt in die Kamera
 def s02():
-    vorgarten(); licht_tag(); R = ruediger(0,.1,arm_r=GRIFF); tonne((1.22,.05,.04)); Z = zettel('MÜLL!\n8:00', .50); h = mat('haut_g',(.88,.56,.42),.42,sss=.1); kugel((-.80,-.03,-.42), (.17,.15,.17), h, Z); kugel((-.60,-.06,-.30), (.13,.06,.06), h, Z); schlauch([(-.9,.02,-.5),(-1.5,.2,-1.3),(-1.8,.3,-2.2)], .2, mat('kittel',AUBERGINE,.8), Z); k = Kam(38, 2.0)
+    vorgarten(); licht_tag(); R = ruediger(0,.1,arm_r=GRIFF); tonne((1.22,.05,.04)); Z = zettel('TONNE AN\nDIE STRASSE!\n8:00', .27); h = mat('haut_g',(.88,.56,.42),.42,sss=.1); kugel((-.80,-.03,-.42), (.17,.15,.17), h, Z); kugel((-.60,-.06,-.30), (.13,.06,.06), h, Z); schlauch([(-.9,.02,-.5),(-1.5,.2,-1.3),(-1.8,.3,-2.2)], .2, mat('kittel',AUBERGINE,.8), Z); k = Kam(38, 2.0)
     def u(t):
         q = raus(t, .0, .28); Z.location = mix((.4,-2.4,-1.2),(.03,-2.55,1.46), q); Z.rotation_euler = (0, .5*(1-q)-.05+.035*sin(t*9)*math.exp(-t), .1*(1-q)); k((0,-5.75+.5*e(t,.3,2),1.45), (.06,0,1.42), 38, .03*sin(t*2), stoss(t,.26,.09), t, (0,-2.6,1.5)); R.K.rotation_euler = (0,0,.2*sin(t*3))
     return u
@@ -254,12 +254,12 @@ def s21():
 def haendig(i): g = kugel((0,0,0),(.17,.17,.17),mat('laub0',(.10,.26,.05),.9)); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); return g
 # 22 Erledigt
 def s22():
-    vorgarten(); licht_tag(); R = ruediger(6,1); R.ort(0,0,.04,0); V = taube((1.15,.95,.91),-.5); k = Kam(37,2.4); random.seed(9); m = mat('rauch',(.55,.52,.52),1); Q = [(kugel((0,0,0),.05,m),random.choice((-1,1)),random.random(),random.uniform(-.08,.08)) for _ in range(18)]
+    vorgarten(); licht_tag(); R = ruediger(6,1); R.ort(0,0,.04,0); B = tonne((.98,-.05,.04)); B.scale = (.86,)*3; V = taube((1.15,.95,.91),-.5); k = Kam(37,2.4); random.seed(9); m = mat('rauch',(.55,.52,.52),1); Q = [(kugel((0,0,0),.05,m),random.choice((-1,1)),random.random(),random.uniform(-.08,.08)) for _ in range(18)]
     def u(t):
-        q = raus(t,0,.14); R.ort(0,0,.04+1.6*(1-q),0); d = sin((t-.14)*24)*math.exp(-(t-.14)*6) if t>.14 else 0; R.w.scale = (1+.12*d,1+.12*d,1-.14*d); R.K.rotation_euler = (.0,0,0); R.strähne.rotation_euler = (0,.5*sin(t*17)*math.exp(-t*2),0)
+        q = raus(t,0,.14); R.ort(0,0,.04+1.6*(1-q),0); d = sin((t-.14)*24)*math.exp(-(t-.14)*6) if t>.14 else 0; R.w.scale = (1+.12*d,1+.12*d,1-.14*d); B.location.z = .04+2.2*(1-raus(t,.06,.22)); B.scale = (.86*(1+.08*d),.86*(1+.08*d),.86*(1-.10*d)); R.K.rotation_euler = (.0,0,0); R.strähne.rotation_euler = (0,.5*sin(t*17)*math.exp(-t*2),0)
         w = raus(t,.95,1.1)-e(t,1.45,1.6); s = .06*sin(t*30)*(1.05<t<1.45); R.arme[0].setze(armmix(STEH_L,((-.40,0,1.24),(-.44,-.35,1.05),(-.02,-.62,1.02+s)),w)); R.arme[1].setze(armmix(STEH_R,((.40,0,1.24),(.44,-.35,1.05),(.02,-.62,.98-s)),w))
         for o,s_,ph,dx in Q: p = (ph+t*.75)%1; o.location = (s_*.2+dx+.08*sin(p*7+ph*9),-.12+dx,.16+p*.8); o.scale = (.03+.10*p*(1-p)*3,)*3
-        V.location.z = .91; V.rotation_euler[2] = -.5-.5*e(t,.4,.5); z = e(t,.1,1.9); k(mix((.1,-5.1,1.25),(.0,-4.3,1.4),z), (.05,0,1.35), 37, 0, stoss(t,.13,.07), t, (0,-.4,1.7))
+        V.location.z = .91; V.rotation_euler[2] = -.5-.5*e(t,.4,.5); z = e(t,.1,1.9); k(mix((.1,-5.1,1.25),(.22,-4.6,1.4),z), (.30,0,1.30), 35, 0, stoss(t,.13,.07), t, (0,-.4,1.7))
     return u
 # 23 Altpapier
 def laster():
@@ -270,7 +270,7 @@ def laster():
     for x in (.2,2.6,5.4): zylinder((x,-.98,.5),.5,.3,d,g,(pi/2,0,0),.06); zylinder((x,-1.14,.5),.22,.06,cr,g,(pi/2,0,0),.02)
     return g
 def s23():
-    vorgarten(); licht_tag(); R = ruediger(6,1); R.ort(-.95,-2.45,.04,.25); L = laster(); A = statist((.95,.26,.03),(.95,.26,.03),haarform='muetze',dick=1.0); A.w.parent = L.w if hasattr(L,'w') else L; A.w.location = (.28,-.42,.72); fl = flaeche((-2.4,-10,4),(0,-4,2),420,3,(1,.88,.72)); V = taube((-1.9,-2.3,.05),.4); V.scale = (1.4,)*3; k = Kam(30)
+    vorgarten(); licht_tag(); R = ruediger(6,1); R.ort(-.95,-2.45,.04,.25); B = tonne((-1.62,-2.35,.05)); B.scale = (.8,)*3; L = laster(); A = statist((.95,.26,.03),(.95,.26,.03),haarform='muetze',dick=1.0); A.w.parent = L.w if hasattr(L,'w') else L; A.w.location = (.28,-.42,.72); fl = flaeche((-2.4,-10,4),(0,-4,2),420,3,(1,.88,.72)); V = taube((-1.62,-2.35,1.03),.4); V.scale = (1.2,)*3; k = Kam(30)
     def u(t):
         x = 7.5-6.88*raus(t,0,.85) if t<2.95 else .62-11.5*max(0,(t-2.95)/1.15)**1.5; d = sin((t-.8)*14)*math.exp(-(t-.8)*4) if t>.8 else 0; L.location = (x,-5.0,.0); L.rotation_euler = (0,.025*d,0)
         q = raus(t,1.05,1.3)-e(t,2.75,2.95); A.w.location = (.18-.0*q,-.42-.42*q,.72); A.w.rotation_euler = (.30*q,0,-.55*q); A.K.rotation_euler = (.07*sin(t*15)*(1.4<t<2.6),0,-.25*q); A.arme[0].setze(((-.36,0,1.16),(-.60,-.22,1.0),(-.45,-.55,1.10))); A.arme[1].setze(((.36,0,1.16),(.55,-.2,1.0),(.45,-.55,1.10)))
