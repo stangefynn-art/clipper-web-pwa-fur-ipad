@@ -332,7 +332,7 @@ def s24():
     return u
 # 25 Cliffhanger
 def s25():
-    vorgarten(); licht_tag(); R = ruediger(0,.2); R.ort(-.35,.2,.04,.1); V = taube((1.15,.95,.91),-.5); Fs = fisch(B,(0,-.05,1.36),1.15); Z = zettel('BRÖTCHEN!\n3 MINUTEN', .27); rm = mat('russ',(.02,.012,.01),1); random.seed(2); [kugel((random.choice((-1,1))*random.uniform(.66,.78),0,random.uniform(-.85,.85)) if i%2 else (random.uniform(-.75,.75),0,random.choice((-1,1))*random.uniform(.78,.88)),(random.uniform(.04,.10),.018,random.uniform(.04,.10)),rm,Z) for i in range(34)]; F = flammen(Z,(0,.05,.75),(0,0,1),22,.9,.55,.13); k = Kam(36,2.2)
+    vorgarten(); licht_tag(); R = ruediger(0,.2); R.ort(-.35,.2,.04,.1); V = taube((1.15,.95,.91),-.5); Z = zettel('BRÖTCHEN!\n3 MINUTEN', .27); rm = mat('russ',(.02,.012,.01),1); random.seed(2); [kugel((random.choice((-1,1))*random.uniform(.66,.78),0,random.uniform(-.85,.85)) if i%2 else (random.uniform(-.75,.75),0,random.choice((-1,1))*random.uniform(.78,.88)),(random.uniform(.04,.10),.018,random.uniform(.04,.10)),rm,Z) for i in range(34)]; F = flammen(Z,(0,.05,.75),(0,0,1),22,.9,.55,.13); k = Kam(36,2.2)
     def u(t):
         q = e(t,0,1.35); w = (1-q); Z.location = (.9*sin(t*4.6)*w+.02, -.8-2.45*q, 4.6-3.15*q); Z.rotation_euler = (.35*w*sin(t*5),.45*sin(t*4.6+1)*w-.04,.25*w); F(t,1-.75*q); R.K.rotation_euler = (-.55*(1-q)+.05,0,.1*sin(t*4)); R.w.rotation_euler[2] = .1
         if t > 2.45:
