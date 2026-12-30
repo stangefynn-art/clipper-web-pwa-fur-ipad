@@ -105,14 +105,14 @@ def laufrad():
         for i,o in enumerate(B): o.scale = (.12,)*3 if t > .35*i+.2 else (.045,)*3
         k((-.7+1.4*e(t,0,3.6),-8.8+.6*t*.4,1.9), (0,0,2.45), 29, .05*sin(t*2.4), .012+.008*t, t)
     return u
-DE = [(-1.2,4.6),(-.3,5.2),(.5,4.7),(1.9,5.0),(2.6,4.3),(2.7,2.9),(3.1,1.4),(1.6,.3),(2.7,-1.7),(2.0,-2.6),(2.2,-3.6),(.4,-3.9),(-1.7,-3.7),(-1.5,-2.0),(-2.7,-1.2),(-2.9,.6),(-2.4,2.1),(-1.9,3.7)]
+DE = [(-1.48, 4.85),(-0.37, 4.56),(-0.3, 4.21),(0.52, 4.04),(0.3, 3.63),(1.18, 3.86),(2.22, 4.39),(2.81, 3.51),(2.96, 2.81),(2.74, 2.28),(3.18, 1.75),(3.11, 1.05),(3.4, 0.47),(3.26, -0.0),(2.29, -0.35),(1.33, -0.76),(1.55, -1.29),(2.52, -2.46),(1.78, -3.16),(1.92, -3.86),(0.81, -4.04),(-0.07, -4.15),(-0.59, -3.92),(-2.07, -3.86),(-2.0, -2.93),(-1.63, -2.22),(-2.74, -1.99),(-3.11, -1.05),(-3.26, -0.0),(-3.11, 0.82),(-2.52, 1.64),(-2.44, 2.92),(-1.41, 3.16),(-1.11, 3.63)]  # grob gezeichneter Umriss
 def innen(x, y, P=DE):
     a = False
     for (x1,y1),(x2,y2) in zip(P,P[1:]+P[:1]):
         if (y1>y) != (y2>y) and x < (x2-x1)*(y-y1)/(y2-y1)+x1: a = not a
     return a
 def landkarte():
-    welt((.03,.05,.12),.8,(.004,.008,.03)); flaeche((-5,-9,10),(0,0,0),500,4,(.45,.60,1)); netz([(-30,-30,-.35),(30,-30,-.35),(30,30,-.35),(-30,30,-.35)],[(0,1,2,3)],mat('nachtmeer',(.02,.05,.11),.15)); n = len(DE); netz([(x,y,0) for x,y in DE]+[(x*1.02,y*1.02,-.35) for x,y in DE],[tuple(range(n-1,-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],mat('nachtland',(.07,.13,.12),.9)).data.shade_flat(); random.seed(5); G = []; m = leucht('stadtlicht',(1,.62,.22),7)
+    welt((.10,.16,.34),1.2,(.02,.04,.10)); flaeche((-5,-9,10),(0,0,0),1800,4,(.55,.68,1)); netz([(-30,-30,-.35),(30,-30,-.35),(30,30,-.35),(-30,30,-.35)],[(0,1,2,3)],mat('nachtmeer',(.02,.05,.11),.15)); n = len(DE); netz([(x,y,0) for x,y in DE]+[(x*1.02,y*1.02,-.35) for x,y in DE],[tuple(range(n-1,-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],mat('nachtland',(.16,.34,.26),.9)).data.shade_flat(); random.seed(5); G = []; m = leucht('stadtlicht',(1,.62,.22),7)
     for i in range(7):
         v, f = [], []
         for _ in range(70):
@@ -120,7 +120,7 @@ def landkarte():
             if not innen(x,y): continue
             s = random.choice((.025,.035,.055)); q = len(v); v += [(x-s,y-s,.02),(x+s,y-s,.02),(x+s,y+s,.02),(x-s,y+s,.02)]; f.append((q,q+1,q+2,q+3))
         if f: G.append((netz(v,f,m),i))
-    S1 = strahl(None,(-.4,3.6,.02),9,.9,'strahl_hell',.75); S1.rotation_euler = (0,-pi/2+.12,0); hell = kugel((-.4,3.6,.04),.10,leucht('grosslicht7',(1,.74,.34),12)); k = Kam(34)
+    S1 = strahl(None,(-.9,4.3,.02),9,.9,'strahl_hell',.75); S1.rotation_euler = (0,-pi/2+.12,0); hell = kugel((-.9,4.3,.04),.10,leucht('grosslicht7',(1,.74,.34),12)); k = Kam(34)
     def u(t):
         for o,i in G: z = .55+.10*i; o.scale = (1,1,1) if t < z or (z+.08<t<z+.14) else (.0001,)*3
         a = raus(t,1.5,1.62); S1.scale = (max(.001,a),1,1) if a else (.001,)*3; hell.scale = (.10*a+.001,)*3; k((.4*sin(t*.6),-8.2+.8*e(t,0,3.6),10.4), (0,.45,0), 30, 0, stoss(t,1.52,.06), t)
@@ -147,5 +147,5 @@ def schalter():
         d = raus(t,.55,.75)-e(t,1.35,1.8); S.rotation_euler = (.16-.32*(t>.74),0,0); y = -1.75+.40*d; A.setze(((1.7,-2.6,.9),(1.15,-2.2,1.25),(.38,y,1.58))); h = A.ende; F.location = (h.x-.03,h.y+.03,h.z+.02); k((-.15+.1*t,-3.5+.25*t*.5,1.68), (0,-1.1,1.6), 46, 0, stoss(t,.74,.03), t, (0,-1.13,1.6))
     return u
 abend = lambda: flur(.35)
-SCHNITTE = plan([('01',7,auftrag('LICHT IM\nFLUR!\n20:00',.29,None,abend)),('02',7,leiter_weg),('K1',2,ritual(1,.95)),('03',3,zoom(1,abend)),('04',8,moebelturm),('05',7,dachluke),('06',8,ausblick),('07',8,waerter),('08',6,fernlicht),('09',7,eindrehen()),('10',5,eindrehen(True)),('K2',2,ritual(2,.95)),('11',3,zoom(2,abend)),('12',8,laufrad),('13',8,landkarte),('14',8,anleger),('15',6,hell),('16',7,schalter),('17',16,schluss('RASEN!\n12:00',.34))])
+SCHNITTE = plan([('01',7,auftrag('LICHT IM\nFLUR!\n20:00',.29,None,abend,7)),('02',7,leiter_weg),('K1',2,ritual(1,.95)),('03',3,zoom(1,abend)),('04',8,moebelturm),('05',7,dachluke),('06',8,ausblick),('07',8,waerter),('08',6,fernlicht),('09',7,eindrehen()),('10',5,eindrehen(True)),('K2',2,ritual(2,.95)),('11',3,zoom(2,abend)),('12',8,laufrad),('13',8,landkarte),('14',8,anleger),('15',6,hell),('16',7,schalter),('17',16,schluss('RASEN!\n12:00',.34,16))])
 if __name__ == '__main__': haupt(SCHNITTE)

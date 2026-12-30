@@ -127,5 +127,5 @@ def eingefroren():
     def u(t):
         q = raus(t,.35,.62); Z.location = mix((-2.0,-2.4,-.8),(-.10,-2.5,1.28),q); Z.rotation_euler = (0,-.5*(1-q)+.05*sin(t*8)*math.exp(-t),0); R.K.rotation_euler = (.25*e(t,.8,1.0),0,-.15); R.strähne.rotation_euler = (0,-1.2*e(t,1.3,1.9),0); k((0,-5.7+.35*e(t,.6,3),1.45), (.05,0,1.5), 38, 0, stoss(t,.60,.08), t, (0,-2.6+2.6*(t<.4),1.5))
     return u
-SCHNITTE = plan([('01',6,auftrag('BRÖTCHEN!\n3 MINUTEN')),('02',7,ampel),('K1',2,ritual(1,.95)),('03',3,zoom(1)),('04',6,moebelhaus),('05',4,teelichter),('06',8,bergab()),('07',8,bergab(True)),('08',5,waschstrasse),('09',7,schild),('K2',2,ritual(2,.95)),('10',3,zoom(2)),('11',5,aufprall),('12',9,rutscht),('13',8,schlange),('14',7,daheim),('15',7,eingefroren),('16',11,schluss('BIRNE!\nFLUR\n4 MINUTEN'))])
+SCHNITTE = plan([('01',7,auftrag('BRÖTCHEN!\n3 MINUTEN',takte=7)),('02',8,ampel),('K1',2,ritual(1,.95)),('03',3,zoom(1)),('04',7,moebelhaus),('05',5,teelichter),('06',9,bergab()),('07',10,bergab(True)),('08',6,waschstrasse),('09',8,schild),('K2',2,ritual(2,.95)),('10',3,zoom(2)),('11',5,aufprall),('12',10,rutscht),('13',10,schlange),('14',8,daheim),('15',9,eingefroren),('16',14,schluss('BIRNE!\nFLUR\n4 MINUTEN',takte=14))])
 if __name__ == '__main__': haupt(SCHNITTE)
