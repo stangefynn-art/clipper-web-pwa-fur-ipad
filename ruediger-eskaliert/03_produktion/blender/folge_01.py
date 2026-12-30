@@ -188,7 +188,7 @@ def s15():
     buch = gelenk('Kalender',None,(-.35,-.70,1.13)); [quader((s*.16,0,0),(.32,.44,.02),mat('papier',(.95,.87,.68),.9),buch,.004,(0,-s*.25,0)) for s in (-1,1)]; buch.rotation_euler = (.75,0,.2); st = zylinder((0,0,0),.017,.34,mat('knopf',ORANGE,.22),rot=(.5,.3,0))
     rute = schlauch([(.45,.3,.4),(.9,2.0,1.9),(1.15,3.4,2.3)],[.022,.014,.006],mat('stamm',(.13,.055,.03),.9)); schw = kugel((1.15,3.6,.2),(.09,.09,.09),mat('knopf',ORANGE,.22)); quader((.45,.3,.3),(.05,.05,.6),mat('griff',(.05,.05,.06),.3))
     boot = gelenk('Boot',None,(2.4,10.5,.35)); kugel((0,0,0),(1.3,.55,.42),mat('rot',(.62,.09,.04),.5),boot); zylinder((0,0,1.3),.045,2.4,mat('stamm',(.13,.055,.03),.9),boot); netz([(0.05,0,.55),(1.1,0,.6),(.05,0,2.4)],[(0,1,2)],mat('segel',(.92,.86,.74),.9),boot); V = taube((1.35,1.0,.0),-.6); V.scale = (1.4,)*3; fi = [(kugel((x,y,.08),(.22,.08,.06),mat('fisch',(.35,.50,.58),.2)),i) for i,(x,y) in enumerate(((1.6,4.2),(.7,6),(2.3,7),(-1.2,5)))]
-    M = mond((1.5,70,24),4.2,True); k = Kam(34)
+    M = mond((1.5,70,17.5),4.2,True); k = Kam(34)
     def u(t):
         q = rein(t,.45,1.35); Wz.location.y = 81+95*q; Wz.location.z = -.42+.03*sin(t*4)-.25*q; w = sin(t*4)*.05*(1-q); boot.rotation_euler = (0,w+1.05*e(t,1.0,1.35)+.07*sin((t-1.35)*18)*math.exp(-(t-1.35)*4)*(t>1.35),0); boot.location.z = .35-.05*e(t,1,1.3); schw.location = (1.15,3.6,.55+.04*sin(t*5)-.45*e(t,.6,.8))
         for o,i in fi: s = (t>.9); o.scale = (.22,.08,.06) if s else (.001,)*3; o.location.z = .07+.30*max(0,sin((t-.9)*9+i*1.7))*s; o.rotation_euler = (0,.7*sin(t*17+i),i)
@@ -201,7 +201,7 @@ def deckel(e, r, text, farbe):
     m = mat('deckel'+text, farbe, .35); g = gelenk('Deckel', e, (0,0,r*.70)); zylinder((0,0,0), r*.86, r*.16, m, g, bevel=.05); kugel((0,0,r*.10),(r*.84,r*.84,r*.22),m,g); quader((0,-r*.86,.0),(r*.5,r*.14,r*.10),mat('griff',(.05,.05,.06),.3),g,.03)
     s = gelenk('Schild', e, (0,-r*1.03,-r*.10)); quader((0,0,0),(r*1.72,.05,r*.40),mat('schild',CREME,.6),s,.03); schrift(text,(0,-.035,-.03*r),r*.33,mat('tinte',AUBERGINE,.6),s); return g
 def s17():
-    weltraum((.95,-.2,-.35),4.2); P = [gelenk('Mars',None,(-6.6,2.2,3.7)), gelenk('Neptun',None,(0,2.4,3.7)), gelenk('Sonne',None,(6.6,2.4,3.7))]; kugel((0,0,0),1.75,planetmat('mars',MARS,1.8,9,.9,.7),P[0]); kugel((.6,-1.55,.5),(.30,.12,.26),mat('eis',(.9,.85,.8),.6),P[0]) if False else None; kugel((0,0,0),1.65,planetmat('neptun',NEPTUN,1.5,5,.45,.05,band=True),P[1]); kugel((0,0,0),1.7,planetmat('sonne',SONNE,2.6,9,1,.0,leuchten=3.2),P[2])
+    weltraum((.95,-.2,-.35),4.2); FL = flaeche((0,-7,3.5),(0,0,1.2),420,3,(1,.88,.75)); P = [gelenk('Mars',None,(-6.6,2.2,3.7)), gelenk('Neptun',None,(0,2.4,3.7)), gelenk('Sonne',None,(6.6,2.4,3.7))]; kugel((0,0,0),1.75,planetmat('mars',MARS,1.8,9,.9,.7),P[0]); kugel((.6,-1.55,.5),(.30,.12,.26),mat('eis',(.9,.85,.8),.6),P[0]) if False else None; kugel((0,0,0),1.65,planetmat('neptun',NEPTUN,1.5,5,.45,.05,band=True),P[1]); kugel((0,0,0),1.7,planetmat('sonne',SONNE,2.6,9,1,.0,leuchten=3.2),P[2])
     schrift('MARS',(0,-1.82,-.1),.62,mat('schildw',(.95,.87,.68),.6),P[0],tiefe=.03); D1 = deckel(P[1],1.65,'PAPIER',(.012,.10,.52)); D2 = deckel(P[2],1.7,'VERPACKUNG',(.95,.55,.02)); D2.parent.children[-1]; R = ruediger(5,.8); B = tonne(); V = taube((-6.6,2.2,5.42),.2); V.scale = (1.8,)*3; k = Kam(30)
     def u(t):
         x = -6.6+6.6*e(t,.28,.95)+6.6*e(t,1.45,2.08); lauf = .22<t<.95 or 1.42<t<2.08; R.ort(x-.75,-.6,.0,pi/2 if lauf else .25); 
@@ -210,7 +210,7 @@ def s17():
         B.location = (x+1.0 if not lauf else x+.45,-.45,.1+.08*abs(sin(t*14)) if lauf else .1); B.rotation_euler = (.0,.25 if lauf else 0,pi/2)
         for D,a,b in ((D1,1.02,1.5),(D2,2.14,2.6)): q = e(t,a,a+.12)-e(t,a+.3,a+.42); D.rotation_euler = (-.55*q,0,0); D.location.z += 0
         for i,p in enumerate(P): p.location.z = 3.7+.06*sin(t*3+i); 
-        k((x+.1,-7.7,1.9), (x,0,2.65), 30, .04*sin(t*2.6), .008+stoss(t,1.1,.04)+stoss(t,2.22,.04), t)
+        FL.location.x = x-.8; k((x+.1,-7.7,1.9), (x,0,2.65), 30, .04*sin(t*2.6), .008+stoss(t,1.1,.04)+stoss(t,2.22,.04), t)
     return u
 # 18 Frühauf ist schon da
 def s18():
@@ -230,14 +230,14 @@ def loch(ort=(0,16,3.4), s=1):
     for i in range(n): a = 2*pi*i/n; v += [(2.95*s*cos(a),2.95*s*sin(a),0),(6.6*s*cos(a),6.6*s*sin(a),0)]; j = (i+1)%n; f.append((2*i,2*i+1,2*j+1,2*j))
     d = netz(v,f,m,g); kipp = gelenk('kipp',g); d.parent = kipp; kipp.rotation_euler = (.20,.22,0); h = ring((0,-.3,0),2.95*s,.15*s,leucht('halo',(1,.55,.18),7),g,(pi/2,0,0)); ring((0,-.2,0),3.35*s,.05*s,leucht('halo2',(1,.25,.05),4),g,(pi/2,0,0)); return g, d
 def s20():
-    weltraum((.6,.6,2.4),1.5); flaeche((0,7,4),(0,0,1),900,5,(1,.45,.15)); flaeche((-2.5,-4,3),(0,0,1.2),170,2,(.55,.65,1)); G, D = loch(); R = ruediger(6,1); quader((0,0,-.12),(2.6,1.6,.2),mat('knopf',ORANGE,.22),bevel=.08); B = tonne(); k = Kam(30)
+    weltraum((.6,.6,2.4),1.5); flaeche((0,7,4),(0,0,1),900,5,(1,.45,.15)); flaeche((-2.5,-4,3),(0,0,1.2),360,2,(.55,.65,1)); G, D = loch(); R = ruediger(6,1); quader((0,0,-.12),(2.6,1.6,.2),mat('knopf',ORANGE,.22),bevel=.08); B = tonne(); k = Kam(30)
     def u(t):
         D.rotation_euler[2] = -t*2.2; q = e(t,.95,1.05); p = raus(t,1.05,2.7); hal = Vector((0,-.05,2.55-.35*e(t,.65,.95))); R.ort(-.0,-.1,0,pi+.0); R.steh(); R.w.rotation_euler[0] = -.22*e(t,.6,.95)+.55*raus(t,1.0,1.12)
         h = 1.95-.25*e(t,.65,.95); [a.setze(((a.s*.40,0,1.24),(a.s*.55,-.05+.1*(1-q),1.6),(a.s*.30,-.30*q+.05,h if t<1.08 else 1.75))) for a in R.arme]; ziel = Vector((0,13.2,3.4)); st = Vector((0,-.10,2.28)); B.location = (st+Vector((0,0,-.12*e(t,.65,.95)))).lerp(ziel,p); B.rotation_euler = (1.35-9*p,5*p,3*p); B.scale = (max(.02,1-.75*p),)*3; R.K.rotation_euler = (-.12,0,0)
         z = e(t,0,2.6); k(mix((2.6,-6.5,.6),(.3,-5.9,2.0),z), mix((.0,3,2.4),(0,8,2.8),z), 29-2*z, .16*(1-z), stoss(t,1.06,.05)+.02*e(t,1.4,2.6), t)
     return u
 def s21():
-    welt((.004,.005,.016),1); flaeche((0,4,4),(0,-1,1),700,5,(1,.45,.15)); flaeche((-2.5,-6,3),(0,-1,1.2),240,2,(.55,.65,1)); G, D = loch((0,16,3.0)); R = ruediger(6,1); random.seed(12); st = leucht('stern',(1,.93,.82),6); L = []
+    welt((.004,.005,.016),1); flaeche((0,4,4),(0,-1,1),700,5,(1,.45,.15)); flaeche((-2.0,-6,3),(0,-1,1.2),420,2,(.55,.65,1)); G, D = loch((0,16,3.0)); R = ruediger(6,1); random.seed(12); st = leucht('stern',(1,.93,.82),6); L = []
     for i in range(150): a = random.uniform(0,6.28); r = random.uniform(3,15); L.append((kugel((0,0,0),.05,st),a,r,random.uniform(0,13),random.random()))
     for o,*_ in L: o.data = L[0][0].data
     dinge = []; m = mat('zaun',(.86,.78,.64),.7)
@@ -251,7 +251,7 @@ def s21():
         q = rein(t,.25,2.0); b = 4.71+2.6*q; R.ort(cos(b)*1.7*(1-q)-.0,-1.2+15*q,.35+1.7*0+2.4*q,.0+.35*sin(t*2)); R.w.rotation_euler[1] = 1.2*q; R.w.scale = (max(.02,1-.8*q),)*3; [a_.setze(((a_.s*.40,0,1.24),(a_.s*.30,-.42,1.10),(-a_.s*.12,-.52,1.12+.03*a_.s))) for a_ in R.arme]
         zu = rein(t,1.95,2.25); G.scale = (max(.001,1-zu),)*3; k((0,-6.6+2.2*rein(t,0,2.1),2.3), (0,8,2.75), 29, .9*rein(t,.2,2.1), .03*e(t,.2,1.6)+stoss(t,2.0,.12), t)
     return u
-def haendig(i): g = kugel((0,0,0),(.32,.32,.32),mat('laub0',(.10,.26,.05),.9)); return g
+def haendig(i): g = kugel((0,0,0),(.17,.17,.17),mat('laub0',(.10,.26,.05),.9)); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); return g
 # 22 Erledigt
 def s22():
     vorgarten(); licht_tag(); R = ruediger(6,1); R.ort(0,0,.04,0); V = taube((1.15,.95,.91),-.5); k = Kam(37,2.4); random.seed(9); m = mat('rauch',(.55,.52,.52),1); Q = [(kugel((0,0,0),.05,m),random.choice((-1,1)),random.random(),random.uniform(-.08,.08)) for _ in range(18)]
@@ -272,7 +272,7 @@ def laster():
 def s23():
     vorgarten(); licht_tag(); R = ruediger(6,1); R.ort(-.95,-2.45,.04,.25); L = laster(); A = statist((.95,.26,.03),(.95,.26,.03),haarform='muetze',dick=1.0); A.w.parent = L.w if hasattr(L,'w') else L; A.w.location = (.28,-.42,.72); fl = flaeche((-2.4,-10,4),(0,-4,2),420,3,(1,.88,.72)); V = taube((-1.9,-2.3,.05),.4); V.scale = (1.4,)*3; k = Kam(30)
     def u(t):
-        x = 7.5-7.05*raus(t,0,.85) if t<2.95 else .45-11.5*max(0,(t-2.95)/1.15)**1.5; d = sin((t-.8)*14)*math.exp(-(t-.8)*4) if t>.8 else 0; L.location = (x,-5.0,.0); L.rotation_euler = (0,.025*d,0)
+        x = 7.5-6.88*raus(t,0,.85) if t<2.95 else .62-11.5*max(0,(t-2.95)/1.15)**1.5; d = sin((t-.8)*14)*math.exp(-(t-.8)*4) if t>.8 else 0; L.location = (x,-5.0,.0); L.rotation_euler = (0,.025*d,0)
         q = raus(t,1.05,1.3)-e(t,2.75,2.95); A.w.location = (.18-.0*q,-.42-.42*q,.72); A.w.rotation_euler = (.30*q,0,-.55*q); A.K.rotation_euler = (.07*sin(t*15)*(1.4<t<2.6),0,-.25*q); A.arme[0].setze(((-.36,0,1.16),(-.60,-.22,1.0),(-.45,-.55,1.10))); A.arme[1].setze(((.36,0,1.16),(.55,-.2,1.0),(.45,-.55,1.10)))
         R.K.rotation_euler = (.0+.22*e(t,3.35,3.7),0,.38*e(t,.7,.95)-.38*e(t,3.2,3.5)); R.strähne.rotation_euler = (0,-.0-1.25*e(t,2.45,2.75),0); V.rotation_euler[2] = .4+1.0*e(t,2.5,2.6); k((-.05-.55*e(t,2.9,4),-9.9+.5*e(t,0,2)+2.4*e(t,3.3,4.2),1.75), (-.02-.78*e(t,3.2,4.1),-3,1.75-.15*e(t,3.2,4.1)), 31, 0, .02*(t<.8)+.02*(3<t<3.7)+stoss(t,.8,.03), t)
     return u
@@ -296,7 +296,8 @@ def s25():
     vorgarten(); licht_tag(); R = ruediger(0,.2); R.ort(-.35,.2,.04,.1); V = taube((1.15,.95,.91),-.5); Z = zettel('BRÖTCHEN!\n3 MINUTEN', .27); rm = mat('russ',(.02,.012,.01),1); random.seed(2); [kugel((random.choice((-1,1))*random.uniform(.66,.78),0,random.uniform(-.85,.85)) if i%2 else (random.uniform(-.75,.75),0,random.choice((-1,1))*random.uniform(.78,.88)),(random.uniform(.04,.10),.018,random.uniform(.04,.10)),rm,Z) for i in range(34)]; F = flammen(Z,(0,.05,.75),(0,0,1),22,.9,.55,.13); k = Kam(36,2.2)
     def u(t):
         q = e(t,0,1.35); w = (1-q); Z.location = (.9*sin(t*4.6)*w+.02, -.8-2.45*q, 4.6-3.15*q); Z.rotation_euler = (.35*w*sin(t*5),.45*sin(t*4.6+1)*w-.04,.25*w); F(t,1-.75*q); R.K.rotation_euler = (-.55*(1-q)+.05,0,.1*sin(t*4)); R.w.rotation_euler[2] = .1
-        if t > 2.75: R.ort(-.35-6*rein(t,2.75,3.8),.2,.04,-pi/2); R.trab(t,5); k((0,-5.55,1.6),(.03,0,1.5),36,0,.012,t,(0,.2,1.7))
+        if t > 2.45:
+            f = rein(t,2.45,2.80); Z.location = (.02+1.2*f,-3.25,1.45-4.2*f); Z.rotation_euler = (0,-1.2*f,0); g = max(0,t-2.62); R.ort(-.35+.25*g-1.1*g*g*.5,.2-1.2*g-2.6*g*g,.04,.0); R.trab(t,5,.30); k((0,-5.55,1.5+.0*g),(-.1*g,0,1.5),36,.10*g,.014,t,(R.w.location.x,min(R.w.location.y-.4,2),1.6))
         else: k((0,-5.75+.2*e(t,1.3,2.6),1.6), (.03,0,1.5+.5*w), 36, .0, stoss(t,1.35,.05), t, (0,-3.2+3*(t<.5),1.5))
     return u
 B_ = [('01',0,4,s01),('02',4,8,s02),('03a',8,10,s03),('03b',10,11.2,s03b),('04',11.2,14,s04),('K1',14,15,ritual(1,.47)),('05',15,21,s05),('K2',21,23,ritual(2,.95)),('07',23,30,s07),('08',30,39,s08),('K3',39,41,ritual(3,.95)),('10',41,45,s10),('11',45,52,s11),('K4',52,54,ritual(4,.95)),('13',54,59,s13),('14',59,65,s14),('15',65,73,s15),('K5',73,75,ritual(5,.95)),('17',75,81,s17),('18',81,85,s18),('K6',85,87,ritual(6,.95)),('20',87,93,s20),('21',93,98,s21),('22',98,102,s22),('23',102,111,s23),('24',111,118,s24),('25',118,126,s25)]
@@ -313,7 +314,7 @@ if __name__ == '__main__':
         for l in ('AgX - Punchy','Punchy'):
             try: s.view_settings.look = l; break
             except TypeError: pass
-        s.view_settings.exposure = .5; r.use_motion_blur = True; r.motion_blur_shutter = .5
+        s.view_settings.exposure = .62; r.use_motion_blur = True; r.motion_blur_shutter = .5
         obs = list(s.objects)
         for i in soll:   # Pose bei i und i+-1 als Schlüsselbilder: ergibt echte Bewegungsunschärfe
             t = i/FPS-a; posen = []

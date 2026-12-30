@@ -11,7 +11,7 @@ WICHTIG = {'Müllabfuhr.','7:58','klemmt.','gleich!','leicht','schneller.','uns?
 ST = [(0,T(14),'VORGARTEN','7:58',1),(T(15),T(21),'NACHBARSCHAFT','7:58',0),(T(23),T(30),'INNENSTADT','7:58',0),(T(30),T(39),'MÜLLABFUHR, PAUSE','7:59',0),(T(41),T(45),'ÜBER DEN WOLKEN','7:59',0),(T(45),T(52),'LEITER','7:59',0),(T(54),T(65),'MOND','7:59',0),(T(65),T(73),'NORDSEE','7:59',0),
  (T(75),T(75)+.55,'MARS','7:59',0),(T(75)+.55,T(75)+1.75,'NEPTUN','7:59',0),(T(75)+1.75,T(81),'SONNE','7:59',0),(T(81),T(85),'NEPTUN','7:59',0),(T(87),T(98),'RAND DES UNIVERSUMS','7:59',0),(T(98),T(111),'VORGARTEN','8:00',0),(T(111),T(118),'VERSICHERUNG','8:01',0),(T(118),T(126),'VORGARTEN','8:01',0)]
 # Zeitfenster, Startwert, Endwert, Status, Glieder vorher, nachher
-ZS = [(T(8),T(14),1,1,'hätte gereicht',2,2),(T(15),T(21),1,12,'Nachbar guckt',2,3),(T(23),T(30),12,340,'Nachbar ruft an',3,4),(T(41),T(52),340,18000,'Nachbar zieht um',4,5),(T(54),T(65),18000,5e6,'Kontinent zieht um',5,6),(T(75),T(81),5e6,9e10,'Sonne beschwert sich',6,8),(T(87),T(98),9e10,9e15,'nicht versichert',8,10)]
+ZS = [(T(8),T(14),1,1,'hätte gereicht',2,2),(T(15),T(21),1,12,'Nachbar guckt',2,3),(T(23),T(30),12,340,'Nachbar ruft an',3,4),(T(41),T(52),340,18000,'Nachbar zieht um',4,5),(T(54),T(65),18000,5e6,'Kontinent zieht um',5,6),(T(75)+.62,T(81),5e6,9e10,'Sonne beschwert sich',6,8),(T(87),T(98),9e10,9e15,'nicht versichert',8,10)]
 def zahl(v):
     if v >= 1e15: return 'ZU VIEL'
     if v >= 1e12: return f'{v/1e12:.0f} Bio.'
@@ -46,7 +46,7 @@ def zollstock(t):
                 for j in range(1,5):
                     if j*h/5 < hh: d.line((x+4,y1-j*h/5,x+(28 if j%2 else 18),y1-j*h/5), fill=AU, width=4)
             y = max(70, y0-n*h+26) if v1 > 1 else y0-90; z = 1+.10*math.sin(min(1,u)*math.pi); d.polygon([(74,y),(104,y-22),(104,y+22)], fill=OR, outline=AU); w = zahl(v); txt(d, (112,y-6), w if w == 'ZU VIEL' else w+' Rüd', F(68*z), OR, 9, 'lm'); txt(d, (112,y+54), status, F(42), CR, 7, 'lm'); return im
-ZX, ZY = 290, 715
+ZX, ZY = 290, 660
 def bild(t):
     im = Image.new('RGBA', (W,H)); saug = max(0, t-T(93)-.10)
     for a, b, ort, uhr, frist in ST:

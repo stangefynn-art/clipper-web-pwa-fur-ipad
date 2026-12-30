@@ -38,7 +38,7 @@ for n, t, text, o in Z:
     if n == 'r02': g = [2,2.2,13,4]
     s = t
     for w, x in zip(W, g): e = s+d*x/sum(g); U.append([round(s,3), round(e,3), w]); s = e
-    U[-1][1] += .18; print(n, round(t,2), round(t+d,2))
+    U[-1][1] = min(U[-1][1]+.18, min([T(b) for b in (4,8,10,11.2,15,21,30,39,41,45,52,59,65,75,81,85,87,93,98,102,111,118) if T(b) > U[-1][1]] or [99])); print(n, round(t,2), round(t+d,2))
 c0 = 5.74   # Catchphrase: jedes Wort auf einen Zoom-Ruck
 karte = [(.0,.30,.0,.30,0,-1,1.0),(.36,.56,.34,.60,1,3.5,1.25),(.56,.68,.60,.74,1,1,1.0),(.68,1.22,.76,1.42,5.5,-6,1.45)]
 dazu(stimme, welt('c1', 1.4, -1, 1, karte), c0, 1.12)
