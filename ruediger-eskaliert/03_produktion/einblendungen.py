@@ -20,7 +20,7 @@ def weg(t):
             w = f'{v/1e3:,.0f} km'.replace(',','.') if v >= 1000 else f'{v:.0f} m'
             return 'BIS ZUR STRASSE: '+w, v0 == 0
 # Zeitfenster, Startwert, Endwert, Status, Glieder vorher, nachher
-ZS = [(T(8),T(14),1,1,'hätte gereicht',2,2),(T(15),T(21),1,12,'Nachbar guckt',2,3),(T(23),T(30),12,340,'Nachbar ruft an',3,4),(T(41),T(59),340,18000,'Nachbar zieht um',4,6),(T(69),T(77),18000,5e6,'Küste zieht um',6,8),(T(87),T(98),5e6,9e15,'nicht versichert',8,8.6)]
+ZS = [(T(8),T(14),1,1,'hätte gereicht',2,2),(T(15),T(21),1,12,'Nachbar guckt',2,3),(T(23),T(30),12,340,'Nachbar ruft an',3,4),(T(41),T(45),340,18000,'Nachbar zieht um',4,6),(T(49),T(59),18000,18000,'Nachbar zieht um',6,6),(T(69),T(77),18000,5e6,'Küste zieht um',6,8),(T(87),T(98),5e6,9e15,'nicht versichert',8,8.6)]
 def zahl(v):
     if v >= 1e15: return 'ZU VIEL'
     if v >= 1e12: return f'{v/1e12:.0f} Bio.'
