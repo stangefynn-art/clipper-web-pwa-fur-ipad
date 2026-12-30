@@ -1,4 +1,4 @@
-"""Zeichnet Stempel, Zollstock, Untertitel und Effekte von Folge 1 als durchsichtige Bilder (1080x1920).
+"""Zeichnet Stempel, Entfernungsanzeige, Untertitel und Effekte von Folge 1 als durchsichtige Bilder (1080x1920).
 Aufruf: python einblendungen.py <untertitel.json> <Ausgabeordner> [Teil/Teile] [Bildliste]"""
 import sys, json, math
 from pathlib import Path
@@ -19,14 +19,6 @@ def weg(t):
             u = min(1, max(0, (t-a-.1)/(1.1 if v1 > v0 else b-a-.4))); v = v1 if u >= 1 or v0 == v1 else math.exp(math.log(v0)+(math.log(v1)-math.log(v0))*(1-(1-u)**2))
             w = f'{v/1e3:,.0f} km'.replace(',','.') if v >= 1000 else f'{v:.0f} m'
             return 'BIS ZUR STRASSE: '+w, v0 == 0
-# Zeitfenster, Startwert, Endwert, Status, Glieder vorher, nachher
-ZS = [(T(8),T(14),1,1,'hätte gereicht',2,2),(T(15),T(21),1,12,'Nachbar guckt',2,3),(T(23),T(30),12,340,'Nachbar ruft an',3,4),(T(41),T(45),340,18000,'Nachbar zieht um',4,6),(T(49),T(59),18000,18000,'Nachbar zieht um',6,6),(T(69),T(77),18000,5e6,'Küste zieht um',6,8),(T(87),T(98),5e6,9e15,'nicht versichert',8,8.6)]
-def zahl(v):
-    if v >= 1e15: return 'ZU VIEL'
-    if v >= 1e12: return f'{v/1e12:.0f} Bio.'
-    if v >= 1e9: return f'{v/1e9:.0f} Mrd.'
-    if v >= 1e6: return f'{v/1e6:.0f} Mio.'
-    return f'{int(v):,}'.replace(',', '.')
 def txt(d, xy, t, f, fill, sw=0, anker='mm'):
     if sw: d.text((xy[0]+sw*.35, xy[1]+sw*.7), t, font=f, fill=AU, stroke_width=sw, stroke_fill=AU, anchor=anker)
     d.text(xy, t, font=f, fill=fill, stroke_width=sw, stroke_fill=AU, anchor=anker)
@@ -44,18 +36,6 @@ def stempel(ort, uhr, frist):
         if frist: d.rounded_rectangle((30,138,300,216), 20, fill=OR, outline=AU, width=6); d.text((165,178), 'FRIST 8:00', font=F(44), fill=CR, anchor='mm')
         _s[k] = im
     return _s[k]
-def zollstock(t):
-    for a, b, v0, v1, status, n0, n1 in ZS:
-        if a <= t < b:
-            u = min(1, max(0, (t-a-.05)/.9)); u = 1-(1-u)**3
-            if status == 'nicht versichert': u = min(1, max(0, (t-a)/2.4))
-            v = v1 if u >= 1 or v0 == v1 else math.exp(math.log(v0)+(math.log(v1)-math.log(v0))*u); n = n0+(n1-n0)*u; im = Image.new('RGBA', (560,1120)); d = ImageDraw.Draw(im); h = 98; y0 = 1100; vz = int(n); rest = n-vz
-            for i in range(vz+(rest > .02)):
-                hh = h if i < vz else h*rest; y1 = y0-i*h; x = 12+(i%2)*9; d.rounded_rectangle((x,y1-hh-8,x+50,y1), 10, fill=CR if i%2 == 0 else (248,216,164), outline=AU, width=5)
-                for j in range(1,5):
-                    if j*h/5 < hh: d.line((x+4,y1-j*h/5,x+(28 if j%2 else 18),y1-j*h/5), fill=AU, width=4)
-            y = max(70, y0-n*h+26) if v1 > 1 else y0-90; z = 1+.10*math.sin(min(1,u)*math.pi); d.polygon([(74,y),(104,y-22),(104,y+22)], fill=OR, outline=AU); w = zahl(v); txt(d, (112,y-6), w if w == 'ZU VIEL' else w+' Rüd', F(68*z), OR, 9, 'lm'); txt(d, (112,y+54), status, F(42), CR, 7, 'lm'); return im
-ZX, ZY = 290, 660
 def bild(t):
     im = Image.new('RGBA', (W,H)); 
     for a, b, ort, uhr, frist in ST:
@@ -64,15 +44,12 @@ def bild(t):
     q = weg(t)
     if q:
         f = F(46); w = int(f.getlength(q[0])); d = ImageDraw.Draw(im); d.rounded_rectangle((52,328,52+w+44,408), 20, fill=(20,125,95) if q[1] else OR, outline=AU, width=6); d.text((74+w/2,367), q[0], font=f, fill=CR, anchor='mm', stroke_width=3, stroke_fill=AU)
-    z = zollstock(t)
-    if z is not None: im.alpha_composite(z, (ZX-280, ZY-440))
     if FOTO and T(23)+2.62 <= t < T(30): q = min(1, (t-T(23)-2.62)/.12); lege(im, FOTO, 640, 720, .75+.25*q, 7-4*q)
     if T(53) <= t < T(59):
         q = t-T(53); h = 3+int(q/.12)*4 if q < .72 else 27*math.exp((q-.72)*2.9); w = f'{h:,.0f} m'.replace(',','.') if h < 1000 else f'{h/1000:,.0f} km'.replace(',','.'); lege(im, tafel(w), 800, 480, 1+.05*math.sin(q*40), -3)
     for a, b, w in U:
         if a <= t < b:
             q = min(1, (t-a)/.09); s = .72+.40*q-.12*max(0, min(1, (t-a-.09)/.08)); g = 205 if w == 'gleich.' else 168 if w in WICHTIG else 142; g = min(g, 142*960/max(1, F(142).getlength(w))); y = 1400 if t < T(118)+1.6 else 1325; x = 540+(8*math.sin(t*90) if w == 'gleich.' and t-a < .5 else 0); d = ImageDraw.Draw(im); txt(d, (x,y), w, F(g*s), OR if w in WICHTIG else CR, 17); break
-    if 52.15 <= t < T(111): q = min(1, (t-52.15)/.12); lege(im, band('1 Rüd hätte gereicht.'), 540, 1400, .7+.3*q, -2)
     if t >= T(118)+1.75: q = min(1, (t-T(118)-1.75)/.15); lege(im, band('Was soll Rüdiger als', 'Nächstes erledigen?'), 540, 1550, .7+.3*q, -2)
     for t0, dauer, st in ((T(15),.12,.75),(T(23)+2.4,.22,.95),(T(49)+.76,.08,.45),(T(73)+.46,.12,.8),(T(98),.30,.95),(T(118),.10,.6),(c0+.0,0,0)):
         if dauer and t0 <= t < t0+dauer: im = Image.alpha_composite(im, Image.new('RGBA', (W,H), (255,246,228,int(255*st*(1-(t-t0)/dauer)))))
