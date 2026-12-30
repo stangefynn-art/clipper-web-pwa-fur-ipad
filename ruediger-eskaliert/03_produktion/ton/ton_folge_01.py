@@ -11,9 +11,9 @@ def auf(a, r): return np.interp(np.arange(int(len(a)*R/r))*r/R, np.arange(len(a)
 ZEITEN = json.load(open(Q/'zeiten.json'))
 def zeile(name, tonhoehe=1, tempo=1):
     """Lädt die beste Aufnahme. Tonhöhe und Tempo ändert Rubber Band, ohne die Stimme zu zerhacken."""
-    e = ZEITEN[name]; q = Q/'v'/e['datei']; a = f'aresample={R}' + (f',rubberband=pitch={tonhoehe}:tempo={tempo}:formant=shifted' if (tonhoehe, tempo) != (1, 1) else '')
+    e = ZEITEN[name]; q = Q/e.get('datei', 'erzaehler.wav'); a = f'aresample={R}' + (f',rubberband=pitch={tonhoehe}:tempo={tempo}:formant=shifted' if (tonhoehe, tempo) != (1, 1) else '')
     y = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(q),'-af',a,'-ac','1','-f','s16le','-'], capture_output=True, check=True).stdout, np.int16)/32768
-    v = max(0, e['von']/tempo-.06); y = y[int(v*R):int((e['bis']/tempo+.22)*R)].copy(); f = int(.02*R); y[:f] *= np.linspace(0,1,f); y[-3*f:] *= np.linspace(1,0,3*f)
+    v = max(0, e['von']/tempo-.06); y = y[int(v*R):int((e['bis']/tempo+.10)*R)].copy(); f = int(.02*R); y[:f] *= np.linspace(0,1,f); y[-3*f:] *= np.linspace(1,0,3*f)
     return y*.13/np.sqrt((y[np.abs(y) > .05*np.abs(y).max()]**2).mean()), [[x/tempo-v, z/tempo-v] for x, z in e['worte']], e['text'].split()
 stimme, sfx, mus = np.zeros(N), np.zeros(N), np.zeros(N)
 def dazu(spur, x, t, g=1):
@@ -21,18 +21,12 @@ def dazu(spur, x, t, g=1):
     if i < 0: x = x[-i:]; i = 0
     x = x[:max(0, N-i)]; spur[i:i+len(x)] += x*g
 # --- Sprecher und Untertitelzeiten
-c0 = 5.74; SCHNITT = [T(b) for b in (4,8,10,11.2,15,21,30,39,41,45,52,59,65,75,81,85,87,93,98,102,111,118)]
-# Name, Startzeit, Tonhöhe, Tempo, spätestes Ende
-Z = [('r01',.15,1,1,2.3),('r02',2.45,1,1,4.05),('r03',4.15,1,1,5.6),('c1',None,1,1,7.35),('r05',7.75,1,1,10.2),('r06',11.40,1,1,14.4),('m1',16.85,.86,1,18.7),('r07',19.85,1,1,24.4),('r09',27.75,1,1,31.6),('r10',35.55,1,1,38.8),
- ('f1',39.0,1.16,1,40.5),('r12',41.55,1,1,44.2),('r13',47.05,1,1,48.55),('m2',50.0,.86,1,51.7),('p1',53.3,1,1,56.0)]
-U = []
-for n, t, h, tempo, ende in Z:
-    y, W, text = zeile(n, h, tempo)
-    if n == 'c1': t = c0+.72-W[-1][0]          # "gleich" trifft den dritten Zoom
-    d = W[-1][1]
-    if t+d > ende: y, W, text = zeile(n, h, tempo*min(1.18, d/(ende-t))); t = c0+.72-W[-1][0] if n == 'c1' else t
-    dazu(stimme, y, t, 1.25 if n in ('p1','c1') else 1); print(n, round(t,2), round(t+W[-1][1],2), 'Grenze', ende)
-    for i, w in enumerate(text): U.append([round(t+W[i][0],3), round(t+(W[i+1][0] if i+1 < len(W) and W[i+1][0]-W[i][1] < .35 else W[i][1]+.16),3), w])
+c0 = 5.74; ANZEIGE = {'zweihundert.':'200!','Vierhundert':'400','zweitausendneun.':'2009.','neunhundert.':'900.'}
+# Der Erzähler: jede Zeile startet an ihrer Stelle im Schnitt. Passt sie nicht, wird sie höchstens um 15 Prozent beschleunigt.
+U = []; frei = 0
+for n, e in ZEITEN.items():
+    d = e['bis']-e['von']; t = max(e['start'], frei); tempo = min(1.15, max(1, d/(e['ende']-t))); y, W, text = zeile(n, 1, round(tempo, 3)); dazu(stimme, y, t); frei = t+W[-1][1]+.08; print(n, round(t,2), round(t+W[-1][1],2), 'Grenze', e['ende'], 'Tempo', round(tempo,2))
+    for i, w in enumerate(text): U.append([round(t+W[i][0],3), round(t+(W[i+1][0] if i+1 < len(W) and W[i+1][0]-W[i][1] < .35 else W[i][1]+.16),3), ANZEIGE.get(w, w)])
 # --- Geräusche
 z = lambda s: np.arange(int(s*R))/R
 def rausch(s, lo, hi): x = np.fft.rfft(rng.normal(size=int(s*R))); f = np.fft.rfftfreq(int(s*R), 1/R); x *= ((f > lo) & (f < hi)); y = np.fft.irfft(x, int(s*R)); return y/np.abs(y).max()
