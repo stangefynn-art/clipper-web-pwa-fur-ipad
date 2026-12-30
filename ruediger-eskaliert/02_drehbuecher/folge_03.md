@@ -11,7 +11,7 @@ Der Flur ist dunkel, Gisela kommt in vier Minuten. Die neue Birne bleibt aus.
 | 0-2,5 | Dunkler Flur. Rüdiger steht auf einem Hocker unter einer Deckenlampe mit zwei Birnen | Von schräg unten, beide Birnen gut sichtbar | „Um sechs kommt Gisela nach Hause.“ | Dumpfer Schritt, Dielen knarren | Stempel: FLUR, 17:56 |
 | 2,5-5 | Giselas Zettel klebt an der Wand: „LICHT. 18:00.“ | Detail, im Schein eines Streichholzes | „Es ist siebzehn Uhr sechsundfünfzig.“ | Streichholz, Uhr tickt | Frist: 18:00 |
 | 5-8,5 | Er dreht eine neue Birne ein. Nichts passiert. Er schaut sie lange an | Nah auf die Birne, dann auf sein Gesicht | „Neue Birne. Kein Licht.“ | Quietschen, Stille | Zollstock klappt auf: 1 Rüd, hätte gereicht |
-| 8,5-10,5 | RITUAL: Knopf 1 | Extreme Nahaufnahme | „Das haben wir gleich.“ | PLOPP | alles ausgeblendet |
+| 8,5-10,5 | RITUAL: Knopf 1 | Extreme Nahaufnahme | „Das ham wir gleich.“ | PLOPP | alles ausgeblendet |
 | 10,5-14,5 | Er dreht fester. Die Birne bleibt stehen, dafür dreht sich das ganze Haus um ihn | Außen: Das Haus schraubt sich in den Boden | „Ich habe sie noch einmal nachgezogen.“ | Knirschen, Geschirr klirrt | 15 Rüd, Nachbar guckt dreimal |
 | 14,5-15,7 | RITUAL: Knopf 2 | Extreme Nahaufnahme | - | PLOPP | alles ausgeblendet |
 | 15,7-19,5 | Er steckt eine Mehrfachsteckdose in die nächste, durch die Straße, über Berge, bis zum Horizont | Kamera fliegt am Kabel entlang | „Es lag wohl am Strom.“ | Klick, klick, klick, immer schneller | Stempel: AUSLAND, 17:57. 700 Rüd, Nachbar hat Kerzen |

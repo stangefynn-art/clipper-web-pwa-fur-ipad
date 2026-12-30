@@ -1,0 +1,18 @@
+r01|Um acht kommt die Müllabfuhr.|thorsten-medium|0.98
+r02|Es ist sieben Uhr achtundfünfzig.|thorsten-medium|0.92
+r03|Das Rad klemmt.|thorsten-medium|1.0
+r04|Ärgerlich.|thorsten-medium|0.85
+c1|Das ham wir gleich.|thorsten-medium|1.25
+r05|Ich habe die Tonne leicht angeschoben.|thorsten-medium|1.0
+r06|Am Ortsausgang wurde sie etwas schneller.|thorsten-medium|1.0
+m1|War das eine von uns?|thorsten-medium|1.0
+r07|Dann hing sie oben fest.|thorsten-medium|0.98
+r08|Ich habe die Klappleiter geholt.|thorsten-medium|1.0
+r09|Es kam zu einer leichten Verlagerung des Mondes.|thorsten-medium|0.98
+r10|Blau ist Papier.|thorsten-medium|0.98
+r11|Gelb ist Verpackung.|thorsten-medium|0.95
+f1|Ach. Heute erst?|thorsten-medium|1.1
+r12|Schwarz ist Restmüll.|thorsten-medium|1.1
+r13|Erledigt.|thorsten-medium|1.2
+m2|Heute ist Altpapier.|thorsten-medium|1.1
+p1|War der Mond vorher schon beschädigt?|kerstin-low|1.05

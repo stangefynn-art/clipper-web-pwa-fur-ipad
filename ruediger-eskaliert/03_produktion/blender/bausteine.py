@@ -54,6 +54,37 @@ def netz(v, f, m, e=None):
     d = bpy.data.meshes.new('n'); d.from_pydata(v, [], f); d.update(); o = bpy.data.objects.new('n', d)
     bpy.context.scene.collection.objects.link(o); return fertig(o, m, e)
 
+class Arm:
+    """Arm aus Schulter, Ellbogen, Hand. setze() bewegt ihn."""
+    def __init__(self, p, stoff, bund, haut, e, dick=1):
+        self.s = -1 if p[0][0] < 0 else 1; self.d = dick
+        self.rohr = schlauch(p, [.125*dick,.105*dick,.092*dick], stoff, e); kugel(p[0], .128*dick, stoff, e)
+        self.bund = kugel((0,0,0), .098*dick, bund, e); self.hand = kugel((0,0,0), .098*dick, haut, e); self.daumen = kugel((0,0,0), (.036,.036,.055), haut, e); self.setze(p)
+    def setze(self, p):
+        for b, c in zip(self.rohr.data.splines[0].bezier_points, p): b.co = c; b.handle_left_type = b.handle_right_type = 'AUTO'
+        a, b = Vector(p[-1]), Vector(p[-2]); d = (a-b).normalized(); h = a+d*.085*self.d
+        self.bund.location = a; self.hand.location = h; self.daumen.location = h+Vector((-self.s*.075,-.045,.03)); self.ende = h
+class Figur:
+    def __init__(self, w, K, beine, arme, strähne=None): self.w, self.K, self.beine, self.arme, self.strähne = w, K, beine, arme, strähne
+    def ort(self, x, y, z=0, dreh=None):
+        self.w.location = (x,y,z)
+        if dreh is not None: self.w.rotation_euler[2] = dreh
+    def trab(self, t, f=3.4, neigung=.20, arme=True):
+        """Zügiger Trab. Wird nach ort() aufgerufen."""
+        p = 2*math.pi*f*t; self.w.location.z += .10*abs(math.sin(p)); self.w.rotation_euler[0] = neigung; self.w.rotation_euler[1] = .05*math.sin(p)
+        self.K.rotation_euler = (-neigung*.8+.05*math.sin(2*p+.6), 0, .04*math.sin(p))
+        for i, b in enumerate(self.beine): b.rotation_euler[0] = (1 if i else -1)*.85*math.sin(p)
+        if arme:
+            for i, a in enumerate(self.arme):
+                s = a.s; q = (1 if i else -1)*math.sin(p); y = -.02+.24*q; a.setze(((s*.40,0,1.24),(s*.60,y+.04,.99),(s*.52,y-.27,1.06-.16*q)))
+    def steh(self):
+        self.w.rotation_euler[0] = self.w.rotation_euler[1] = 0
+        for b in self.beine: b.rotation_euler[0] = 0
+    def zeige(self, an):
+        for o in self.w.children_recursive: o.hide_render = not an
+def gelenk(name, e=None, ort=(0,0,0)):
+    o = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(o); o.parent = e; o.location = ort; return o
+
 # --- Rüdiger ---------------------------------------------------------------
 PROFIL = [(.44,.0),(.45,.34),(.55,.47),(.70,.53),(.88,.51),(1.05,.45),(1.22,.37),(1.36,.28),(1.46,.19)]
 def radius(z):
@@ -108,16 +139,14 @@ def ruediger(knoepfe=1, antenne=.2, arm_l=((-.40,0,1.24),(-.60,-.06,1.0),(-.60,-
     for s in (-1, 1):   # Hemdkragen
         o = quader((s*.115,-.20,1.44), (.17,.025,.10), hemd, w, .012, (.55, s*.5, s*.45))
     ring((0,0,.585), .512, .022, leder, w); quader((.30,-.45,.585), (.27,.13,.17), leder, w, .05, (0,0,.55)); quader((.335,-.515,.61), (.17,.02,.012), knopf, w, .004, (0,0,.55))
-    # Beine und Pantoffeln
+    # Beine und Pantoffeln, je an einem Hüftgelenk
+    beine = []
     for s in (-1, 1):
-        zylinder((s*.19,0,.33), .125, .40, hose, w, bevel=.02)
-        kugel((s*.20,-.10,.095), (.145,.25,.10), karo(), w); quader((s*.20,-.09,.022), (.25,.46,.045), mat('sohle',(.05,.035,.03),.8), w, .02)
-        ring((s*.195,.0,.145), .115, .038, mat('futter',(.80,.62,.42),1), w)
-    # Arme
-    for p in (arm_l, arm_r):
-        schlauch(p, [.125,.105,.092], jacke, w); kugel(p[0], .128, jacke, w); a, b = Vector(p[-1]), Vector(p[-2]); d = (a-b).normalized(); s = -1 if p[0][0] < 0 else 1
-        kugel(a, .098, leiste, w); h = a+d*.085; kugel(h, .098, haut, w)
-        kugel(h+Vector((-s*.075,-.045,.03)), (.036,.036,.055), haut, w)
+        g = gelenk('Huefte', w, (s*.19,0,.52)); beine.append(g)
+        zylinder((0,0,-.17), .125, .44, hose, g, bevel=.02)
+        kugel((s*.01,-.10,-.425), (.145,.25,.10), karo(), g); quader((s*.01,-.09,-.498), (.25,.46,.045), mat('sohle',(.05,.035,.03),.8), g, .02)
+        ring((s*.005,.0,-.375), .115, .038, mat('futter',(.80,.62,.42),1), g)
+    arme = [Arm(arm_l, jacke, leiste, haut, w), Arm(arm_r, jacke, leiste, haut, w)]
     # Kopf
     K = bpy.data.objects.new('Kopf', None); bpy.context.scene.collection.objects.link(K); K.parent = w; K.location = (0,0,1.88); K.rotation_euler = (0,0,kopf_dreh)
     kugel((0,0,0), (.50,.48,.49), haut, K); kugel((0,-.50,-.045), (.085,.085,.075), mat('nase',(.86,.36,.25),.4,sss=.12), K)
@@ -141,8 +170,8 @@ def ruediger(knoepfe=1, antenne=.2, arm_l=((-.40,0,1.24),(-.60,-.06,1.0),(-.60,-
     q = antenne; P0 = Vector((.02,.10,.475)); pts = []
     for i in range(6):
         t = i/5; lieg = Vector((-.42*t,-.02*t,.05*math.sin(t*2.6)-.10*t*t)); steh = Vector((.05*math.sin(t*5),0,.46*t)); pts.append(P0+lieg*(1-q)+steh*q)
-    schlauch(pts, [.030,.027,.023,.018,.013,.006], haar, K)
-    return w
+    strähne = schlauch(pts, [.030,.027,.023,.018,.013,.006], haar, K)
+    return Figur(w, K, beine, arme, strähne)
 
 # --- Requisiten -------------------------------------------------------------
 def tonne(ort=(0,0,0), farbe=(.018,.018,.024)):
@@ -208,3 +237,119 @@ def rendern(pfad, hoehe=1920, samples=48, threads=2):
         try: s.view_settings.look = l; break
         except TypeError: pass
     r.filepath = pfad; bpy.ops.render.render(write_still=True)
+
+# --- Weitere Figuren -----------------------------------------------------------
+def statist(jacke, haar, haut=HAUT, hose=(.05,.06,.12), haarform='kurz', dick=1, groesse=1, augen=1, laecheln=0):
+    w = gelenk('Statist'); h = mat('haut'+str(haut), haut, .45, sss=.1); j = mat('j'+str(jacke), jacke, .8); hs = mat('h'+str(hose), hose, .8); hr = mat('hr'+str(haar), haar, .7); d = mat('dunkel', DUNKEL, .15)
+    kugel((0,0,.88), (.42*dick,.38*dick,.52), j, w); kugel((0,0,.62), (.44*dick,.40*dick,.30), j, w); beine = []
+    for s in (-1,1):
+        g = gelenk('Huefte', w, (s*.17,0,.52)); beine.append(g); zylinder((0,0,-.2), .115, .5, hs, g, bevel=.02); kugel((0,-.08,-.43), (.13,.22,.09), d, g)
+    arme = [Arm(((s*.36*dick,0,1.16),(s*.55*dick,-.05,.94),(s*.52*dick,-.18,.74)), j, j, h, w) for s in (-1,1)]
+    K = gelenk('Kopf', w, (0,0,1.72)); kugel((0,0,0), (.44,.42,.44), h, K); kugel((0,-.43,-.04), (.06,.06,.055), h, K)
+    for s in (-1,1): kugel((s*.145,-.392,.07), (.042,.030,.068*augen), d, K); kugel((s*.435,.02,-.03), (.045,.08,.10), h, K); schlauch([(s*.09,-.40,.20),(s*.21,-.375,.205)], .014, hr, K)
+    schlauch([(-.09,-.405,-.18+.05*laecheln),(0,-.42,-.18-.03*laecheln),(.09,-.405,-.18+.05*laecheln)], .010, mat('mund',(.20,.03,.03),.5), K)
+    if haarform == 'kurz': halb((0,.03,.03), (.462,.445,.455), hr, K, .12, .25)
+    elif haarform == 'bob': halb((0,.05,.04), (.48,.46,.48), hr, K, .02, .5); [kugel((s*.40,.06,-.12), (.10,.25,.28), hr, K) for s in (-1,1)]
+    elif haarform == 'muetze': halb((0,.0,.06), (.465,.45,.44), hr, K, .1, 0); quader((0,-.46,.15), (.52,.26,.035), hr, K, .015)
+    w.scale = (groesse,)*3; return Figur(w, K, beine, arme)
+def halb(l, s, m, e, ab=0, kipp=0):
+    import bmesh
+    o = kugel(l, s, m, e); b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[q for q in b.verts if q.co.z < ab], context='VERTS'); b.to_mesh(o.data); b.free()
+    o.rotation_euler = (-kipp, 0, 0); return o
+def fruehauf():
+    w = gelenk('Fruehauf'); weiss = mat('anzug', (.92,.92,.90), .35); haut = mat('haut_f', (.80,.44,.24), .3, sss=.1); hr = mat('scheitel', (.10,.055,.03), .25); d = mat('dunkel', DUNKEL, .15)
+    zylinder((0,0,1.30), .27, 1.35, weiss, w, bevel=.12); quader((0,-.268,1.3), (.02,.02,1.1), mat('naht',(.35,.35,.36),.5), w, .004); beine = []
+    for s in (-1,1):
+        g = gelenk('Huefte', w, (s*.13,0,.68)); beine.append(g); zylinder((0,0,-.3), .095, .66, weiss, g, bevel=.02); kugel((0,-.08,-.61), (.10,.2,.075), weiss, g)
+    arme = [Arm(((s*.25,0,1.82),(s*.45,-.05,1.5),(s*.40,-.2,1.25)), weiss, weiss, haut, w, .8) for s in (-1,1)]
+    K = gelenk('Kopf', w, (0,0,2.42)); kugel((0,0,0), (.33,.33,.47), haut, K); kugel((0,-.34,-.04), (.05,.075,.065), haut, K)
+    for s in (-1,1):
+        kugel((s*.125,-.275,.09), (.078,.055,.088), mat('weiss',(.9,.88,.84),.12), K); kugel((s*.122,-.327,.09), (.032,.02,.038), d, K); kugel((s*.325,.02,0), (.035,.07,.09), haut, K)
+        schlauch([(s*.06,-.30,.225),(s*.13,-.29,.265),(s*.2,-.25,.225)], .015, hr, K)
+    halb((0,.02,.07), (.35,.355,.44), hr, K, .32, .22); schlauch([(-.12,-.24,.42),(-.09,0,.525),(-.09,.2,.47)], .016, haut, K)
+    schlauch([(-.15,-.272,-.13),(-.08,-.312,-.18),(0,-.325,-.195),(.08,-.312,-.18),(.15,-.272,-.13)], .026, mat('zahn',(.95,.94,.9),.1), K)
+    return Figur(w, K, beine, arme)
+
+# --- Orte und Effekte ------------------------------------------------------------
+def leucht(name, farbe, staerke):
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree; n.nodes.clear(); e = n.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*farbe,1); e.inputs[1].default_value = staerke
+    n.links.new(e.outputs[0], n.nodes.new('ShaderNodeOutputMaterial').inputs[0]); return m
+def schrift(text, ort, groesse, m, e=None, rot=(math.pi/2,0,0), tiefe=.004):
+    import pathlib
+    p = str(pathlib.Path(__file__).parent.parent/'schrift'/'Baloo2-ExtraBold.ttf'); c = bpy.data.curves.new('t','FONT'); c.body = text; c.font = bpy.data.fonts.load(p, check_existing=True); c.size = groesse; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = tiefe; c.space_line = .82
+    o = bpy.data.objects.new('t', c); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m); o.parent = e; o.location = ort; o.rotation_euler = rot; return o
+def zettel(text, groesse=.34):
+    e = gelenk('Zettel'); quader((0,0,0), (1.5,.02,1.7), mat('papier',(.95,.87,.68),.9), e, .008); schrift(text, (0,-.016,0), groesse, mat('tinte',AUBERGINE,.6), e)
+    quader((0,-.012,.74), (.5,.02,.16), mat('klebe',(.95,.35,.08),.6), e, .005); return e
+def welt(farbe, staerke=1, oben=None):
+    w = bpy.data.worlds.new('Welt'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; bg = next(n for n in nt.nodes if n.type == 'BACKGROUND'); bg.inputs[1].default_value = staerke; bg.inputs[0].default_value = (*farbe,1)
+    if oben:
+        co, sep, ramp = nt.nodes.new('ShaderNodeTexCoord'), nt.nodes.new('ShaderNodeSeparateXYZ'), nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(co.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], ramp.inputs[0]); nt.links.new(ramp.outputs[0], bg.inputs[0])
+        ramp.color_ramp.elements[0].color = (*farbe,1); ramp.color_ramp.elements[1].color = (*oben,1); ramp.color_ramp.elements[1].position = .55
+    return bg
+def sonne(rot=(.88,-.12,-.75), energie=6, farbe=(1,.83,.62), winkel=.035):
+    s = bpy.data.lights.new('Sonne','SUN'); s.energy = energie; s.angle = winkel; s.color = farbe; o = bpy.data.objects.new('Sonne', s); o.rotation_euler = rot; bpy.context.scene.collection.objects.link(o); return o
+def flaeche(ort, ziel, energie, groesse=2, farbe=(1,.72,.45)):
+    r = bpy.data.lights.new('F','AREA'); r.energy = energie; r.size = groesse; r.color = farbe; o = bpy.data.objects.new('F', r); o.location = ort; o.rotation_euler = (Vector(ziel)-Vector(ort)).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.collection.objects.link(o); return o
+def sterne(n=900, r=90, seed=3, groesse=1):
+    random.seed(seed); v, f = [], []
+    for i in range(n):
+        z = random.uniform(-1,1); a = random.uniform(0,6.283); q = math.sqrt(1-z*z); p = Vector((q*math.cos(a), q*math.sin(a), z))*r; g = random.choice([.07,.09,.12,.2])*r/90*groesse; k = len(v)
+        for d in ((g,0,0),(-g,0,0),(0,g,0),(0,-g,0),(0,0,g),(0,0,-g)): v.append(p+Vector(d))
+        f += [(k+x,k+y,k+z2) for x in (0,1) for y in (2,3) for z2 in (4,5)]
+    return netz(v, f, leucht('stern',(1,.93,.82),5))
+def planetmat(name, farben, skala=1.6, detail=8, rau=.8, bump=.4, krater=False, leuchten=0, band=False):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; p = principled(m); co = nt.nodes.new('ShaderNodeTexCoord'); N = nt.nodes.new('ShaderNodeTexNoise'); N.inputs['Scale'].default_value = skala; N.inputs['Detail'].default_value = detail
+    mp = nt.nodes.new('ShaderNodeMapping'); nt.links.new(co.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], N.inputs['Vector'])
+    if band: mp.inputs['Scale'].default_value = (.35,.35,3.2)
+    r = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(N.outputs[0], r.inputs[0]); cr = r.color_ramp
+    for i, (pos, f) in enumerate(farben):
+        el = cr.elements[i] if i < 2 else cr.elements.new(pos); el.position = pos; el.color = (*f,1)
+    nt.links.new(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = rau; b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = bump; b.inputs['Distance'].default_value = .08; h = N.outputs[0]
+    if krater:
+        V = nt.nodes.new('ShaderNodeTexVoronoi'); V.inputs['Scale'].default_value = 3.2; nt.links.new(co.outputs['Object'], V.inputs['Vector']); R = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(V.outputs['Distance'], R.inputs[0]); e = R.color_ramp.elements
+        e[0].position = .16; e[0].color = (0,0,0,1); e[1].position = .30; e[1].color = (1,1,1,1); x = e.new(.42); x.color = (.55,.55,.55,1); h = R.outputs[0]; b.inputs['Strength'].default_value = .9; b.inputs['Distance'].default_value = .16
+    nt.links.new(h, b.inputs['Height']); nt.links.new(b.outputs[0], p.inputs['Normal'])
+    if leuchten: nt.links.new(r.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = leuchten
+    return m
+def erde(ort, r):
+    g = gelenk('Erde', None, ort); kugel((0,0,0), r, planetmat('erde', [(.0,(.010,.075,.30)),(.50,(.012,.12,.42)),(.515,(.10,.30,.05)),(.62,(.25,.30,.08)),(.72,(.45,.36,.2))], 1.5, 6, .5, .15), g)
+    m = planetmat('wolken', [(.50,(1,1,1)),(.62,(1,1,1))], 2.4, 10, 1, .1); nt = m.node_tree; p = principled(m); N = next(n for n in nt.nodes if n.type == 'TEX_NOISE'); R = nt.nodes.new('ShaderNodeValToRGB'); R.color_ramp.elements[0].position = .52; R.color_ramp.elements[1].position = .66; nt.links.new(N.outputs[0], R.inputs[0]); nt.links.new(R.outputs[0], p.inputs['Alpha']); kugel((0,0,0), r*1.012, m, g); return g
+def mond(ort, r, delle=False):
+    g = gelenk('Mond', None, ort); kugel((0,0,0), r, planetmat('mond', [(.32,(.20,.19,.20)),(.5,(.46,.44,.42)),(.66,(.68,.65,.60))], 2.2, 7, .95, .5, krater=True), g)
+    if delle:   # Abdruck in Tonnenform auf der Vorderseite
+        k = mat('delle',(.05,.045,.05),1); q = mat('rand',(.62,.59,.55),1); quader((0,-r*.985,.05), (.52,.12,.72), k, g, .05); quader((0,-r*.99,.47), (.66,.13,.10), k, g, .03)
+        for x,z,a,b in ((-.32,.05,.10,.86),(.32,.05,.10,.86),(0,-.38,.7,.10),(0,.57,.80,.10),(-.40,.47,.10,.2),(.40,.47,.10,.2)): quader((x,-r*.99,z), (a,.20,b), q, g, .045)
+    return g
+def flammen(e, ort=(0,0,0), richtung=(0,0,-1), n=26, laenge=1.6, breite=.30, gr=.17):
+    """Feuerschweif. Rückgabe: Funktion(t), die ihn animiert."""
+    fs = [leucht('f1',(1,.62,.12),7), leucht('f2',(1,.25,.03),5), leucht('f3',(.9,.07,.01),3)]; random.seed(5); L = []
+    for i in range(n): L.append((kugel(ort, .1, fs[i%3], e), random.random(), random.uniform(-1,1), random.uniform(-1,1), random.uniform(.6,1.2)))
+    d = Vector(richtung).normalized(); a = d.orthogonal().normalized(); b = d.cross(a)
+    def f(t, an=1):
+        for o,ph,u,v,g in L:
+            q = (ph+t*3.4) % 1; o.location = Vector(ort)+d*(q*laenge)+(a*u+b*v)*breite*(1-.5*q); s = max(.001, gr*g*(1-q)*an); o.scale = (s*.9,s*.9,s*1.25)
+    return f
+def truemmer(liste, seed=1, kraft=5):
+    """liste: (Objekt, Startzeit, Stoßrichtung). Rückgabe: Funktion(t)"""
+    random.seed(seed); L = [(o, t0, o.location.copy(), Vector(d)*kraft+Vector((random.uniform(-2.5,2.5),random.uniform(-1,2),random.uniform(1.5,5))), [random.uniform(-9,9) for _ in range(3)]) for o,t0,d in liste]
+    def f(t):
+        for o,t0,p,v,w in L:
+            q = max(0, t-t0); o.location = p+v*q+Vector((0,0,-4.9*q*q)); o.rotation_euler = [x*q for x in w]
+    return f
+def haus(x, y, farbe, b=4, h=4.2, dachfarbe=(.30,.055,.05), front=-1):
+    quader((x,y,h/2), (b,b,h), mat('hw'+str(farbe),farbe,.85), bevel=.06); d = mat('hd'+str(dachfarbe),dachfarbe,.8); q = b/2+.25
+    netz([(x-q,y-q,h),(x+q,y-q,h),(x+q,y+q,h),(x-q,y+q,h),(x,y-q,h+b*.45),(x,y+q,h+b*.45)], [(0,1,4),(2,3,5),(1,2,5,4),(3,0,4,5),(0,3,2,1)], d).data.shade_flat()
+    g = mat('glas',(.03,.09,.14),.08); r = mat('rahmen',(.85,.80,.70),.6)
+    for dx in (-.25,.25):
+        for z in (.32,.72):
+            quader((x+dx*b,y-b/2,z*h), (b*.25,.12,h*.24), r, bevel=.02); quader((x+dx*b,y-b/2-.05,z*h), (b*.20,.08,h*.19), g, bevel=.01)
+            for s in (-1,1): quader((x+s*b/2,y+dx*b,z*h), (.12,b*.25,h*.24), r, bevel=.02); quader((x+s*(b/2+.05),y+dx*b,z*h), (.08,b*.20,h*.19), g, bevel=.01)
+def hochhaus(x, y, b, h, farbe, eltern=None):
+    """Haus mit Fenstern als ein einziges Netz."""
+    quader((x,y,h/2), (b,3,h), mat('hh'+str(farbe),farbe,.85), eltern, .08); v, f = [], []; n = int(b/.75)
+    for i in range(n):
+        for z in range(1, int(h/.95)):
+            cx = x-b/2+(i+.5)*b/n; cz = z*.95+.1; k = len(v); v += [(cx-.22,y-1.53,cz-.3),(cx+.22,y-1.53,cz-.3),(cx+.22,y-1.53,cz+.3),(cx-.22,y-1.53,cz+.3)]; f.append((k,k+1,k+2,k+3))
+    netz(v, f, mat('glas',(.03,.09,.14),.08), eltern)

@@ -11,7 +11,7 @@ Die Tonne muss in zwei Minuten an der Straße stehen. Ein Rad klemmt.
 | 0-2,5 | Haustür. Rüdiger steht kerzengerade neben einer schwarzen Mülltonne | Halbtotale, schneller Zoom auf ihn | „Um acht kommt die Müllabfuhr.“ | Haustür fällt zu, Vogelzwitschern | Stempel: VORGARTEN, 7:58 |
 | 2,5-5 | Giselas Hand hält einen Zettel ins Bild: „MÜLL. 8:00.“ | Detail, Zettel füllt das Bild | „Es ist sieben Uhr achtundfünfzig.“ | Papier raschelt, eine Uhr beginnt zu ticken | Frist: 8:00 |
 | 5-8 | Er zieht an der Tonne. Sie bewegt sich einen Zentimeter | Nah am klemmenden Rad, dann hoch zu seinem Gesicht | „Das Rad klemmt. Ärgerlich.“ | Kurzes Quietschen, Stille | Zollstock klappt auf: 1 Rüd, hätte gereicht |
-| 8-10 | RITUAL: Er schließt Knopf 1. Die Antenne zuckt | Extreme Nahaufnahme | „Das haben wir gleich.“ | Stoff, sattes PLOPP | alles ausgeblendet |
+| 8-10 | RITUAL: Er schließt Knopf 1. Die Antenne zuckt | Extreme Nahaufnahme | „Das ham wir gleich.“ | Stoff, sattes PLOPP | alles ausgeblendet |
 | 10-13 | Die Tonne schießt durch vier Gartenzäune. In jedem bleibt ein sauberes Loch in Tonnenform | Kamera sitzt hinter der Tonne | „Ich habe die Tonne leicht angeschoben.“ | Knall, viermal Holz, Alarmanlage | 12 Rüd, Nachbar guckt |
 | 13-14,2 | RITUAL: Knopf 2 | Extreme Nahaufnahme, etwas enger | - | PLOPP | alles ausgeblendet |
 | 14,2-18 | Die Tonne rast funkensprühend durch die Stadt. Rüdiger geht zügig hinterher, die Häuser fliegen trotzdem vorbei | Seitliche Mitfahrt | „Am Ortsausgang wurde sie etwas schneller.“ | Fahrtwind, Funken, ruhige Pantoffelschritte | Stempel: INNENSTADT, 7:58. 340 Rüd, Nachbar ruft an |

@@ -23,7 +23,7 @@
 - Gürteltasche, in der grundsätzlich alles ist
 
 **Macken**
-- Rennt nie. Er geht zügig
+- Trabt überallhin, schnell und kerzengerade, aber ohne jede Regung im Gesicht
 - Rundet Zeit immer zu seinen Ungunsten ab
 - Klopft auf fertige Arbeit und sagt "Hält"
 - Entschuldigt sich bei Gegenständen, aber nicht bei Planeten
@@ -35,7 +35,7 @@
 
 ### Catchphrase
 
-**"Das haben wir gleich."** Fällt einmal pro Folge, beim ersten Knopf, und ist immer gelogen.
+**"Das ham wir gleich."** Fällt einmal pro Folge, beim ersten Knopf, und ist immer gelogen. Betonung: "ham" angehoben, "gleich" lang gezogen mit fallendem Ton. Die Kamera zoomt in drei Rucken heran, auf jedes betonte Wort einer.
 
 Dazu gehört ein festes Schlusswort: **"Erledigt."** Es fällt direkt vor der Pointe.
 

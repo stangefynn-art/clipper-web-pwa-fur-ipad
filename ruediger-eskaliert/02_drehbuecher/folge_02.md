@@ -11,7 +11,7 @@ Zwei Brötchen, der Bäcker schließt in drei Minuten. Leider sind sie ausverkau
 | 0-2,5 | Rüdiger betritt eine Bäckerei. Hinter der Theke steht die Bäckerin vor leeren Körben | Von der Theke aus, Zoom auf ihn | „Der Bäcker schließt um eins.“ | Türglocke | Stempel: BÄCKEREI, 12:57 |
 | 2,5-5 | Giselas Zettel: „2 BRÖTCHEN. 13:00.“ | Detail | „Es ist zwölf Uhr siebenundfünfzig.“ | Papier, Uhr tickt | Frist: 13:00 |
 | 5-8 | Frühauf geht mit den letzten zwei Brötchen an ihm vorbei nach draußen | Nah auf die Tüte, dann auf Frühauf | **Frühauf:** „Ach. Heute erst?“ | Tüte knistert, Türglocke | Zollstock klappt auf: 1 Rüd, hätte gereicht |
-| 8-10 | RITUAL: Knopf 1 | Extreme Nahaufnahme | „Das haben wir gleich.“ | PLOPP | alles ausgeblendet |
+| 8-10 | RITUAL: Knopf 1 | Extreme Nahaufnahme | „Das ham wir gleich.“ | PLOPP | alles ausgeblendet |
 | 10-13,5 | Er knetet auf der Theke. Der Teig wächst und hebt das Dach der Bäckerei ab | Kamera weicht rückwärts aus der Tür zurück | „Ich habe etwas Teig angesetzt.“ | Kneten, Ziegel klappern | 9 Rüd, Nachbar riecht was |
 | 13,5-14,7 | RITUAL: Knopf 2, Mehl auf dem Finger | Extreme Nahaufnahme | - | PLOPP, Mehlwolke | alles ausgeblendet |
 | 14,7-18,5 | Er reibt ein ganzes Weizenfeld mit der Küchenreibe zu Mehl. Zurück bleibt ein kahler Hügel | Drohnenblick, er zieht eine schnurgerade Bahn | „Es fehlte noch eine Prise Mehl.“ | Ratschen, sehr schnell | Stempel: LANDKREIS, 12:58. 510 Rüd, Nachbar niest |
