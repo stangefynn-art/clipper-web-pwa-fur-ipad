@@ -16,6 +16,10 @@ Wahlweise ein viertes Mal kurz vor dem Höhepunkt. Untertitel dazu immer groß u
 
 Vorschlag: Rüdiger sagt den Satz selbst, als einzigen Satz der Folge. Alles andere spricht der Erzähler.
 
+## Humor
+
+Entschieden: grenzwertig, aber niemand wird beleidigt. Erlaubt sind Klo, Peinliches, Ekel und schwarzer Humor. Der Witz trifft die Lage, nie eine Gruppe. Nichts Sexuelles, bei Nacktem verdeckt immer etwas die Sicht.
+
 ## Erzähler
 
 Ein Beamter, der ein Protokoll vorliest und alles normal findet.

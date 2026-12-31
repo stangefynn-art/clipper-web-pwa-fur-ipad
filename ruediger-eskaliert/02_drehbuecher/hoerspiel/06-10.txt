@@ -7,23 +7,23 @@ S Knopf zu. Die Kamera ruckt heran.
 R
 S Rüdiger trabt dem Lieferwagen hinterher, holt ihn auf der Autobahn ein und steigt hinten ein. Die Türen fallen zu.
 E Er holt den Lieferwagen ein. Er steigt hinten ein.
-S Ein riesiges Paketzentrum. Rüdiger fährt auf dem Förderband durch einen Scanner. Es piept. Auf dem Bildschirm steht: Sperrgut.
-E Der Scanner erkennt ihn als Sperrgut. Gisela sagt das auch.
+S Ein riesiges Paketzentrum. Rüdiger fährt auf dem Förderband durch einen Scanner. Auf dem Bildschirm sieht man ihn von innen. Darin liegen ein Schlüsselbund, drei Bonbonpapiere und ein Würstchen am Stück.
+E Der Scanner erkennt Sperrgut. Rüdiger zieht den Bauch ein.
 S Eine Maschine klebt ihn in einen Karton, nur der Kopf schaut heraus. Auf dem Karton steht: Nicht werfen. Ein Mitarbeiter liest es, nickt und wirft ihn.
 E Auf dem Karton steht: Nicht werfen. Er fliegt sehr weit.
-S Beim Zoll. Ein Beamter leuchtet Rüdiger ins Ohr, blättert im Formular und stempelt ihm auf die Stirn.
-E Der Zoll fragt nach dem Inhalt. Rüdiger, sechsundfünfzig, gebraucht.
+S Beim Zoll. Ein Beamter zieht sehr langsam einen langen Gummihandschuh an. Es schnalzt. Rüdiger schaut in die Kamera. Schnitt. Rüdiger läuft weiter, etwas breitbeiniger als vorher.
+E Der Zoll prüft den Inhalt. Sehr gründlich.
 S Eine Weltkarte. Eine rote Linie läuft von Rüdigers Haus über Grönland, Japan und die Wüste und endet in Australien. Das eigentliche Ziel liegt vier Meter daneben.
 E Er wird umgeleitet. Vier Meter. Über Australien.
-S Rotes Land, heiße Sonne. Der Karton steht vor einem Känguru. Es unterschreibt mit der Pfote und steckt ihn in den Beutel.
-E Dort war niemand da. Ein Känguru hat ihn angenommen.
+S Rotes Land, heiße Sonne. Der Karton steht vor einem Känguru. Es unterschreibt und stopft Rüdiger in den Beutel. Drinnen sitzt schon ein Kleines, rutscht zur Seite und hält sich die Nase zu.
+E Ein Känguru nimmt ihn an. Der Beutel ist warm. Und feucht.
 S Ein Frachtflugzeug über seiner Heimatstadt. Hinter Rüdiger stapeln sich eine Million Pakete. Neben ihm sitzt das Känguru, angeschnallt. Das Licht springt auf Rot, die Klappe geht auf.
 E Er geht zurück. Per Luftpost. Mit Känguru.
 R
 S Der Himmel wird dunkel. Eine Million Pakete an bunten Fallschirmen. Die Stadt verschwindet unter Pappe, nur die Kirchturmspitze schaut heraus. Darauf klebt eine Benachrichtigungskarte.
 E Eine Million Pakete kommen pünktlich. Die Stadt nicht mehr.
-S Eine Frau steht bis zum Hals in Kartons und unterschreibt. Neben ihr wartet eine Schlange von Boten bis zum Horizont.
-E Eine Frau hatte eine Socke bestellt. Sie unterschreibt noch.
+S Eine Frau öffnet die Tür. Vor ihr stehen alle Nachbarn und ein Berg Kartons bis zum Himmel. Auf jedem steht in riesigen Buchstaben: Fußpilzcreme.
+E Eine Frau hatte diskret bestellt. Fußpilzcreme. Zwei Tonnen.
 S Punkt drei. Rüdiger landet samt Karton und Känguru genau vor seiner Haustür. Er streckt einen Arm heraus und klingelt.
 E Fünfzehn Uhr. Rüdiger wird zugestellt.
 S Gisela öffnet. Sie schaut Rüdiger an. Sie schaut das Känguru an. Sie bittet das Känguru herein und schließt die Tür.
@@ -34,18 +34,18 @@ R
 # 7|Rüdiger pumpt ein Fahrrad auf
 S Eine Minute vor zehn. Die Einfahrt. Ein altes Fahrrad mit plattem Vorderreifen, mit einer dicken Kette am Haus angeschlossen. Daneben eine kleine Handpumpe.
 E Rüdiger pumpt ein Fahrrad auf. Vorne. Eine Minute.
-S Er pumpt dreimal, drückt mit dem Finger auf den Reifen und schüttelt kaum merklich den Kopf.
-E Der Reifen ist noch etwas weich.
+S Er pumpt dreimal und drückt mit dem Finger auf den Reifen. Gisela schaut aus dem Fenster, schaut auf den Reifen, schaut auf Rüdiger und macht das Fenster wieder zu.
+E Der Reifen ist etwas schlaff. Gisela sagt nichts.
 S Knopf zu. Die Kamera ruckt heran.
 R
 S Er pumpt so schnell, dass man die Arme nicht mehr sieht. Der Reifen wird größer als das Haus. Oben am Giebel hängt winzig das Fahrrad.
 E Jetzt geht es. Der Reifen ist größer als das Haus.
 S Rüdiger drückt mit dem Finger. Dieselbe Bewegung, dasselbe Gesicht.
-E Noch etwas weich.
+E Immer noch etwas schlaff.
 S Der Reifen hebt ab wie ein Ballon. Die Kette spannt sich. Es knirscht. Dann reißt das ganze Haus aus dem Boden und schwebt hinterher.
 E Er hebt ab. Das Fahrrad war angeschlossen. Am Haus.
-S Hoch über den Wolken öffnet sich ein Fenster. Gisela gießt die Geranien. Weit unten bekommt ein Schornsteinfeger einen Eimer Wasser ab.
-E Gisela gießt die Blumen. In Hessen regnet es kurz.
+S Hoch über den Wolken öffnet sich ein Fenster. Gisela kippt einen Eimer graues Wischwasser hinaus. Weit unten tanzen glückliche Menschen im warmen Regen, den Mund weit offen.
+E Gisela kippt das Putzwasser weg. In Hessen trinken sie es.
 S Ein Düsenjäger fliegt neben dem Reifen. Der Pilot winkt streng nach rechts. Rüdiger streckt ordentlich den Arm aus und biegt ab.
 E Die Luftwaffe hält ihn an. Sein Rücklicht geht nicht.
 S Der Reifen bleibt zwischen zwei Bankentürmen stecken. Die Türme biegen sich nach außen, aus den Fenstern flattert Geld.
@@ -55,8 +55,8 @@ E In Frankfurt wird die Luft knapp. Sie ist ja im Reifen.
 S Rüdiger steht oben auf dem Reifen. Er streckt langsam den Finger aus. Es quietscht über der ganzen Stadt.
 E Er prüft noch einmal. Fast.
 R
-S Ein letzter Pumpstoß. Stille. Dann ein Knall. Ein Ring aus Luft fegt über das Land. Wolken, Hüte, Zelte und Dackel an der Leine wehen waagerecht.
-E Es macht peng. Portugal liegt jetzt weiter links.
+S Ein letzter Pumpstoß. Stille. Dann kein Knall. Sondern ein endlos langes, nasses, flatterndes Geräusch, das über ganz Deutschland rollt. In jedem Aufzug, jeder Kirche und jedem Klassenzimmer schauen sich alle an.
+E Das war der Reifen. Das glaubt ihm keiner.
 S Ein Dorf in Schweden. Vom Himmel regnet es Perücken. Ein Elch bekommt eine blonde Lockenfrisur und schaut in eine Pfütze. Sie steht ihm.
 E Alle Toupets sind jetzt in Schweden. Einem Elch steht es.
 S Ein Fernsehstudio. Die Moderatorin, die Haare senkrecht nach hinten, zeigt auf eine leere Karte.
@@ -79,8 +79,8 @@ S Zwanzig Feuerwehrautos stehen vor dem Haus, alle Schläuche führen in die kle
 E Er schließt die Feuerwehr an. Alle zwanzig.
 S Die braune Flut läuft ins Freibad. Es dampft. Ein dicker Mann springt vom Dreimeterbrett, und eine Wolke Milchschaum spritzt hoch.
 E Das Freibad hat jetzt Kaffee. Arschbombe mit Milchschaum.
-S Ein uralter Mann schwimmt gemütlich seine Bahn und bekommt einen Schluck ab. Seine Augen werden riesig. Er schießt aus dem Becken, durch den Zaun, übers Meer.
-E Ein Rentner schluckt etwas davon. Er ist jetzt in Norwegen.
+S Ein uralter Mann schwimmt gemütlich seine Bahn und bekommt einen Schluck ab. Seine Augen werden riesig. Er schießt aus dem Becken und übers Meer. Auf dem Wasser treibt langsam seine Badehose.
+E Ein Rentner schluckt etwas davon. Er ist jetzt in Norwegen. Seine Hose nicht.
 S Eine Kuh hebt den Kopf aus einer braunen Pfütze. Sie vibriert. Der Bauer setzt sich zum Melken. In den Eimer fließen drei saubere Schichten, oben Schaum.
 E Eine Kuh hat probiert. Sie gibt jetzt Latte macchiato.
 S Rüdiger nimmt einen Schluck aus dem Freibad und verzieht keine Miene. Dann schaut er langsam nach Süden.
@@ -90,8 +90,8 @@ S Der Bodensee. Hubschrauber lassen ein Filterpapier herunter, groß wie eine St
 E Er brüht den Bodensee auf. Die Schweiz bringt Kekse.
 S Aus jedem Wasserhahn kommt Kaffee. Eine Baustelle auf der Autobahn. Vierzig Arbeiter rasen im Zeitraffer hin und her. Nach zwei Sekunden ist die Straße fertig. Alle weinen.
 E Das Land ist wach. Eine Autobahnbaustelle wird fertig.
-S Ein Amt. Der Beamte bearbeitet Akten mit Händen und Füßen. Ein Bürger bekommt Post, bevor er den Antrag eingeworfen hat.
-E Ein Amt antwortet sofort. Der Bürger fällt in Ohnmacht.
+S Plötzlich bleiben alle stehen. Achtzig Millionen Menschen halten sich den Bauch. Ein tiefes Grummeln. Dann eine Schlange vor einem einzigen blauen Baustellenklo, von der Küste bis zu den Alpen. Alle trippeln.
+E Kaffee treibt. Achtzig Millionen müssen jetzt. Gleichzeitig.
 S Ein Marathon. Ein Faultier läuft mit starrem Blick durchs Ziel, elf Stunden vor allen anderen. Reporter halten ihm Mikrofone hin.
 E Ein Faultier gewinnt den Marathon. Es möchte nicht darüber reden.
 S Punkt drei. Der Bodensee ist leer. Rüdiger stellt dem stillen Mann mit Hut eine einzige winzige Tasse hin.
@@ -108,8 +108,8 @@ S Er legt die Wasserwaage an. Die Luftblase sitzt ein winziges Stück daneben.
 E Es hängt schief. Einen Millimeter.
 S Knopf zu. Die Kamera ruckt heran.
 R
-S Er klopft einmal auf den Nagel. Die Wand kippt um und landet im Nachbarhaus, mitten im Bad. Der Nachbar sitzt mit Badehaube in der Wanne, schaut kurz und schrubbt weiter.
-E Das Bild ist gerade. Die Wand ist beim Nachbarn.
+S Er klopft einmal auf den Nagel. Die Wand kippt um und landet im Nachbarhaus, mitten im Bad. Der Nachbar steht unter der Dusche und singt. Überall Schaum, zum Glück an den richtigen Stellen. Draußen hält ein Reisebus.
+E Das Bild ist gerade. Der Nachbar duscht jetzt mit Publikum.
 S Rüdiger holt die Wand zurück und dreht am Wagenheber. Das Haus hebt sich. Draußen rollen alle geparkten Autos ordentlich seitlich aus dem Bild.
 E Er richtet das Haus aus. Jetzt ist die Straße schief.
 S Er setzt den Wagenheber unter die Straße. Ganz weit hinten beginnt der Horizont zu kippen.
@@ -118,13 +118,13 @@ S Hessen von der Seite, wie eine Rampe. Eine Kaffeefahrt mit Rentnern rutscht au
 E Hessens Rentner rutschen nach Bayern. Das war ohnehin geplant.
 S Ein gewaltiger Kran hebt ein ganzes Bundesland an. Rüdiger kriecht darunter und schiebt etwas Kleines unter die Ecke.
 E Er unterlegt Hessen. Mit einem Bierdeckel.
-S Ein Restaurant. Ein Kellner trägt einen randvollen Teller Suppe. Kein Tropfen geht daneben. Der Koch umarmt ihn. Gäste filmen.
-E Ein Kellner bringt Suppe. Zum ersten Mal vollständig.
+S Ein Restaurant. Ein Kellner trägt einen randvollen Teller Suppe. Kein Tropfen geht daneben. Zum ersten Mal hält er den Teller am Rand. Er betrachtet seinen sauberen Daumen und weint.
+E Ein Kellner bringt Suppe. Zum ersten Mal ohne Daumen drin.
 S Rüdiger steht auf dem Kran und schaut durch die Wasserwaage in die Ferne. Weit hinter den Bergen steht ein Turm. Er ist schief.
 E Alles ist gerade. Bis auf einen.
 R
 S Er klopft einmal mit dem Hammer an den Turm. Es knarrt, der Turm steht kerzengerade. Davor halten tausend Touristen die Hände ins Leere und fallen um wie Dominosteine.
-E Der Turm steht. Die Touristen nicht.
+E Er steht wieder. Nach achthundert Jahren. Italien ist erleichtert.
 S Ein Telefon klingelt. Gisela nimmt ab, strickt weiter, hört aufgeregtes Italienisch und legt auf.
 E Italien ruft an. Gisela sagt, sie kennt ihn nicht.
 S Punkt zwölf. Das Wohnzimmer. Rüdiger legt die Wasserwaage an. Die Blase sitzt genau in der Mitte.
@@ -137,8 +137,8 @@ R
 # 10|Rüdiger putzt ein Fenster
 S Zehn Minuten vor zwei. Das Wohnzimmerfenster, draußen ist es neblig. Auf der Scheibe sitzt ein einziger kleiner Fleck.
 E Rüdiger putzt ein Fenster. Ein Fleck. Zehn Minuten.
-S Er haucht, wischt und tritt zurück. Der Fleck ist noch da. Rüdiger und der Fleck starren sich an.
-E Er wischt. Der Fleck bleibt sachlich.
+S Er haucht, er wischt, er leckt an der Scheibe. Die Zunge klebt fest. Draußen geht der Nachbar mit dem Hund vorbei. Beide bleiben stehen. Sehr langer Augenkontakt.
+E Er leckt an der Scheibe. Der Nachbar hat Fragen.
 S Knopf zu. Die Kamera ruckt heran.
 R
 S Er holt einen Hochdruckreiniger, groß wie ein Panzer. Der Strahl trifft die Scheibe, und das ganze Haus schießt rückwärts durch vier Städte.
@@ -149,8 +149,8 @@ S Das Haus fährt auf einem Tieflader durch die Waschanlage. Bürsten schrubben 
 E Er fährt das Haus durch die Waschanlage. Gisela hebt die Füße.
 S Sechs Hubschrauber ziehen einen Wischmopp, breit wie ein Fußballfeld, über eine Großstadt. Darunter steht eine riesige dunkle Kirche. Der Mopp fährt drüber. Sie ist schneeweiß.
 E Er nimmt den großen Mopp. Der Kölner Dom war gar nicht grau.
-S Im obersten Stock eines Hochhauses fällt zum ersten Mal Licht ins Zimmer. Ein Chef im Anzug blinzelt. Er sitzt mit seinem Schreibtisch mitten in einem Schwimmbecken. Neben ihm macht jemand Wassergymnastik.
-E Ein Chef sieht zum ersten Mal sein Büro. Es ist ein Hallenbad.
+S Im obersten Stock eines Hochhauses fällt zum ersten Mal Licht ins Zimmer. Ein Chef sitzt am Schreibtisch, oben Anzug und Krawatte, unten Entchen-Unterhose. Das ganze Großraumbüro schaut ihn an.
+E Ein Chef sieht zum ersten Mal sein Büro. Das Büro sieht jetzt auch ihn.
 S Rüdiger dreht den Kopf nach links. Der Fleck wandert mit. Er schaut nach oben. Der Fleck ist jetzt mitten im Nebel.
 E Der Fleck ist jetzt am Himmel.
 R
