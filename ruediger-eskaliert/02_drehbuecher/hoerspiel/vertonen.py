@@ -4,7 +4,7 @@ from piper import PiperVoice, SynthesisConfig
 D = pathlib.Path(__file__).parent; ST, Z = map(pathlib.Path, sys.argv[1:3]); k, n = map(int, sys.argv[3].split('/')); SR = 22050
 def um(a, sr): return np.interp(np.arange(0, len(a), sr/SR), np.arange(len(a)), a)
 def pegel(a): return a*(.11/max(1e-6, np.sqrt((a[abs(a) > .02]**2).mean())))
-T_ = PiperVoice.load(str(ST/'de_DE-thorsten-high.onnx')); V = {'S': (T_, .98, .85, 1.0), 'E': (T_, .98, 1.15, .84)}   # Tempo, Lautstärke, Tonlage: der Erzähler klingt tiefer und ruhiger
+T_ = PiperVoice.load(str(ST/'de_DE-thorsten-medium.onnx')); V = {'S': (T_, .98, .85, 1.0), 'E': (T_, .98, 1.15, .84)}   # Tempo, Lautstärke, Tonlage: der Erzähler klingt tiefer und ruhiger
 def sprich(w, t):
     v, l, g, h = V[w]; T = []
     for s in re.split(r'(?<=[.?!]) ', t):
