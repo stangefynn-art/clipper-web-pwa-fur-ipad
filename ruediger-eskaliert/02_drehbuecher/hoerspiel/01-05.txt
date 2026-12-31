@@ -5,7 +5,7 @@ S Er schiebt. Es quietscht. Ein Rad bewegt sich keinen Millimeter. Rüdiger scha
 E Das Rad klemmt. Es sucht Streit.
 S Knopf zu. Die Kamera ruckt an sein Gesicht heran.
 R
-S Er drückt einmal. Die Tonne schießt durch sieben Gärten. Im letzten steht ein Mann am Grill. Zack, er sitzt samt Grill oben auf der Tonne und wendet weiter seine Würstchen. Von vorn trägt er eine Schürze. Von hinten nur eine Unterhose mit Herzchen.
+S Er drückt einmal. Die Tonne schießt durch sieben Gärten. Im letzten steht ein Mann am Grill. Zack, seine Wäscheleine verhakt sich. Jetzt rutscht er im Klappstuhl samt Grill hinter Rüdiger her und wendet weiter seine Würstchen. Von vorn trägt er eine Schürze. Von hinten nur eine Unterhose mit Herzchen.
 E Er schiebt mit Gefühl. Das Gefühl ist Wut.
 S Innenstadt. Funken, Hüte, fliegende Zeitungen. Ein Blitz. Auf dem Foto: Rüdiger, die Tonne und der Mann mit der Grillzange, der freundlich winkt.
 E Er wird geblitzt. Zu Fuß. Mit Grill.
@@ -24,13 +24,13 @@ S Oben gibt Rüdiger der Tonne einen Schubs mit dem Hausschuh. Sie fällt wie ei
 E Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich.
 S Ein Bergbauer steht vor seiner Almhütte. Vor ihm Brandung, Möwen und Krabbenkutter. Er dreht das Schild an der Hütte um. Darauf steht jetzt: Strandkorb, zwanzig Euro.
 E Tirol vermietet Strandkörbe. Seit vier Sekunden.
-S Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen. Hinter ihm brutzelt der Grill.
+S Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen. Hinter ihm, im Klappstuhl an der Leine, der Mann mit dem Grill.
 E Rüdiger surft nach Hause. Rechts vor links.
 S Punkt acht. Das Wasser gurgelt in den Gully. Die Tonne steht an der Straße. Im Vorgarten liegt ein Wal. Ein sehr langes, sehr tiefes Geräusch. Die Blumen welken. Gisela schaut Rüdiger an. Rüdiger zeigt auf den Wal.
 E Acht Uhr. Die Tonne steht. Das war der Wal.
 S Das Müllauto fährt vor. Auf der Seite steht in großen Buchstaben: Altpapier.
 E Heute ist leider Altpapier.
-S Der Mann mit der Schürze klettert von der Tonne, hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
+S Der Mann mit der Schürze steht aus dem Klappstuhl auf, hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
 E Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
 R
 # 2|Rüdiger holt Brötchen
