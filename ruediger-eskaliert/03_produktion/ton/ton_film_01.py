@@ -44,9 +44,12 @@ t1 = s('duell',1); g('duell',0,'425074',-22,3,D['duell'],1.2); g('duell',.1,'417
 th = s('ankunft')+1.0; g('ankunft',0,'425074',-19,.5,th+.4,.9,ab=.5); g('ankunft',0,'431390',-22,0,th-.2,.7,ab=.3); g('ankunft',th-.35,'417752',-15,.4,1.6,.9,ab=.6); g('ankunft',th,'427390',-12); g('ankunft',th,'332668',-13,0,.4,.9); g('ankunft',th+.2,'222879',-25,0,1.8,ab=.6); g('ankunft',th-.1,'402238',-20,0,.6,1.3,pan=-.5); [g('ankunft',th+.2+.39*q,'398038',-26,0,.2,1.7) for q in range(6)]
 t1 = s('alt',1); g('alt',0,'389712',-20,0,1.0,ab=.15); g('alt',.60,'393663',-17,.5,1.3,ab=.6); g('alt',1.5,'406278',-20,0,.3); g('alt',1.65,'426256',-23,.5,.8); g('alt',2.3,'427390',-22); g('alt',t1,'402238',-21,0,.4,1.4); g('alt',t1+1.25,'332668',-13,0,.4,.9); g('alt',t1+1.3,'432329',-28,.4,1.2,ab=.3); g('alt',D['alt']-1.2,'389712',-24,2,1.2,1.1); g('alt',0,'389742',-38,0,D['alt'],loop=True)
 g('ende',0,'402238',-14,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',.30,'426256',-24,.5,.4); t1 = s('ende',1); rollt('ende',max(0,t1-.1),min(D['ende'],t1+1.9),-25); ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
-V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -18.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.42*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
-if sys.argv[4] != '-':
-    m = lade(sys.argv[4], max(0, 7.45-(A['stoss']+.52)), None); v = max(0, (A['stoss']+.52)-7.45); m = np.concatenate([np.zeros(int(v*R)), pegel(m, -20)]); k = int(1.0*R)   # Drop genau auf den ersten Schubs
-    while len(m) < N: m = np.concatenate([m[:-k], m[-k:]*np.linspace(1,0,k)+m[int(16*R):int(17*R)]*np.linspace(0,1,k), m[int(17*R):]])
-    O += (rand_(m[:N], .3, .8)*duck)[:,None]
+V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -16.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.42*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
+if sys.argv[4] != '-':   # Musik: kräftiger Teil vorweg, dann Aufbau, Drop genau auf den ersten Schubs, danach Schleife ohne Loch
+    x = pegel(lade(sys.argv[4]), -18.5); dr = A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
+    def dran(o, n): o = o.copy(); n = n.copy(); o[-f:] *= np.linspace(1,0,f); o[-f:] += n[:f]*np.linspace(0,1,f); return np.concatenate([o, n[f:]])
+    auf = 3.7; m = dran(teil(24,24+dr-auf+.35), teil(7.45-auf,55)); 
+    while len(m) < N: m = dran(m, teil(7.45,55))
+    m = m[:N]; k = int(2*R); c_ = np.concatenate([[0],np.cumsum(np.pad(m**2,(k//2,k-k//2-1),mode='edge'))]); r_ = np.sqrt((c_[k:]-c_[:-k])/k+1e-9); gz = np.clip((10**(-18.5/20)/r_)**.75, .6, 3); a_, b_ = int((dr-auf)*R), int(dr*R); gz[a_:b_] = np.minimum(gz[a_:b_], 1.2)
+    O += (rand_(m*gz, .05, .3)*(1-.38*np.clip(h/h.max()*6, 0, 1)))[:,None]
 sf.write(sys.argv[5], np.tanh(O*1.1)*.9, R); print('dauer', round(N/R,2), 'Clips', ' '.join(sorted(QUELLEN)))

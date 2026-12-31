@@ -54,7 +54,7 @@ def bild(t):
         if a <= t < b:
             ham = any(x-.05 <= t < y for x,y in HAM); v = ham or w in ENDE; q = min(1,(t-a)/.09); s = .72+.40*q-.12*max(0,min(1,(t-a-.09)/.08)); g = 210 if ham and w == 'gleich.' else 178 if ham else 164 if v else 142; g = min(g, 142*960/max(1,F(142).getlength(w))); x = 540+(8*math.sin(t*90) if ham and w == 'gleich.' and t-a < .5 else 0); txt(ImageDraw.Draw(im), (x,1465), w, F(g*s), OR if v else CR, 17); break
     im = blitz(im,t,L['komet'][1]-.62,.16,.6,(255,246,228)); r = P['dauer']-t
-    return Image.alpha_composite(im, Image.new('RGBA',(W,H_),(0,0,0,int(255*min(1,max(0,(.17-r)/.10))))) if r < .17 else im
+    return Image.alpha_composite(im, Image.new('RGBA',(W,H_),(0,0,0,int(255*min(1,max(0,(.17-r)/.10)))))) if r < .17 else im
 if __name__ == '__main__':
     aus = Path(sys.argv[2]); aus.mkdir(parents=True, exist_ok=True); k,n = map(int,(sys.argv[3] if len(sys.argv) > 3 else '0/1').split('/')); B = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else [i for i in range(int(P['dauer']*FPS+1e-6)) if i%n == k]
     for i in B: bild(i/FPS).save(aus/f'{i:05d}.png', compress_level=1)

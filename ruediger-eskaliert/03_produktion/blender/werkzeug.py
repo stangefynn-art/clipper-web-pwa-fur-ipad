@@ -362,7 +362,7 @@ def haupt(SCHNITTE):
         if not soll: continue
         neu(); gpu = grafikkarte()   # neu() setzt auch die Einstellungen zurück, deshalb bei jeder Szene
         u = bau(); s = bpy.context.scene; r = s.render; r.engine = 'CYCLES'; c = s.cycles; c.device = 'GPU' if gpu else 'CPU'; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.use_denoising = True; c.denoiser = 'OPTIX' if gpu == 'OPTIX' else 'OPENIMAGEDENOISE'; c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
-        r.resolution_x, r.resolution_y = hoehe*9//16, hoehe; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('RUEDI_KERNE') or max(1, (os.cpu_count() or 4)//teile)); r.use_persistent_data = False; r.image_settings.file_format = 'PNG'; r.fps = FPS; s.view_settings.view_transform = 'AgX'
+        r.resolution_x, r.resolution_y = hoehe*9//16, hoehe; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('RUEDI_KERNE') or max(1, (os.cpu_count() or 4)//teile)); r.use_persistent_data = bool(os.environ.get('RUEDI_MERK')); r.image_settings.file_format = 'PNG'; r.fps = FPS; s.view_settings.view_transform = 'AgX'
         for l in ('AgX - Punchy','Punchy'):
             try: s.view_settings.look = l; break
             except TypeError: pass
