@@ -173,7 +173,6 @@ def s15():
         A.K.rotation_euler = (.25-.30*e(t,1.45,1.6)+.38*e(t,2.0,2.15),0,-.35+.9*(e(t,1.45,1.6)-e(t,2.0,2.15))); s = .05*sin(t*34)*(2.25<t<2.75 or 2.85<t<3.2); A.arme[0].setze(((-.36,0,1.16),(-.5,-.30,.98),(-.24,-.55,.98))); h = (.16+s,-.58,1.05+.5*s); A.arme[1].setze(((.36,0,1.16),(.52,-.32,1.02),h)); st.location = Vector((-.25,0,.05))+Vector((h[0]-.02,h[1]-.16,h[2]+.09))
         V.rotation_euler = (0,0,-.6+.9*e(t,1.6,1.7)); k((.15,-4.7+.3*e(t,0,3.3),1.75), (.35,3,1.55), 33)
     return u
-def haendig(i): g = kugel((0,0,0),(.17,.17,.17),mat('laub0',(.10,.26,.05),.9)); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); return g
 # 9 Skischanze: Die Tonne rast auf die Kamera zu und hebt ab
 def berge(): [netz([(x-r,y,-1),(x,y-r,-1),(x+r,y,-1),(x,y+r,-1),(x,y,h)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],mat('berg',(.34,.40,.50),.95)) and netz([(x-r*.36,y,h*.64-.36),(x,y-r*.37,h*.64-.36),(x+r*.36,y,h*.64-.36),(x,y+r*.36,h*.64-.36),(x,y,h+.12)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],mat('schnee',(.90,.93,.97),.8)) for x,y,r,h in ((-20,62,15,21),(3,72,18,27),(24,60,14,19))]
 def tannen(liste):

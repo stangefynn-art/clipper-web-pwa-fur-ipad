@@ -1,5 +1,5 @@
 """Wiederverwendbare Bausteine: Materialien, Grundformen, Rüdiger, Tonne, Taube, Vorgarten, Licht."""
-import bpy, math, random
+import bpy, bmesh, math, random
 from mathutils import Vector
 PETROL, AUBERGINE, CREME, ORANGE = (.012,.17,.20), (.085,.014,.075), (.88,.76,.55), (1,.20,.025)
 HAUT, GRAU, DUNKEL = (.86,.50,.34), (.42,.42,.45), (.012,.010,.016)
@@ -32,17 +32,28 @@ def fertig(o, m, eltern=None, bevel=0):
         for f in o.data.polygons: f.use_smooth = True
     if eltern: o.parent = eltern
     return o
+def _netzform(name, bau):
+    """Grundform einmal bauen, danach nur kopieren. Viel schneller als bpy.ops."""
+    d = bpy.data.meshes.get(name)
+    if d is None: b = bmesh.new(); bau(b); d = bpy.data.meshes.new(name); b.to_mesh(d); b.free(); d.use_fake_user = True
+    return d.copy()
+def _objekt(d, l, rot=(0,0,0)):
+    o = bpy.data.objects.new('teil', d); bpy.context.scene.collection.objects.link(o); o.location = l; o.rotation_euler = rot; return o
 def kugel(l, s, m, e=None):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, location=l); o = bpy.context.object
+    o = _objekt(_netzform('_kugel', lambda b: bmesh.ops.create_uvsphere(b, u_segments=48, v_segments=24, radius=1)), l)
     o.scale = s if hasattr(s, '__len__') else (s,)*3; return fertig(o, m, e)
 def quader(l, s, m, e=None, bevel=.03, rot=(0,0,0)):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=l, rotation=rot); o = bpy.context.object; o.scale = s
-    bpy.ops.object.transform_apply(location=False, rotation=False); return fertig(o, m, e, bevel)
+    d = _netzform('_quader', lambda b: bmesh.ops.create_cube(b, size=1))
+    for v in d.vertices: v.co.x *= s[0]; v.co.y *= s[1]; v.co.z *= s[2]
+    return fertig(_objekt(d, l, rot), m, e, bevel)
 def zylinder(l, r, h, m, e=None, rot=(0,0,0), bevel=0):
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=l, rotation=rot, vertices=64); return fertig(bpy.context.object, m, e, bevel)
+    d = _netzform('_zylinder', lambda b: bmesh.ops.create_cone(b, cap_ends=True, segments=48, radius1=1, radius2=1, depth=1))
+    for v in d.vertices: v.co.x *= r; v.co.y *= r; v.co.z *= h
+    return fertig(_objekt(d, l, rot), m, e, bevel)
 def ring(l, r, d, m, e=None, rot=(0,0,0), s=(1,1,1)):
-    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=d, location=l, rotation=rot, major_segments=64, minor_segments=16)
-    o = bpy.context.object; o.scale = s; return fertig(o, m, e)
+    n, k = 48, 12; v = [((r+d*math.cos(b))*math.cos(a), (r+d*math.cos(b))*math.sin(a), d*math.sin(b)) for a in [2*math.pi*i/n for i in range(n)] for b in [2*math.pi*j/k for j in range(k)]]
+    f = [(i*k+j, (i+1)%n*k+j, (i+1)%n*k+(j+1)%k, i*k+(j+1)%k) for i in range(n) for j in range(k)]; q = bpy.data.meshes.new('ring'); q.from_pydata(v, [], f); q.update()
+    o = _objekt(q, l, rot); o.scale = s; return fertig(o, m, e)
 def schlauch(punkte, r, m, e=None):
     """Weiche Röhre durch Punkte. r = Zahl oder Liste je Punkt."""
     c = bpy.data.curves.new('schlauch','CURVE'); c.dimensions = '3D'; c.bevel_depth = 1; c.bevel_resolution = 8; c.use_fill_caps = True
@@ -76,7 +87,32 @@ class Figur:
         for i, b in enumerate(self.beine): b.rotation_euler[0] = (1 if i else -1)*.85*math.sin(p)
         if arme:
             for i, a in enumerate(self.arme):
-                s = a.s; q = (1 if i else -1)*math.sin(p); y = -.02+.24*q; a.setze(((s*.40,0,1.24),(s*.60,y+.04,.99),(s*.52,y-.27,1.06-.16*q)))
+                s = a.s; q = (-1 if i else 1)*math.sin(p); y = -.02+.24*q; a.setze(((s*.40,0,1.24),(s*.60,y+.04,.99),(s*.52,y-.27,1.06-.16*q)))
+    def knie_an(self):
+        """Tauscht die steifen Beine gegen Beine mit Knie. Die Pantoffeln bleiben."""
+        self.rohre = []
+        for g in self.beine:
+            c = [o for o in g.children if abs(o.location.x) < .001 and abs(o.location.y) < .001]; m = c[0].data.materials[0]
+            for o in c: o.hide_render = True
+            self.rohre.append((g, g.location.x, schlauch([(0,0,0),(0,0,-.1),(0,0,-.2)], [.165,.140,.118], m, self.w)))
+    def renn(self, t, f=3.1, neigung=.26, hub=.13, griff=None):
+        """Rennen mit Knien. Blick und Lauf nach -y (vor der Drehung). Nach ort() aufrufen. griff: Punkt (y,z) vor dem Körper, den beide Hände halten."""
+        ph = f*t; tau = 2*math.pi; flug = .5-.5*math.cos(2*tau*ph-.9); h = hub+.13*flug; self.w.location.z += h
+        self.w.rotation_euler[0] = neigung+.03*math.sin(2*tau*ph); self.w.rotation_euler[1] = .055*math.sin(tau*ph); n = self.w.rotation_euler[0]
+        self.K.rotation_euler = (-neigung*.75+.06*math.sin(2*tau*ph+.8), 0, .05*math.sin(tau*ph))
+        lok = lambda y, z: (y*math.cos(n)+z*math.sin(n), -y*math.sin(n)+z*math.cos(n))   # aufrecht -> geneigt
+        for i, (g, x, rohr) in enumerate(self.rohre):
+            q = (ph+.5*i) % 1; S = .36
+            if q < S: r = q/S; y = -.40+.86*r; z = .11+.10*max(0,r-.6)/.4; k = -.25*(1-r)**2+.75*max(0,r-.55)/.45           # Fuß am Boden, wandert nach hinten
+            else: r = (q-S)/(1-S); u = r*r*(3-2*r); y = .46-.86*u; z = .21-.10*r+.40*math.sin(math.pi*min(1,r*1.12))**1.0*(1-.35*r) if r < .89 else .11+.02*(1-r); k = .75+.55*math.sin(math.pi*r)-1.0*u*1.0   # Ferse hoch, Knie nach vorn
+            hy, hz = 0, .56; fy, fz = lok(y, z-h); dy, dz = fy-hy, fz-hz; d = min(.70, math.hypot(dy,dz)); L = .37; w_ = math.atan2(dy,-dz); beug = math.sqrt(max(0,L*L-d*d/4)); my, mz = hy+dy/2, hz+dz/2
+            ky, kz = my-beug*math.cos(w_), mz-beug*math.sin(w_)
+            for b, c in zip(rohr.data.splines[0].bezier_points, ((x*.95,hy,hz+.04),(x*1.12,ky,kz),(x,fy,fz+.03))): b.co = c; b.handle_left_type = b.handle_right_type = 'AUTO'
+            k -= n; g.rotation_euler[0] = k; g.location = (x, fy-.38*math.sin(k), fz+.38*math.cos(k))
+        for i, a in enumerate(self.arme):
+            s = a.s
+            if griff: hy, hz = lok(griff[0], griff[1]-self.w.location.z); a.setze(((s*.40,0,1.24),(s*.63,hy*.45+.06,(1.24+hz)/2-.10),(s*.24,hy,hz)))
+            else: q = math.cos(tau*(ph+.5*i)); a.setze(((s*.40,0,1.24),(s*.62,.12-.24*q,1.0),(s*.46,-.16-.32*q,1.06+.20*q)))
     def steh(self):
         self.w.rotation_euler[0] = self.w.rotation_euler[1] = 0
         for b in self.beine: b.rotation_euler[0] = 0
@@ -154,7 +190,7 @@ def ruediger(knoepfe=1, antenne=.2, arm_l=((-.40,0,1.24),(-.60,-.06,1.0),(-.60,-
         kugel((s*.495,.02,-.03), (.055,.095,.12), haut, K); ax = s*.165
         kugel((ax,-.405,.075), .125, weiss, K); kugel((ax+blick[0]*.05,-.512,.052+blick[1]*.05), (.043,.028,.050), dunkel, K)
         lid = kugel((ax,-.405,.075), .134, haut, K)   # schweres Lid: obere Halbkugel
-        d = lid.data; import bmesh; b = bmesh.new(); b.from_mesh(d); bmesh.ops.delete(b, geom=[q for q in b.verts if q.co.z < -.01], context='VERTS'); b.to_mesh(d); b.free()
+        d = lid.data; b = bmesh.new(); b.from_mesh(d); bmesh.ops.delete(b, geom=[q for q in b.verts if q.co.z < -.01], context='VERTS'); b.to_mesh(d); b.free()
         lid.rotation_euler = (.10, s*.10, 0); so = lid.modifiers.new('d','SOLIDIFY'); so.thickness = .05
         schlauch([(ax-.115,-.475,.235+brauen*(.03 if s<0 else -.03)), (ax,-.505,.262+brauen*.03*(1 if s>0 else .3)), (ax+.115,-.475,.235+brauen*(.03 if s>0 else -.03))], [.020,.031,.020], haar, K)
         # Haarkranz

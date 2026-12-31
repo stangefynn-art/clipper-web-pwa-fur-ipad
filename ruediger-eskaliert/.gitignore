@@ -3,3 +3,7 @@ __pycache__/
 ausgabe/
 ton/*.wav
 ton/*.json
+
+# Fotomaterialien, holt texturen/laden.py
+03_produktion/texturen/*.jpg
+03_produktion/texturen/*.png
