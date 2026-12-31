@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | start | Vorgarten, 07:57, Tonne am Tor, aufgemalter Platz | Rüdiger muss die Mülltonne rausbringen. Sie muss drei Meter vor, und er hat noch drei Minuten. |
 | 2 | sultan | Rüdiger reibt sich die Hände, hinter ihm driftet ein E-Roller ins Bild. Bild friert ein, Strahlenkranz, Namensschild | Das ist Sultan. Sein Nachbar. |
-| 3 | platz | Handtuch rollt genau auf Rüdigers Platz aus | Er hat Rüdigers Platz schon reserviert. Mit einem Handtuch. |
+| 3 | platz | Rüdigers Handtuch liegt auf seinem Platz, Sultan parkt einfach darauf | Rüdiger hat den Platz reserviert. Mit einem Handtuch. Sultan nimmt ihn trotzdem. |
 | 4 | wette | Nase an Nase, Funken zwischen den Augen | Wer um acht da steht, bekommt den Platz. |
 | 5 | rad, knopf | Rad klemmt, Knopf zu, Zoom | Leider klemmt ein Rad. **R** |
 | 6 | stoss | Schubs mit Druckwelle, die Tonne schießt davon, das Handtuch fliegt weg | Er drückt ein kleines bisschen zu fest. |

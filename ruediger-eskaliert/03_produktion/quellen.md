@@ -58,6 +58,10 @@
 | Geräusch 432329: Medium Crowd Clapping 2 | freesound.org, Nutzer jentlemen, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
 | Geräusch 435257: Farts_45.wav | freesound.org, Nutzer penetrermind, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
 | Geräusch 435414: explosion11.wav | freesound.org, Nutzer V-ktor, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 334672: Intense Sizzling 4 | freesound.org, Nutzer Yoyodaman234, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
+| Geräusch 340606: Steel_Disk_Scrape_3.wav | freesound.org, Nutzer mickyman5000, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
+| Geräusch 386384: Torch - Gas flow | freesound.org, Nutzer ldezem, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
+| Geräusch 398038: water splash 1 | freesound.org, Nutzer swordofkings128, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
 | Schrift Baloo 2 | github.com/google/fonts, ofl/baloo2 | SIL OFL | Untertitel, Anzeigen |
 | 3D-Modelle, Geräusche | selbst erzeugt | eigen | überall |
 | Musik "ACIDTEKK", HELLBLADE & MATORO | TikTok, Bereich "Commercial sounds" | **nicht frei**, nur innerhalb von TikTok | Hintergrundmusik, wird in TikTok hinzugefügt |

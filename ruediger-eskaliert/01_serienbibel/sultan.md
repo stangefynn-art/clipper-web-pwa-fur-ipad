@@ -8,3 +8,4 @@
 - **Pointe:** Am Ende gewinnt Sultan mit einem Trick. Der Trick erklärt, warum Rüdiger verliert. Dann der Punktestand.
 - **Auftritt:** Rüdiger macht etwas im Vordergrund, Sultan taucht hinter ihm auf, das Bild friert ein.
 - **Grenzen:** Schummeln und Frechheit ja. Keine Drogen, Waffen oder Banden, kein nachgemachter Akzent, kein Witz über Herkunft.
+- **Muster für Gags (Vorlage des Auftraggebers):** Rüdiger stoppt an der roten Ampel, Sultan fährt einfach durch. Rüdiger reserviert einen Platz, Sultan nimmt ihn trotzdem. Immer: Rüdiger macht es richtig, Sultan macht es einfach.

@@ -5,7 +5,7 @@ import sys, json, re, wave, pathlib, difflib, numpy as np
 SR = 44100; HIER = pathlib.Path(__file__).parent; TEMPO = 1.14
 # Einstellung, Vorlauf, Nachlauf (Sekunden), Sätze. R = Rüdigers Satz
 FILM = [('start',.55,.10,'Rüdiger muss die Mülltonne rausbringen.|Sie muss drei Meter vor, und er hat noch drei Minuten.'),('sultan',1.75,.75,'Das ist Sultan.|Sein Nachbar.'),
- ('platz',.20,.25,'Er hat Rüdigers Platz schon reserviert.|Mit einem Handtuch.'),('wette',.25,.35,'Wer um acht da steht, bekommt den Platz.'),('rad',.25,.10,'Leider klemmt ein Rad.'),('knopf',.85,.15,'R'),
+ ('platz',.20,.25,'Rüdiger hat den Platz reserviert.|Mit einem Handtuch.|Sultan nimmt ihn trotzdem.'),('wette',.25,.35,'Wer um acht da steht, bekommt den Platz.'),('rad',.25,.10,'Leider klemmt ein Rad.'),('knopf',.85,.15,'R'),
  ('stoss',.15,.35,'Er drückt ein kleines bisschen zu fest.'),('lauf',.20,.05,'Rüdiger rennt hinterher und wird mit 247 geblitzt.'),('blitz',.55,.30,'Den Führerschein darf er behalten.|Er war ja zu Fuß.'),
  ('ueber',.25,.55,'Sultan überholt mit 260.|Rüdiger bekommt noch sein Parfüm ab.'),('rampe',.15,.75,'Die Tonne nimmt die Rampe vom Autotransporter.'),('steckt',.80,.40,'Jetzt steckt sie in einem Flugzeug.'),('ham2',.38,.10,'R'),
  ('hoch',.20,.95,'Rüdiger nimmt das Treppenhaus.|Von außen.|Sultan nimmt den Aufzug.'),('flug',.55,.85,'Der Herr in Reihe zwölf hatte extra einen ruhigen Platz gebucht.'),('tritt',.15,.75,'Die Tonne klemmt schon wieder.|Rüdiger tritt einmal dagegen.'),

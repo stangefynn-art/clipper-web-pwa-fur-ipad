@@ -3,6 +3,7 @@ import os; os.environ['RUEDI_PLAN'] = 'plan_folge_02.json'
 import folge_01_film as F1
 from folge_01_film import *
 import folge_02 as f2
+from szenen import buerste, sitzen, gisela
 ORA, LIL = (1,.30,.04), (.45,.10,1.0)
 def zettel_(titel, unter, e=None):
     Z = gelenk('Zettel',e); quader((0,0,0),(1.0,.02,.74),farbe('weiss'),Z,.01); schrift(titel,(0,-.016,.13),min(.21,1.45/len(titel)),mat('dunkel',DUNKEL,.15),Z); schrift(unter,(0,-.016,-.15),.125,farbe('rot'),Z); return Z
@@ -45,8 +46,8 @@ def ampel():
     return u
 def moebelhaus_():
     """Langer Gang mit Pfeilen auf dem Boden, Regale und Sofas bis zum Horizont."""
-    welt((.86,.88,.92),.55); quader((0,30,-.05),(60,120,.1),foto('m_beton','worn_asphalt',4.0,(1.1,1.08,1.05),.3,1.9,.2,0,False,.6),None,0); quader((0,30,7.2),(60,120,.1),mat('hallendecke',(.20,.22,.25),.8),None,0); N = Netze(); rnd = random.Random(4)
-    [flaeche((0,y,6.6),(0,y,0),520,5.5,(1,.95,.88)) for y in (-4,8,22,42)]; flaeche((-3,-10,4.5),(0,0,1.5),420,4,(1,.92,.82))
+    welt((.86,.88,.92),1.1); quader((0,30,-.05),(60,120,.1),foto('m_beton','granite_tile',5.0,(1.05,1.0,.93),.12,2.3,.12,0,False,.45),None,0); quader((0,88,3.5),(60,.3,8),farbe('creme'),None,0); quader((0,30,7.2),(60,120,.1),mat('hallendecke',(.55,.57,.60),.8),None,0); N = Netze(); rnd = random.Random(4)
+    [flaeche((0,y,6.6),(0,y,0),1250,5.5,(1,.95,.88)) for y in (-4,6,16,28,42,58)]; flaeche((-3,-9,4.5),(0,1,1.4),900,4,(1,.94,.86))
     for y in range(-6,80,6): [N.q((x,y,6.95),(.22,3.6,.08),'lampe') for x in (-3,3)]
     for s in (-1,1):
         for j in range(26):
@@ -91,7 +92,7 @@ def _jagd_(n=26):
     strasse(46,-165); A = autos(); parker(A,[(j,3.35,30-j*7.0,0) for j in range(n)]+[(j+2,-3.35,33-j*6.4,pi) for j in range(n+2)]); weg(A); return passanten(leute(),GEHER)
 def wasch():
     """Nebeneinander durch die Waschanlage: Rüdiger wirft Münzen ein, Sultan fährt die Schranke um."""
-    welt((.30,.42,.55),.55); flaeche((0,-5,5.2),(0,1,1),520,3,(.75,.92,1)); flaeche((-4,-3,2.5),(0,0,1.5),200,2,(1,.85,.65)); quader((0,30,-.05),(14,140,.1),foto('m_nass','concrete_pavers',3.0,(.62,.74,.80),.4,1.2,.2,0,False,.25),None,0); G = gelenk('Tunnel'); N = Netze()
+    welt((.55,.66,.78),.9); [flaeche((0,y,4.5),(0,y,0),420,3.2,(.88,.96,1)) for y in (-3,3,10,19)]; flaeche((0,-7,3.2),(0,1,1.2),650,3.2,(1,.93,.84)); quader((0,30,-.05),(14,140,.1),foto('m_nass','concrete_pavers',3.0,(.62,.74,.80),.4,1.2,.2,0,False,.25),None,0); G = gelenk('Tunnel'); N = Netze()
     for s in (-1,1): N.q((s*3.5,40,2.4),(.2,150,4.8),'tuerkis'); N.q((s*3.38,40,1.0),(.06,150,.30),'orange'); N.q((s*3.38,40,1.45),(.06,150,.10),'creme')
     N.q((0,40,4.85),(7,150,.1),'creme')
     for j in range(30): y = -10+j*3.4; [N.q((s*3.2,y,2.4),(.26,.26,4.8),'metall') for s in (-1,1)]; N.q((0,y,4.6),(6.6,.26,.26),'orange'); N.q((0,y+1.7,4.74),(3.2,.22,.06),'lampe')
@@ -100,7 +101,7 @@ def wasch():
         for s in (-1,1): b = gelenk('Buerste',G,(s*2.45,2+j*4.6,0)); zylinder((0,0,2.0),.10,4.0,farbe('metall'),b); buerste(b,300,mat('borste%d'%(j%2),((.90,.16,.03),(.03,.36,.42))[j%2],.7),.85,3.7); Bu.append((b,s))
     p = Paar((.90,.95,1.0),40,False,True,False,1); m = mat('schaum',(.92,.96,.98),.35); sc = dunst('schaumrand',(.95,.98,1),.8); D = DA['wasch']; s1,s2 = satz('wasch',1),satz('wasch',2); V = 11; rn = random.Random(2); SC = [(kugel((0,0,0),1,m,p.R.w),(rn.uniform(-.42,.42),rn.uniform(-.40,.15),rn.uniform(.7,1.55)),rn.uniform(.06,.16)) for _ in range(26)]+[(kugel((0,0,0),1,m,p.R.K),(rn.uniform(-.34,.34),rn.uniform(-.25,.25),.40+rn.uniform(0,.22)),rn.uniform(.10,.20)) for _ in range(14)]; BL = [(kugel((0,0,0),1,mat('blase',(.9,.95,1),.05)),rn.uniform(-2.6,2.6),rn.random(),rn.uniform(.03,.10)) for _ in range(60)]
     KA = gelenk('Kasse',G); quader((0,0,.8),(.55,.5,1.6),farbe('orange'),KA,.05); quader((-.02,-.27,1.25),(.42,.03,.34),mat('dunkel',DUNKEL,.15),KA,.01); schrift('9,90',(-.02,-.295,1.22),.17,leucht('ziffer',(.3,1,.4),5),KA); q2 = gelenk('KS',KA,(0,0,2.0)); quader((0,0,0),(.95,.08,.42),farbe('weiss'),q2,.03); schrift('ZAHLEN',(0,-.05,0),.23,farbe('rot'),q2); quader((0,0,1.75),(.06,.06,.3),farbe('metall'),KA,.01)
-    SB = gelenk('Schranke',G); quader((-1.0,0,.55),(.28,.28,1.1),farbe('gelb'),SB,.03); H = [gelenk('Halb%d'%i,SB,(-.85+i*1.05,0,1.05)) for i in (0,1)]; [quader((.10+j*.26,0,0),(.26,.07,.15),farbe(('rot','weiss')[j%2]),h,.005) for h in H for j in range(4)]; MU = [kugel((0,0,0),(.07,.02,.07),gold()) for _ in range(4)]; yk = 4.2+V*(s1+.62); ysb = V*(s2+.42)-.9; KA.location = (2.0,yk-V*0-4.2,0); KA.location = (2.05,V*(s1+.62)-.3,0); SB.location = (-.85,ysb,0); k = Kam(25)
+    SB = gelenk('Schranke',G); quader((-1.0,0,.55),(.28,.28,1.1),farbe('gelb'),SB,.03); H = [gelenk('Halb%d'%i,SB,(-.85+i*1.05,0,1.05)) for i in (0,1)]; [quader((.10+j*.26,0,0),(.26,.07,.15),farbe(('rot','weiss')[j%2]),h,.005) for h in H for j in range(4)]; MU = [kugel((0,0,0),(.07,.02,.07),gold()) for _ in range(4)]; yk = 4.2+V*(s1+.62); ysb = V*(s2+.42)-.9; KA.location = (2.0,yk-V*0-4.2,0); KA.location = (1.95,V*(s1+.62)-.3,0); SB.location = (-.85,ysb,0); k = Kam(25)
     def u(t):
         G.location.y = -V*t; p(t,lambda q: 0,lambda q: .35,.85,-.85,0,gross=.7); [setattr(b,'rotation_euler',(0,0,s*t*11)) for b,s in Bu]; q = e(t,.3,1.4)
         for i,(o,l,r) in enumerate(SC): o.location = l; o.scale = (max(.001,r*q*(1+.15*sin(t*9+i))),)*3
@@ -109,7 +110,7 @@ def wasch():
         for i,o in enumerate(MU): r = (t-s1-.42-.05*i)/.28; o.location = (.85+.86+.40*r,-.50+.05*r,1.40+.35*r-.55*r*r) if 0 < r < 1 else (0,0,-9); o.rotation_euler = (9*r,0,5*r)
         b = max(0,t-s2-.42); hit = b > 0; H[1].location = (.20+1.2*b,-V*1.0*b*1.15*0-3.5*b,1.05+4.2*b-6*b*b); H[1].rotation_euler = (9*b,12*b,4*b); H[0].rotation_euler = (0,-.0,-1.35*raus(b,0,.12)+.25*sin(b*22)*math.exp(-b*5)*hit)
         p.S.K.rotation_euler = (-.16,0,-.10); lenker(p.S,0); verschraenkt(p.S,e(t,s2-.1,s2+.15),(((-.36,0,1.46),(-.52,-.22,1.24),(-.30,-.40,1.26)),((.36,0,1.46),(.52,-.22,1.24),(.30,-.40,1.26))))
-        g_ = e(t,s2-.2,s2+.1); k(mix((.55*sin(t*1.4),-5.6,1.45),(.35,-5.2,1.45),e(t,s1,s2)), mix((0,.5,1.40),(-.25,.5,1.40),g_), 25+2*g_, .05*sin(t*2.6), .010+stoss(t,s2+.42,.12), t)
+        g_ = e(t,s2-.2,s2+.1); k(mix((.55*sin(t*1.4),-5.6,1.45),(.35,-5.2,1.45),e(t,s1,s2)), mix((.55*z1,.5,1.40),(-.35,.5,1.40),g_), 25+2*g_, .05*sin(t*2.6), .010+stoss(t,s2+.42,.12), t)
     return u
 def strassenbaecker():
     """Innenstadt mit der Bäckerei auf der rechten Seite, Ladenfront zeigt zur Straße (nach -x)."""
@@ -118,11 +119,11 @@ def baeckermann():
     B_ = statist((.88,.86,.82),(.30,.16,.08),dick=1.25,hose=(.80,.78,.74)); m = gelenk('Bmuetze',B_.K,(0,0,.38)); w = mat('muetze_b',(.90,.89,.86),.8); zylinder((0,0,.08),.34,.26,w,m,bevel=.03); [kugel((.20*cos(a),.20*sin(a),.28),(.24,.24,.18),w,m) for a in [i*1.05 for i in range(6)]]; return B_,m
 def baecker():
     """Kamera steht fest vor der Bäckerei, beide schießen vorbei."""
-    L = strassenbaecker(); B_,M = baeckermann(); D = DA['baecker']; s1 = satz('baecker',1); tv = s1-.10; yR = lauf_y(tv,52,2.6); yS = lauf_y(tv+.42,52,2.6); p = Paar(n=60); k = Kam(24); SC = gelenk('Schild'); quader((0,0,0),(.05,1.05,.62),farbe('weiss'),SC,.02); schrift('GLEICH ZU',(-.035,0,0),.19,farbe('rot'),SC,(pi/2,0,-pi/2)); PA = [(quader((0,0,0),(.24,.32,.008),mat('papier',(.90,.88,.82),.9),None,0),random.Random(i).uniform(-1,1),random.Random(i+50).uniform(.5,1.5)) for i in range(16)]
+    L = strassenbaecker(); B_,M = baeckermann(); D = DA['baecker']; s1 = satz('baecker',1); tv = s1-.10; yR = lauf_y(tv,52,2.6); yS = lauf_y(tv+.42,52,2.6); p = Paar(n=60); k = Kam(24); SC = gelenk('Schild'); quader((0,0,0),(.05,1.05,.62),farbe('weiss'),SC,.02); schrift('GLEICH ZU',(-.035,0,0),.19,farbe('rot'),SC,(pi/2,0,-pi/2)); r2 = random.Random(78); PA = [(quader((0,0,0),(.24,.32,.008),mat('papier',(.90,.88,.82),.9),None,0),r2.uniform(-1,1),r2.uniform(.5,1.5),r2.uniform(-1,1)) for i in range(16)]
     def u(t):
         p(t,yR,yS,.35,-.85,52); d = max(0,t-tv); w = math.exp(-d*2.4)*sin(d*24)*(d > 0); B_.ort(5.75,3.75,.12,-pi/2-.25); B_.arme[1].setze(armmix(((.42,0,1.16),(.62,-.10,.95),(.52,-.22,.75)),((.42,0,1.16),(.66,-.25,1.35),(.40,-.45,1.62)),e(t,.2,.5)*(1-e(t,tv,tv+.2)))); B_.K.rotation_euler = (0,0,-.65*(1-e(t,tv-.05,tv+.10))*e(t,.3,.6)*-1+.95*e(t,tv,tv+.12)*-1); B_.w.rotation_euler[1] = .10*w
         f = max(0,t-tv-.04); M.location = (.9*f+.3*sin(f*7)*f,.3*f,.38+3.4*f-2.7*f*f if f < 1.3 else .5); M.location.x = -2.2*f; M.rotation_euler = (4*f,5*f,0); SC.location = (HAUS-1.05,1.15,2.05); SC.rotation_euler = (.6*w,.10*w,0); L.rotation_euler = (.0,.014*w,-pi/2)
-        for i,(o,a,b) in enumerate(PA): o.location = (4.2-1.5*a-1.2*d,3+3*a-9*d*b*math.exp(-d*1.2),.02+(3.0*d-1.9*d*d)*b if d and (3.0*d-1.9*d*d) > 0 else .14); o.rotation_euler = (7*d*b,5*d,9*d*a)
+        for i,(o,a,b,c) in enumerate(PA): o.location = (3.6-1.8*a-1.2*d,2.5+4*c-9*d*b*math.exp(-d*1.2),.02+(3.0*d-1.9*d*d)*b if d and (3.0*d-1.9*d*d) > 0 else .14); o.rotation_euler = (7*d*b,5*d,9*d*a)
         q = e(t,0,tv-.3); s_ = math.exp(-((t-tv-.12)/.16)**2); k(mix((-3.6,-6.2,1.45),(-3.25,-5.6,1.45),q), mix((3.6,4.6,1.95),(4.2,3.0,1.95),e(t,tv-.2,tv+.4)), 24, .02+.05*w, .003+stoss(t,tv,.10)+stoss(t,tv+.42,.07), t)
     return u
 def _kul2():
@@ -131,14 +132,14 @@ ham2 = nahe('ham2',(.2,-2.4,0),0,2,_kul2)
 # ---------------------------------------------------------------- 2 Einmal um die Erde
 def erde_():
     """Zwei Feuerspuren, orange und lila, ziehen einmal um die ganze Kugel."""
-    welt((.02,.04,.10),.35,(.002,.004,.012)); sterne(1600,900,4,.7); ort = erdkugel(); a = ort(10,50).normalized(); b = Vector((0,0,1)).cross(a).normalized(); b = (b+Vector((0,0,-.25))).normalized(); b = (b-a*b.dot(a)).normalized(); n = a.cross(b); so = sonne((0,0,0),5.0,(1,.95,.88),.01); so.rotation_euler = (-(a+n*.35+b*.55)).to_track_quat('-Z','Y').to_euler(); so2 = sonne((0,0,0),.9,(.55,.7,1),.01); so2.rotation_euler = (a-b*.4).to_track_quat('-Z','Y').to_euler(); D = DA['erde']; s1 = satz('erde',1); t0 = s1-.15; t1 = D-.45; k = Kam(34)
+    welt((.02,.04,.10),.35,(.002,.004,.012)); sterne(1600,900,4,.7); ort = erdkugel(); a = ort(10,50).normalized(); b = Vector((0,0,1)).cross(a).normalized(); b = (b+Vector((0,0,-.25))).normalized(); b = (b-a*b.dot(a)).normalized(); n = a.cross(b); so = sonne((0,0,0),5.0,(1,.95,.88),.01); so.rotation_euler = (-(a+n*.35+b*.55)).to_track_quat('-Z','Y').to_euler(); so2 = sonne((0,0,0),.9,(.55,.7,1),.01); so2.rotation_euler = (a-b*.4).to_track_quat('-Z','Y').to_euler(); D = DA['erde']; t0 = .75; t1 = D-.35; k = Kam(34)
     P = lambda w,h,s: (a*cos(w)+b*sin(w))*(100+h)+n*s; ph = lambda t: 2*pi*(e(t,t0,t1)*.35+.65*max(0,min(1,(t-t0)/(t1-t0)))); m_ = [glut('erdspur%d'%i,f,st) for i,(f,st) in enumerate(((ORA,5),(LIL,5)))]; K_ = [kugel((0,0,0),1,glut('erdkopf%d'%i,(1,.75,.4) if i == 0 else (.8,.6,1),16)) for i in (0,1)]; SP = [[(kugel((0,0,0),1,m_[i]),j) for j in range(150)] for i in (0,1)]; F_ = [(kugel((0,0,0),1,m_[0]),j) for j in range(0)]
     def u(t):
         w = ph(t)
         for i in (0,1):
-            wi = max(0,w-(.10 if i else 0)-.06*sin(t*3)*i); s = -2.4 if i == 0 else 2.4; K_[i].location = P(wi,1.2,s); K_[i].scale = (max(.001,2.3*(1+.12*sin(t*50+i)) if t > t0 else 0),)*3
-            for o,j in SP[i]: q = wi-j*.042; o.location = P(q,.6,s) if q > 0 else (0,0,0); g = max(.38,1.9*(1-j/16)); o.scale = (g,)*3 if q > 0 else (.001,)*3
-        z = e(t,.0,t0+.5); wk = .30*sin(w); k(a*mix((190,0,0),(330,0,0),z)[0]+b*(40+18*sin(w*.5))+n*60, a*mix((70,0,0),(0,0,0),z)[0], 34, .06, .10, t)
+            wi = max(0,w-(.10 if i else 0)-.06*sin(t*3)*i); s = -3.4 if i == 0 else 3.4; K_[i].location = P(wi,4.6,s); K_[i].scale = (max(.001,3.4*(1+.12*sin(t*50+i)) if t > t0 else 0),)*3
+            for o,j in SP[i]: q = wi-j*.042; o.location = P(q,3.9,s) if q > 0 else (0,0,0); g = max(1.0,3.0*(1-j/16)); o.scale = (g,)*3 if q > 0 else (.001,)*3
+        z = e(t,.0,t0+.5); wk = .30*sin(w); k(a*mix((190,0,0),(300,0,0),z)[0]+b*(40+18*sin(w*.5))+n*60, a*mix((70,0,0),(0,0,0),z)[0], 34, .06, .10, t)
     return u
 def duene(name, f, seed=3, h=7, y1=700, breit=500, flach=9):
     H = lambda x,y: (.5+.5*hoch(x*.55,y*.55,seed))*h*min(1,max(0,(abs(x)-flach)/26))**1.3+max(0,(y-90)/60)*min(1,max(0,(y-90)/80))*(1+hoch(x*.10,y*.10,seed+2))*1.6; n = 150; X = lambda i: breit*math.copysign(abs(2*i/n-1)**1.7,2*i/n-1); Y = lambda j: -60+(y1+60)*(j/n)**1.6
@@ -149,9 +150,11 @@ def kamel():
     U = kugel((0,-.42,-.17),(.145,.17,.06),mat('lippe_k',(.42,.20,.12),.6),K); return g,H,K,U
 def wueste():
     stadt.licht(); sa = foto('m_sand','white_rough_plaster',5.0,(1.25,.78,.40),.8,1.15,.15); duene('Sand',sa); rnd = random.Random(2); [netz([(x-r,y,-1),(x,y-r,-1),(x+r,y,-1),(x,y+r,-1),(x,y,r*.95)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],foto('m_pyr','granite_tile',7.0,(1.3,.95,.60),.8,1.7,.3)) for x,y,r in ((-34,150,26),(26,190,34),(66,150,17))]; N = Netze(); [N.k((x,y,.1),(r,r*.8,r*.6),'putz0') for x,y,r in [(rnd.choice((-1,1))*rnd.uniform(5,16),rnd.uniform(-6,60),rnd.uniform(.10,.45)) for _ in range(46)]]; N.fertig(None,0)
-    KG = gelenk('Kaktus',None,(6.2,13,0)); gr = mat('kaktus',(.06,.26,.08),.7); [schlauch(p_,r,gr,KG) for p_,r in (([(0,0,-.2),(0,0,1.5),(0,0,3.0)],[.34,.34,.26]),([(0,0,1.2),(.75,0,1.3),(.85,0,2.2)],[.18,.20,.16]),([(0,0,1.6),(-.65,0,1.7),(-.75,0,2.4)],[.16,.18,.14]))]; g,H,K,U = kamel(); g.location = (-2.7,.6,0); g.rotation_euler[2] = .72; D = DA['wueste']; tv = satz('wueste',0)+.95; p = Paar((.95,.70,.42),90,True); yR = lauf_y(tv,34); yS = lambda t: yR(t)+3.6; k = Kam(27); luftdunst(900,(.80,.70,.58),.8,60)
+    KG = gelenk('Kaktus',None,(6.2,13,0)); gr = mat('kaktus',(.06,.26,.08),.7); [schlauch(p_,r,gr,KG) for p_,r in (([(0,0,-.2),(0,0,1.5),(0,0,3.0)],[.34,.34,.26]),([(0,0,1.2),(.75,0,1.3),(.85,0,2.2)],[.18,.20,.16]),([(0,0,1.6),(-.65,0,1.7),(-.75,0,2.4)],[.16,.18,.14]))]; g,H,K,U = kamel(); g.location = (-2.7,.6,0); g.rotation_euler[2] = .72; D = DA['wueste']; tv = satz('wueste',0)-.30; tc = tv+.62; s1 = satz('wueste',1); p = Paar((.95,.70,.42),90,True); yR = lauf_y(tv,34); yS = lambda t: yR(t)+3.6; k = Kam(27); luftdunst(900,(.80,.70,.58),.8,60)
     def u(t):
         p(t,yR,yS,1.55,1.40,34,gross=1.7,breit=1.6); d = t-tv; lenker(p.S,0); p.S.K.rotation_euler = (-.14,0,-.5*e(t,.4,.8)); p.S.arme[1].setze(((.36,0,1.46),(.60,-.10,1.2),(.42,-.30,1.02))); bl = -.55*e(d,-.9,-.1)+1.35*e(d,-.05,.22); K.rotation_euler = (0,0,.45-bl*.85); H.rotation_euler = (0,0,-.35*bl); U.location = (.05*sin(t*9),-.42,-.17-.03*abs(sin(t*9)))
+        if t >= tc:   # mitfahren: Rüdiger zieht, Sultan ruht sich aus
+            Y = yR(t); q = e(t,tc,D); p.S.K.rotation_euler = (-.22,0,-.25*e(t,tc+.5,tc+.8)); verschraenkt(p.S); p.R.K.rotation_euler = (.05,0,-1.5*(e(t,s1-.1,s1+.15)-e(t,s1+.75,s1+1.0))); k(mix((-1.9,Y-3.9,1.15),(-2.2,Y-2.7,1.35),q), mix((1.35,Y+1.5,1.25),(1.4,Y+2.6,1.35),q), 25, .05*sin(t*2.4), .018, t); return
         z = e(d,.05,.5); k(mix((-.7,-6.9,1.75),(-.9,-6.5,1.75),e(t,0,D)), mix((.10,3,1.85),(-.6,1,1.95),z), 27, .02, .004+stoss(d,0,.14), t)
     return u
 def mauer():
@@ -165,7 +168,7 @@ def mauer():
     netz(v,f,st); N = Netze(); [N.q((X_(y)+s*2.5,y,Z_(y)+.85),(.42,.95,.75),'grau') for y in [-14+1.9*i for i in range(150)] for s in (-1,1)]
     for y in (38,92,150): x,z = X_(y),Z_(y); N.q((x,y,z+1.5),(7,7,9),'grau'); [N.q((x+a*3.1,y+b*3.1,z+6.4),(.9,.9,1.0),'grau') for a in (-1,0,1) for b in (-1,0,1) if a or b]; N.q((x,y,z+7.6),(4.6,4.6,2.4),'rot'); N.z((x,y,z+9.6),4.6,1.8,'schiefer',4,.4)
     N.q((X_(38),34.45,Z_(38)+1.2),(1.9,.1,3.4),'dunkelgruen'); N.fertig(None,.02); random.seed(5); wald([(x,y,H(x,y)-.3,random.uniform(1.0,2.4)) for x,y in [(random.choice((-1,1))*random.uniform(9,90),random.uniform(2,220)) for _ in range(170)]]); D = DA['mauer']; tv = .92; p = Paar((.75,.70,.62),50); yS = lauf_y(tv-.14,44); yR = lauf_y(tv+.12,44); k = Kam(25); luftdunst(900,(.60,.70,.86),.9,60)
-    def u(t): p(t,yR,yS,.75,-.75,44); verschraenkt(p.S); k((-1.75,-4.4,1.15), mix((.5,9,1.6),(1.1,3,1.2),e(t,tv-.2,tv+.3)), 25, .05, .008+stoss(t,tv-.14,.10)+stoss(t,tv+.12,.10), t)
+    def u(t): p(t,yR,yS,1.30,.05,44,gross=.75); verschraenkt(p.S); k((-1.75,-4.4,1.15), mix((.5,9,1.6),(1.1,3,1.2),e(t,tv-.2,tv+.3)), 25, .05, .008+stoss(t,tv-.14,.10)+stoss(t,tv+.12,.10), t)
     return u
 def faultier():
     g = gelenk('Faultier'); m = foto('faulfell','knitted_fleece',1.0,(.75,.58,.40),.8,1.2,.2); h = mat('faulgesicht',(.80,.66,.46),.8); d = mat('dunkel',DUNKEL,.15); kugel((0,0,-.85),(.34,.30,.52),m,g); K = gelenk('FK',g,(0,-.12,-1.52)); kugel((0,0,0),(.30,.28,.27),m,K); kugel((0,-.13,0),(.23,.18,.20),h,K); [kugel((s*.10,-.285,.03),(.060,.03,.045),mat('maske',(.12,.06,.03),.8),K) for s in (-1,1)]; [kugel((s*.10,-.305,.035),.024,d,K) for s in (-1,1)]; kugel((0,-.32,-.03),(.045,.03,.035),d,K); schlauch([(-.10,-.285,-.09),(0,-.31,-.115),(.10,-.285,-.09)],.012,d,K)
@@ -176,10 +179,10 @@ def dschungel():
     [setattr(b,'location',(0,300,-50)) for b in BA]
     def palmblatt(o, a, l, kipp, m): v = []; c,s = cos(a),sin(a); n = 7; [v.extend([(o[0]+c*l*r-s*w,o[1]+s*l*r+c*w,o[2]+kipp*l*r-l*.75*r*r),(o[0]+c*l*r,o[1]+s*l*r,o[2]+kipp*l*r-l*.75*r*r+.06*l),(o[0]+c*l*r+s*w,o[1]+s*l*r-c*w,o[2]+kipp*l*r-l*.75*r*r)]) for r,w in [(i/n,.20*l*sin(pi*min(1,.08+i/n))) for i in range(n+1)]]; netz(v,[(3*i+j,3*i+j+1,3*i+j+4,3*i+j+3) for i in range(n) for j in (0,1)],m)
     for _ in range(46): s = rnd.choice((-1,1)); o = (s*rnd.uniform(3.0,5.6),rnd.uniform(-2.5,45),0); g = rnd.uniform(.9,1.8); [palmblatt(o,a+rnd.uniform(-.3,.3),g,rnd.uniform(.8,1.3),rnd.choice((Bt,Bh))) for a in [i*1.05 for i in range(6)]]
-    ri = foto('rinde','bark_brown_02',.9,None,1,.9,.2); schlauch([(-6,1.2,3.0),(-2.5,.4,3.35),(.2,.2,3.30),(3.0,.8,3.7)],[.30,.22,.17,.10],ri); [schlauch([(x,y,8),(x+.2,y,4.5),(x-.1,y,3.0+.3*i)],.035,Bt) for i,(x,y) in enumerate(((-2.4,2.6),(2.7,4),(1.8,8),(-1.9,9)))]; fg,K,A = faultier(); fg.location = (-1.25,.25,3.30); D = DA['dschungel']; tv = .88; p = Paar((.60,.42,.26),50); yR = lauf_y(tv-.12,42); yS = lauf_y(tv+.14,42); k = Kam(27); BL = [(netz([(-.10,0,0),(0,-.2,.02),(.10,0,0),(0,.2,.02)],[(0,1,2,3)],Bh),random.Random(i).uniform(-1,1),random.Random(i+9).uniform(.4,1.5)) for i in range(34)]; luftdunst(260,(.45,.62,.42),.7,18)
+    ri = foto('rinde','bark_brown_02',.9,None,1,.9,.2); schlauch([(-6,1.2,3.0),(-2.5,.4,3.35),(.2,.2,3.30),(3.0,.8,3.7)],[.30,.22,.17,.10],ri); [schlauch([(x,y,8),(x+.2,y,4.5),(x-.1,y,3.0+.3*i)],.035,Bt) for i,(x,y) in enumerate(((-2.4,2.6),(2.7,4),(1.8,8),(-1.9,9)))]; fg,K,A = faultier(); fg.location = (-1.25,.25,3.30); D = DA['dschungel']; tv = .88; p = Paar((.60,.42,.26),50); yR = lauf_y(tv-.12,42); yS = lauf_y(tv+.14,42); k = Kam(27); r2 = random.Random(77); BL = [(netz([(-.10,0,0),(0,-.2,.02),(.10,0,0),(0,.2,.02)],[(0,1,2,3)],Bh),r2.uniform(-1,1),r2.uniform(.4,1.5),r2.uniform(-1,1)) for i in range(34)]; luftdunst(260,(.45,.62,.42),.7,18)
     def u(t):
         p(t,yR,yS,1.35,.10,42,gross=1.2); verschraenkt(p.S); d = max(0,t-tv); A.setze(armmix(((.26,-.05,-.62),(.55,-.20,-.72),(.50,-.30,-1.00)),((.26,-.05,-.62),(.62,-.28,-.60),(.98,-.42,-.52)),e(t,.1,D))); K.rotation_euler = (0,0,.35*e(t,.3,D+.4)); fg.rotation_euler = (0,.35*math.exp(-d*1.5)*sin(d*9)*(d > 0),0)
-        for i,(o,a,b) in enumerate(BL): o.location = (1.4+1.8*a-.8*d*a,2+3*a-8*d*b,.03+(3.4*d*b-2.2*d*d) if d else .02); o.rotation_euler = (7*d*b,5*d+i,9*d*a)
+        for i,(o,a,b,c) in enumerate(BL): o.location = (.9+1.9*a-.8*d*a,1.5+4*c-8*d*b,.03+(3.4*d*b-2.2*d*d) if d else .02); o.rotation_euler = (7*d*b,5*d+i,9*d*a)
         k((.30,-5.0,1.95), (-.05,3,2.02), 27, -.03, .006+stoss(t,tv-.12,.09)+stoss(t,tv+.14,.09), t)
     return u
 def pinguin():
@@ -192,7 +195,7 @@ def eis():
         for i in range(3): c,_ = kopie(P0); PI.append((c,-3.1+.72*i+.36*(j%2)+rnd.uniform(-.06,.06),.2+1.05*j,rnd.uniform(-1,1)))
     P0.location = (0,300,-50); D = DA['eis']; tv = .85; p = Paar((.92,.96,1.0),90); yR = lauf_y(tv-.10,42); yS = lauf_y(tv+.30,42); k = Kam(27); luftdunst(500,(.72,.82,.94),.85,40)
     def u(t):
-        p(t,yR,yS,1.15,.15,42,gross=1.6,breit=1.6); p.R.K.rotation_euler[2] = -.3
+        p(t,yR,yS,1.35,.95,42,gross=1.6,breit=1.6); p.R.K.rotation_euler[2] = -.3
         for i,(c,x,y,r) in enumerate(PI): d = max(0,t-(tv-.10-y/42+.06+.02*(i%3))); f = min(d,.62); q = e(d,.0,.45); c.location = (x-1.1*f*(1+.4*r),y-2.4*f-(1.6*max(0,d-.62) if d > .62 else 0),max(.02,2.6*f-4.6*f*f)+.12*q); c.rotation_euler = (-1.5*q+.2*r*sin(d*9)*q,.5*r*q,.5*sin(i+t*2)*(1-q)+3.0*r*q)
         k((-.35,-5.6,1.05), mix((-.25,4,1.25),(-.75,2,1.0),e(t,tv,D)), 26, .04, .006+stoss(t,tv-.10,.10)+stoss(t,tv+.30,.08), t)
     return u
