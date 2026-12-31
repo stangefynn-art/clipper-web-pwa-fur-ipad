@@ -1,5 +1,6 @@
 """Probeszene: Rüdiger rast mit der Tonne durch die Innenstadt, 8,25 s, drei Einstellungen."""
 from stadt import *
+import werkzeug; werkzeug.NEU = True
 V = 13.0   # Tempo in m/s
 class Lauf:
     """Rüdiger schiebt die gekippte Tonne nach -y. Staub, Papier und Funken bleiben an der Straße stehen."""
@@ -44,20 +45,21 @@ def seite():
     return u
 def cafe():
     """Stehende Kamera am Café: Er schießt hinter zwei Gästen vorbei, der Windstoß nimmt alles mit."""
-    strasse(); A = autos(); parker(A,[(j,3.35,20-j*7,0) for j in (0,1,4,5,6,7)]); weg(A); P0 = leute(); D = statist((.45,.10,.30),(.80,.78,.74),haarform='bob',dick=1.05); H = statist((.10,.24,.42),(.30,.16,.08),dick=1.1); P = passanten(P0,[g for g in GEHER if not (g[1] < 0 and -6 < g[2] < 9)]); X = -5.2
+    strasse(); [o.location.__setattr__('z',-60) for o in list(bpy.context.scene.objects) if not o.parent and 4.2 < o.location.x < 5.0 and abs(o.location.y) < 2.6]   # Laterne vor dem Tisch weg
+    A = autos(); parker(A,[(j,3.35,20-j*7,0) for j in (0,1,4,5,6,7)]); weg(A); P0 = leute(); D = statist((.45,.10,.30),(.80,.78,.74),haarform='bob',dick=1.05); H = statist((.10,.24,.42),(.30,.16,.08),dick=1.1); P = passanten(P0,[g for g in GEHER if not (g[1] > 0 and -4 < g[2] < 4)]); X = 5.15
     holz_, me = farbe('holz'), farbe('metall'); zylinder((X,0,.86),.46,.05,farbe('weiss'),None,(0,0,0),.02); zylinder((X,0,.48),.04,.74,me); zylinder((X,0,.14),.26,.04,me); T_ = [zylinder((X+dx,dy,.94),.07,.11,farbe('orange'),None,(0,0,0),.02) for dx,dy in ((-.16,.18),(-.14,-.2))]; quader((X-.05,.0,.90),(.2,.2,.02),farbe('creme'),None,.008)
     for y in (1.0,-1.0): zylinder((X,y,.56),.27,.05,holz_); [zylinder((X+a*.18,y+b*.18,.33),.02,.44,me) for a in (-1,1) for b in (-1,1)]
     D.ort(X,1.0,.10,0); H.ort(X,-1.0,.10,pi); sitzen(D,-1.35); sitzen(H,-1.35); Z = gelenk('Zeitung'); [quader((o*.21,0,0),(.42,.012,.56),farbe('weiss'),Z,0,(0,0,-o*.16)) for o in (-1,1)]; [quader((o*.21,-.0,.16-.08*j),(.32,.03,.025),farbe('grau'),Z,0,(0,0,-o*.16)) for o in (-1,1) for j in range(5)]
-    HU = gelenk('Hut'); zylinder((0,0,0),.52,.04,farbe('gelb'),HU,(0,0,0),.015); zylinder((0,0,.17),.33,.32,farbe('gelb'),HU,(0,0,0),.08); zylinder((0,0,.07),.345,.08,farbe('rot'),HU); SV = [quader((0,0,0),(.24,.24,.006),farbe('creme'),None,0) for _ in range(7)]; TA = [taube((X+1.9+.35*i,-1.4+.6*i,.0),.4*i) for i in range(4)]; L = Lauf(-.4); k = Kam(34,None); y = lambda t: 13.2-18*t
+    HU = gelenk('Hut'); zylinder((0,0,0),.52,.04,farbe('gelb'),HU,(0,0,0),.015); zylinder((0,0,.17),.33,.32,farbe('gelb'),HU,(0,0,0),.08); zylinder((0,0,.07),.345,.08,farbe('rot'),HU); SV = [quader((0,0,0),(.24,.24,.006),farbe('creme'),None,0) for _ in range(7)]; TA = [taube((X-1.9-.35*i,-1.4+.6*i,.0),.4*i) for i in range(4)]; L = Lauf(1.7); k = Kam(32,None); y = lambda t: 10.4-14*t
     [a.setze(((a.s*.36,0,1.16),(a.s*.50,-.22,.95),(a.s*.36,-.50,1.10))) for a in H.arme]; D.arme[0].setze(((-.38,0,1.16),(-.52,-.15,.92),(-.34,-.46,.82)))
     def u(t):
         L(t,y); P(t,y(t)); w = max(0,t-.74); i = e(t,.72,.95); s_ = e((t)%9,.1,.4)-e(t,.62,.75); D.arme[1].setze(mix_arm(((.38,0,1.16),(.54,-.16,.92),(.30,-.48,.90)),((.38,0,1.16),(.52,-.26,1.10),(.12,-.46,1.42)),s_ if t < .8 else e(t,1.35,1.6)))
         T_[0].location = (X-.0,1.0-.55-.02,.94) if False else (X+(-.16),.18,.94)
         Z.location = (X+.0+1.0*w*w,-.42-7.5*w-3*w*w,1.32+2.2*w-1.2*w*w); Z.rotation_euler = (2*w,7*w,pi+3*w); HU.location = (X+.5*w,1.0-6.5*w,2.22+4.2*w-1.6*w*w) ; HU.rotation_euler = (9*w,2*w,4*w)
         for j,q in enumerate(SV): r = max(0,w-.02*j); q.location = (X+.06*j-.15+(.6-.25*j)*r,-.05*j-(3.4+.8*j)*r,.90+(1.6+.35*j)*r-1.5*r*r+(.0 if r else -.0)); q.rotation_euler = (8*r+j,5*r*j*.4,6*r)
-        for j,q in enumerate(TA): r = max(0,t-.42-.05*j); q.location = (X+2.0+.45*j-(.6-.5*j)*r,-1.6+.7*j-2.4*r,.0+(3.4+.4*j)*r*r+1.3*r); q.rotation_euler = (-.5*min(1,r*4),.3*sin(t*40+j),.4*j)
-        for f_,v in ((D,1),(H,-1)): b = sin(max(0,w)*20)*math.exp(-5*w) if w else 0; f_.w.rotation_euler[0] = -.0+.10*b; f_.K.rotation_euler = (.10*b,0,v*(1.0*e(t,.95,1.12)-1.0*e(t,1.5,1.75)))
-        k((X-3.9+.12*t,.1-.25*t,1.72), (X+1.0,-.05-.35*e(t,.6,1.2),1.42), 25, .012, .05*math.exp(-6*w) if w else 0, t)
+        for j,q in enumerate(TA): r = max(0,t-.42-.05*j); q.location = (X-2.0-.45*j+(.6-.5*j)*r,-1.6+.7*j-2.4*r,.0+(3.4+.4*j)*r*r+1.3*r); q.rotation_euler = (-.5*min(1,r*4),.3*sin(t*40+j),.4*j)
+        for f_,v in ((D,-1),(H,1)): b = sin(max(0,w)*20)*math.exp(-5*w) if w else 0; f_.w.rotation_euler[0] = -.0+.10*b; f_.K.rotation_euler = (.10*b,0,v*(1.0*e(t,.95,1.12)-1.0*e(t,1.5,1.75)))
+        k((-3.6+.15*t,-1.9+.2*t,1.40), (4.6,.25-.35*e(t,.6,1.1),1.62), 33, .012, .05*math.exp(-6*w) if w else 0, t)
     return u
 def mix_arm(a, b, q): return armmix(a, b, q)
 SCHNITTE = [('vorn',0,2.9,vorn),('seite',2.9,6.25,seite),('cafe',6.25,8.25,cafe)]

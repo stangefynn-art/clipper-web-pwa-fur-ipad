@@ -351,6 +351,7 @@ def grafikkarte():
             for x in p.devices: x.use = x.type == art
             _gemeldet or print('GRAFIKKARTE', art, ', '.join(x.name for x in d), flush=True); _gemeldet.append(1); return art
     _gemeldet or print('KEINE NVIDIA-KARTE GEFUNDEN, der Prozessor rechnet', flush=True); _gemeldet.append(1); return None
+NEU = False   # neuer Look: Fotomaterialien, echtes Tageslicht, mehr Lichtwege
 def haupt(SCHNITTE):
     """Rendert eine Folge. SCHNITTE: (Name, Anfang, Ende, Baufunktion) in Sekunden."""
     aus, hoehe, samples, schritt = pathlib.Path(sys.argv[1]).resolve(), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); wahl = sys.argv[5]; teil, teile = map(int, (sys.argv[6] if len(sys.argv) > 6 else '0/1').split('/')); aus.mkdir(parents=True, exist_ok=True)
@@ -365,7 +366,9 @@ def haupt(SCHNITTE):
         for l in ('AgX - Punchy','Punchy'):
             try: s.view_settings.look = l; break
             except TypeError: pass
-        s.view_settings.exposure = .62; r.use_motion_blur = True; r.motion_blur_shutter = .5
+        s.view_settings.exposure = .62
+        if NEU: s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = -.08; c.max_bounces = 5; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transparent_max_bounces = 12; c.sample_clamp_indirect = 6; c.adaptive_threshold = .04
+        r.use_motion_blur = True; r.motion_blur_shutter = .30 if NEU else .5
         obs = list(s.objects)
         for i in soll:   # Pose bei i und i+-1 als Schlüsselbilder: ergibt echte Bewegungsunschärfe
             t = i/FPS-a; posen = []
