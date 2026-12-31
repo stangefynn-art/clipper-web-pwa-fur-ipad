@@ -30,3 +30,10 @@ Ein Beamter, der ein Protokoll vorliest und alles normal findet.
 Fester Anfang: "Rüdiger [Aufgabe]. [Weg oder Menge]. [Frist]."
 Pointe: "... ist leider ..."
 Fester Schluss: "Rüdiger muss [nächste Aufgabe]. [Ort] zittert." Danach Rüdiger: "Das ham wa gleich."
+
+## Nachtrag: Rückmeldung vom 31.12.
+
+- **Erzähler:** klingt wie die Stimme, die der Kanalinhaber mit KI erstellt hat. Ton: sachlicher Bericht über das absurdeste Geschehnis. Betont wird das Wort, das kippt ("Das Gefühl ist **Wut**").
+- **Knopf-Ritual:** nur noch einmal pro Folge, beim ersten "Das ham wa gleich."
+- **Look:** Fotomaterialien, volle Umgebung, echtes Tageslicht. Maßstab sind die Bilder aus `03_produktion/blender/umgebung.py`.
+- **Ablauf:** erst Standbilder zeigen, dann bewegen.

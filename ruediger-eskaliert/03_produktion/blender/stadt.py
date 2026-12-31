@@ -3,6 +3,7 @@ Alles Unbewegte steckt in einem Netz je Material, Autos, Bäume und Passanten si
 from werkzeug import *
 from szenen import boden, staub, sitzen
 from material import *
+HIMMEL = 2.2; NACHT = False
 RAND, HAUS = 4.3, 7.6   # Bordstein und Hausflucht, Abstand von der Straßenmitte
 FARBEN = {'putz0':(.80,.42,.24),'putz1':(.86,.68,.40),'putz2':(.12,.36,.40),'putz3':(.62,.24,.22),'putz4':(.52,.58,.42),'putz5':(.84,.74,.62),'putz6':(.36,.42,.58),'creme':(.86,.80,.68),'ziegel':(.34,.07,.045),'schiefer':(.10,.11,.15),
  'holz':(.26,.11,.05),'dunkelgruen':(.03,.16,.10),'lila':(.17,.04,.16),'orange':(.95,.24,.03),'blau':(.05,.22,.42),'rot':(.62,.05,.04),'gelb':(.92,.58,.08),'tuerkis':(.04,.36,.36),'weiss':(.86,.84,.80),'grau':(.34,.33,.32),'metall':(.05,.055,.07),
@@ -11,8 +12,8 @@ def farbe(n):
     F = FARBEN.get(n)
     if n == 'glas': return fensterglas()
     if n == 'zimmer': return mat('zimmer', (.030,.028,.032), .9)
-    if n == 'warm': return leucht('warm', (1,.66,.32), 2.2)
-    if n == 'lampe': return leucht('lampenglas', (1,.86,.62), 2.2)
+    if n == 'warm': return leucht('warm', (1,.60,.26), 5 if NACHT else 2.2)
+    if n == 'lampe': return leucht('lampenglas', (1,.76,.42), 22 if NACHT else 2.2)
     if n in ('putz1','putz4'): return foto('m_'+n, 'red_brick_03' if n == 'putz1' else 'brown_brick_02', 2.2, None, .7, 1.25, .3, 0, True)
     if n.startswith('putz'): return foto('m_'+n, 'plastered_wall_04', 3.0, F, .5, 1.9, .30, 0, True)
     if n == 'creme': return foto('m_creme', 'white_stucco', 2.0, (1,.95,.86), .3, 1.0, .25)
@@ -60,7 +61,7 @@ def kopie(o, e=None):
 def klon(F): w, z = kopie(F.w); return Figur(w, z[F.K], [z[b] for b in F.beine], [])
 def auto(lack, dach=None):
     """Kleinwagen ohne Vorbild, 3,6 m lang, Schnauze nach -y."""
-    A = gelenk('Auto'); N = Netze(); l = mat('lack'+str(lack), lack, .22); quader((0,0,.62),(1.70,3.60,.56),l,A,.22); quader((0,-1.30,.70),(1.56,.9,.40),l,A,.18)
+    A = gelenk('Auto'); N = Netze(); l = mat('lack'+str(lack), lack, .22); quader((0,0,.62),(1.70,3.60,.56),l,A,.22); quader((0,-1.28,.73),(1.50,.9,.40),l,A,.16)
     v = [(s*x,y,z) for s,(x,y,z) in [(s,p) for p in ((.76,-.92,.86),(.76,1.42,.86),(.62,1.10,1.46),(.62,-.38,1.46)) for s in (-1,1)]]
     k = netz(v,[(0,1,3,2),(6,7,5,4)][::1]+[(0,6,4,2),(1,3,5,7),(0,1,7,6),(2,4,5,3)],mat('dach'+str(dach or lack),dach or lack,.22),A); b = k.modifiers.new('b','BEVEL'); b.width = .10; b.segments = 4
     g = farbe('glas'); netz([(-.62,-.90,.93),(.62,-.90,.93),(.50,-.42,1.40),(-.50,-.42,1.40)],[(0,1,2,3)],g,A).location = (0,-.03,0); netz([(-.62,1.42,.93),(.62,1.42,.93),(.50,1.13,1.40),(-.50,1.13,1.40)],[(3,2,1,0)],g,A).location = (0,.03,0)
@@ -105,7 +106,7 @@ def hausreihe(N, T, s, y0, y1, seed, G):
             for q in range(n):
                 yy = c-w/2+(q+.5)*w/n; b(yy,.05,z,1.14,.12,1.66,'creme'); b(yy,.10,z,.94,.05,1.46,'zimmer'); b(yy,.150,z,.94,.004,1.46,'glas'); b(yy,.165,z,.055,.05,1.46,'creme'); b(yy,.165,z+.22,.94,.05,.055,'creme'); b(yy,.16,z-.86,1.28,.30,.09,'creme'); r = random.random()
                 if r < .3: [b(yy+o*.05,.128+.012*(o%2),z,.045,.012,1.42,'weiss') for o in (-8,-7,-6,-5,-4,4,5,6,7,8)]
-                elif r < .40: b(yy,.128,z,.92,.004,1.44,'warm')
+                elif r < (.80 if NACHT else .40): b(yy,.128,z,.92,.004,1.44,'warm')
                 elif r < .55: b(yy,.130,z+.40,.92,.01,.62,'creme')
                 if (g+i)%2 == 0:
                     b(yy,.28,z-.70,1.05,.22,.20,'holz'); [G.append((s*(HAUS-.32),yy+o,z-.56,.78,(i+q)%4)) for o in (-.27,.27)]
@@ -117,9 +118,20 @@ def hausreihe(N, T, s, y0, y1, seed, G):
             N.q((s*(HAUS+1.1),c,h+1.02),(3.4,w+.2,.16),'ziegel' if i%2 else 'schiefer',0,-s*.70); N.q((s*(HAUS+2.6),c-w*.28,h+2.6),(.5,.6,1.7),'putz3')
             for o in (-.22,.22): N.q((s*(HAUS+.75),c+o*w,h+.95),(1.3,1.05,1.05),'creme'); N.q((s*(HAUS+.08),c+o*w,h+.95),(.06,.72,.72),'glas'); N.q((s*(HAUS+.7),c+o*w,h+1.52),(1.6,1.25,.12),'schiefer')
         y -= w; i += 1
+def licht(nacht=False):
+    if nacht: welt((.10,.12,.24),.55,(.008,.014,.05)); sterne(1400,150,3,.45); LI = sonne((0,0,0),.55,(.45,.60,1),.03)
+    else: himmel('himmel_tag.jpg',HIMMEL,1.9); LI = sonne((0,0,0),6.8,(1,.80,.56),.015)
+    LI.rotation_euler = Vector((.27,.80,-.62)).to_track_quat('-Z','Y').to_euler()
+def kirche(x, y):
+    K = Netze(); K.q((x,y,11),(6,6,22),'creme'); [K.q((x+a*3,y+b*3,11),(.5,.5,22.2),'grau') for a in (-1,1) for b in (-1,1)]; [K.q((x,y,z),(6.6,6.6,.5),'grau') for z in (8,16,22)]
+    for a in range(4):
+        for o in (-1.2,1.2): c, s_ = cos(a*pi/2), sin(a*pi/2); [K.q((x+3.02*c-o*s_,y+3.02*s_+o*c,12.2+i*.38),(.10,1.2,.10),'schiefer',a*pi/2) for i in range(8)]; K.q((x+3.0*c-o*s_,y+3.0*s_+o*c,13.6),(.06,1.3,3.2),'zimmer',a*pi/2)
+    K.z((x,y,27.5),4.3,10.5,'schiefer',8,.12); K.z((x,y,33.6),.06,2.0,'gelb',8); K.k((x,y,33.0),.32,'gelb'); K.q((x,y,34.3),(1.0,.09,.09),'gelb'); K.fertig(None,.04)
+    for s in (-1,1):
+        zylinder((x,y+s*3.06,19),1.7,.14,farbe('weiss'),None,(pi/2,0,0),.03); ring((x,y+s*3.14,19),1.7,.10,farbe('gelb'),None,(pi/2,0,0)); [quader((x+1.35*sin(i*pi/6),y+s*3.15,19+1.35*cos(i*pi/6)),(.09,.04,.28),farbe('metall'),None,0,(0,i*pi/6,0)) for i in range(12)]; quader((x+.05*s,y+s*3.18,19.55),(.10,.04,1.2),farbe('metall'),None,0,(0,-s*.06,0)); quader((x-s*.06,y+s*3.18,19.38),(.13,.04,.8),farbe('metall'),None,0,(0,s*.10,0))
 def strasse(y0=46, y1=-108):
     """Fahrbahn, Gehwege, Häuser und Straßenmöbel."""
-    himmel('himmel_tag.jpg',2.2,1.15); sonne((.86,-.10,.62),5.2,(1,.83,.62),.02); N = Netze(); T = []; G = []; m = (y0+y1)/2; l = y0-y1
+    licht(NACHT); N = Netze(); T = []; G = []; enden = []; m = (y0+y1)/2; l = y0-y1
     a = foto('m_asphalt','asphalt_02',4.0,(1,.98,.97),1.0,1.15,.45,0,False,.92); quader((0,m,-.05),(2*RAND,l+80,.1),a,None,0); boden((.12,.24,.07),'umland',500,-.12)
     for s in (-1,1):
         N.q((s*(RAND+HAUS)/2,m,.06),(HAUS-RAND,l,.12),'gehweg'); N.q((s*(RAND+.02),m,.075),(.18,l,.16),'bord'); N.q((s*(RAND+.62),m,.123),(.80,l,.008),'radweg')
@@ -142,12 +154,20 @@ def strasse(y0=46, y1=-108):
     for y,s in ((-24,1),(8,-1)):   # Litfaßsäulen
         x = s*(RAND+2.0); N.z((x,y,1.45),.58,2.7,'creme',28); N.z((x,y,2.95),.68,.22,'dunkelgruen',28,.60); N.z((x,y,3.2),.5,.35,'dunkelgruen',28,.05); N.z((x,y,.25),.62,.3,'grau',28); [N.q((x+.585*cos(a),y+.585*sin(a),1.2+.75*(k%2)),(.03,.52,.62),('orange','tuerkis','gelb','lila','rot','blau')[k%6],a) for k,a in enumerate([q*pi/3 for q in range(6)])]
     for x, d in ((-RAND-.35,-12.2),(RAND+.35,-15.8)): N.z((x,d,1.6),.06,3.2,'metall',10); N.q((x,d,3.1),(.30,.26,.86),'metall'); [N.k((x,d-.13 if d<-14 else d+.13,3.1+o),.095,f,10) for o,f in ((.26,'rot'),(0,'gelb'),(-.26,'laub1'))]
-    x = 0   # Abschluss hinten und vorn: Kirche und Häuserzeile
-    for y,sy in ((y0+9,-1),(y1-9,1)): [N.q((-15+j*6,y,5+j%3),(5.9,6,10+2*(j%3)),('putz5','putz0','putz2','putz1','putz3','putz4')[j%6]) for j in range(6)]; [N.q((-17+j*1.5,y+sy*3.02,2+k*2.4),(.8,.06,1.3),'glas') for j in range(24) for k in range(4)]; N.q((3.5,y-sy*2,9),(4.4,4.4,18),'creme'); N.z((3.5,y-sy*2,21.5),3.3,7,'ziegel',4,.05); N.z((3.5,y+sy*.3,14.8),1.3,.1,'creme',24)
+    for Y, dr, sd in ((y0+3,pi/2,5),(y1-3,-pi/2,12)):   # Querstraße als Abschluss: echte Häuserzeile, dahinter die Kirche
+        E_ = Netze(); TE, GE = [], []; hausreihe(E_,TE,1,24,-24,sd,GE); E_.q(((RAND+HAUS)/2+1.2,0,.06),(HAUS-RAND+2.4,52,.12),'gehweg'); q = gelenk('Ende',None,(0,Y,0)); q.rotation_euler[2] = dr; E_.fertig(q); enden.append((q,TE,GE))
+        kirche(3.0,Y+(26 if dr > 0 else -26))
     for i,(x,y,z,g,k) in enumerate(G): c,_ = kopie(BU[k]); c.location = (x,y,z); c.scale = (g,g,g*.9); c.rotation_euler[2] = i*1.9
+    for q,_,GE in enden:
+        for i,(x,y,z,g,k) in enumerate(GE): c,_z = kopie(BU[k]); c.parent = q; c.location = (x,y,z); c.scale = (g,g,g*.9)
     for q in BU+BA+[L]: q.location = (0,200,-50)
+    rnd = random.Random(8); bl = [blattmat('herbst%d'%i,c) for i,c in enumerate(((.55,.22,.03),(.42,.30,.04),(.20,.26,.04)))]; D = [([],[]) for _ in bl]
+    for _ in range(2600):
+        sg = rnd.choice((-1,1)); X = sg*(RAND-abs(rnd.gauss(0,.7)) if rnd.random() < .7 else RAND+rnd.uniform(0,2.9)); Y = rnd.uniform(y1,y0); a = rnd.uniform(0,6.3); g = rnd.uniform(.035,.07); z = .012 if abs(X) < RAND-.1 else .135 if abs(X) > RAND+.1 else .17; v, f = D[rnd.randrange(3)]; k = len(v); c, d = cos(a)*g, sin(a)*g; v += [(X-c,Y-d,z),(X+d*.6,Y-c*.6,z+.012),(X+c,Y+d,z+.02),(X-d*.6,Y+c*.6,z+.008)]; f.append((k,k+1,k+2,k+3))
+    [netz(v,f,m_) for (v,f),m_ in zip(D,bl)]
     N.fertig(); ink = mat('ladenschrift',CREME,.6)
     for t,o,g,s in T: schrift(t,o,g,ink,None,(pi/2,0,-s*pi/2),.012)
+    for q,TE,_ in enden: [schrift(t,o,g,ink,q,(pi/2,0,-s*pi/2),.012) for t,o,g,s in TE]
 LACKE = [(.75,.14,.05),(.90,.78,.55),(.03,.28,.33),(.10,.16,.36),(.80,.50,.08),(.55,.57,.60)]
 def autos(): return [auto(l, CREME if i == 2 else None) for i,l in enumerate(LACKE)]
 def leute():

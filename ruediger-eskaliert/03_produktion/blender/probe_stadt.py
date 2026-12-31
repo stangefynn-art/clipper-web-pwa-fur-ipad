@@ -4,7 +4,7 @@ V = 13.0   # Tempo in m/s
 class Lauf:
     """Rüdiger schiebt die gekippte Tonne nach -y. Staub, Papier und Funken bleiben an der Straße stehen."""
     def __init__(s, x=1.3, antenne=.35):
-        s.x = x; s.R = ruediger(2,antenne); s.R.knie_an(); s.A = gelenk('Achse'); B = tonne(); B.parent = s.A; B.location = (0,-.27,-.13); s.S = staub(34,(.66,.60,.54),7); random.seed(3); w = mat('papier',(.90,.88,.82),.9)
+        s.x = x; s.R = ruediger(2,antenne); s.R.knie_an(); s.A = gelenk('Achse'); B = tonne(); B.parent = s.A; B.location = (0,-.27,-.13); s.S = staub(46,(.66,.60,.54),7); [o[0].data.materials.__setitem__(0,dunst('staubwolke',(.80,.72,.62),.55)) for o in s.S]; random.seed(3); w = mat('papier',(.90,.88,.82),.9)
         s.P = [(quader((0,0,0),(.24,.32,.008),w,None,0),random.random(),random.uniform(-1,1),random.uniform(.6,1.5)) for _ in range(12)]; s.F = [(kugel((0,0,0),1,leucht('funke',(1,.55,.12),14)),random.random(),random.uniform(-1,1)) for _ in range(16)]
     def __call__(s, t, y):
         """y: Funktion Zeit -> Ort der Achse."""
@@ -12,7 +12,7 @@ class Lauf:
         def spur(L, dauer, f):
             for i,q in enumerate(L):
                 n = len(L); k = math.floor(t/dauer*1.0-q[1]); t0 = (k+q[1])*dauer; f(q,(t-t0)/dauer,t0,y(t0))
-        def st(q,r,t0,Y0): g = q[3]*(.35+1.1*r)*(1-r)**.6*1.5; q[0].location = (x+q[2]*.35*(1+r),Y0+.7,.10+.55*r*q[3]*2); q[0].scale = (max(.001,g),)*3
+        def st(q,r,t0,Y0): g = q[3]*(.5+1.7*r)*(1-r)**.5*1.7; q[0].location = (x+q[2]*.35*(1+r),Y0+.7,.10+.55*r*q[3]*2); q[0].scale = (max(.001,g),)*3
         def pa(q,r,t0,Y0): d = r*1.1; q[0].location = (x+q[2]*(.2+1.6*r),Y0+.2-3.5*r*(1-r),1.35+q[3]*(2.6*d-2.3*d*d)); q[0].rotation_euler = (7*r*q[3]+q[2],5*r,9*r*q[2]); q[0].scale = (1,1,1) if q[0].location.z > .05 else (.001,)*3
         def fu(q,r,t0,Y0): q[0].location = (x+q[2]*(.3+.5*r),Y0-1.5*r,.06+1.6*r*(1-r)*abs(q[2])); q[0].scale = (max(.001,.032*(1-r)),)*3
         spur(s.S,.75,st); spur(s.P,1.1,pa); spur(s.F,.28,fu)

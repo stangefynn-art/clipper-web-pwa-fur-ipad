@@ -48,3 +48,28 @@ def laub(kugeln, n, gr, farben, e, seed=1, innen=.55):
 GRUENE = lambda: [blattmat('blatt0',(.09,.22,.035)), blattmat('blatt1',(.15,.30,.045)), blattmat('blatt2',(.055,.15,.035))]
 def himmel(datei='himmel_tag.jpg', dreh=0, staerke=1.0, heben=0):
     w = bpy.data.worlds.new('Himmel'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; N, V = nt.nodes, nt.links.new; bg = next(n for n in N if n.type == 'BACKGROUND'); co = N.new('ShaderNodeTexCoord'); ma = N.new('ShaderNodeMapping'); ma.inputs['Rotation'].default_value = (0,heben,dreh); t = N.new('ShaderNodeTexEnvironment'); t.image = bild(datei); V(co.outputs['Generated'], ma.inputs[0]); V(ma.outputs[0], t.inputs[0]); V(t.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = staerke
+def dunst(name, farbe, dicht=.75):
+    """Weicher Rauch: Kugel, die zum Rand hin durchsichtig wird und innen wolkig ist."""
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, V = nt.nodes, nt.links.new; o = N.new('ShaderNodeOutputMaterial'); mi = N.new('ShaderNodeMixShader'); d = N.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (*farbe,1); tr = N.new('ShaderNodeBsdfTransparent'); l = N.new('ShaderNodeLayerWeight'); l.inputs[0].default_value = .5; r = N.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 1; r.inputs['From Max'].default_value = .25; r.inputs['To Max'].default_value = dicht; r.interpolation_type = 'SMOOTHERSTEP'
+    n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.6; n.inputs['Detail'].default_value = 5; co = N.new('ShaderNodeTexCoord'); oi = N.new('ShaderNodeObjectInfo'); ad = N.new('ShaderNodeVectorMath'); V(co.outputs['Object'], ad.inputs[0]); V(oi.outputs['Random'], ad.inputs[1]); V(ad.outputs[0], n.inputs['Vector']); k = N.new('ShaderNodeMath'); k.operation = 'MULTIPLY'; k2 = N.new('ShaderNodeMapRange'); k2.inputs['From Min'].default_value = .35; k2.inputs['From Max'].default_value = .62; V(n.outputs[0], k2.inputs[0]); V(l.outputs['Facing'], r.inputs[0]); V(r.outputs[0], k.inputs[0]); V(k2.outputs[0], k.inputs[1]); V(k.outputs[0], mi.inputs[0]); V(tr.outputs[0], mi.inputs[1]); V(d.outputs[0], mi.inputs[2]); V(mi.outputs[0], o.inputs[0]); return m
+def glut(name, farbe, staerke=8):
+    """Weiche Flamme: leuchtet innen, zum Rand hin durchsichtig."""
+    if name in bpy.data.materials: return bpy.data.materials[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N, V = nt.nodes, nt.links.new; o = N.new('ShaderNodeOutputMaterial'); mi = N.new('ShaderNodeMixShader'); em = N.new('ShaderNodeEmission'); em.inputs[0].default_value = (*farbe,1); em.inputs[1].default_value = staerke; tr = N.new('ShaderNodeBsdfTransparent'); l = N.new('ShaderNodeLayerWeight'); l.inputs[0].default_value = .5; r = N.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = .95; r.inputs['From Max'].default_value = .1; r.inputs['To Max'].default_value = min(.95,.25+staerke*.045); r.interpolation_type = 'SMOOTHSTEP'
+    V(l.outputs['Facing'], r.inputs[0]); V(r.outputs[0], mi.inputs[0]); V(tr.outputs[0], mi.inputs[1]); V(em.outputs[0], mi.inputs[2]); V(mi.outputs[0], o.inputs[0]); return m
+def strahlflamme(e, ort, richtung, laenge=1.0, r=.12):
+    d = Vector(richtung).normalized(); q = d.to_track_quat('Z','Y').to_euler()
+    for f, l, b, n in (((1,.16,.02),1.0,1.0,'fl_a'),((1,.42,.05),.72,.68,'fl_b'),((1,.86,.45),.42,.42,'fl_c')): k = kugel(Vector(ort)+d*laenge*l*.5,(r*b,r*b,laenge*l*.55),glut(n,f,{'fl_a':5,'fl_b':8,'fl_c':15}[n]),e); k.rotation_euler = q
+def grasbueschel(n=60, h=.32, seed=1, breit=.012, r=.30):
+    """Ein Büschel gebogener Halme, wird vielfach kopiert."""
+    A = bpy.data.objects.new('Gras', None); bpy.context.scene.collection.objects.link(A); rnd = random.Random(seed); v, f = [], []
+    for _ in range(n):
+        a, q = rnd.uniform(0,6.3), r*rnd.random()**.5; x, y = q*math.cos(a), q*math.sin(a); w = rnd.uniform(0,6.3); H = h*rnd.uniform(.6,1.25); b = rnd.uniform(.1,.55)*H; c, s = math.cos(w), math.sin(w); k = len(v)
+        for u, br in ((0,1),(.4,.85),(.75,.5)): X, Y = x+c*b*u*u, y+s*b*u*u; v += [(X-s*breit*br,Y+c*breit*br,H*u),(X+s*breit*br,Y-c*breit*br,H*u)]
+        v.append((x+c*b,y+s*b,H)); f += [(k,k+1,k+3,k+2),(k+2,k+3,k+5,k+4),(k+4,k+5,k+6)]
+    return netz(v, f, blattmat('halm',(.12,.27,.035)), None)
+def saeen(vorlagen, punkte, seed=1):
+    """Viele Kopien verteilen. punkte: (x,y,z,größe)."""
+    rnd = random.Random(seed)
+    for x,y,z,g in punkte: o = rnd.choice(vorlagen).copy(); bpy.context.scene.collection.objects.link(o); o.location = (x,y,z); o.scale = (g,g,g*rnd.uniform(.85,1.2)); o.rotation_euler[2] = rnd.uniform(0,6.3)
