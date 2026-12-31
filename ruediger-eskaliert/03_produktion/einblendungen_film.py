@@ -18,7 +18,7 @@ def meter(t):
         a, b = L[n]; a += 2.4 if n == 'start' else 0
         if ZWEI and n in ('baecker','stopp') and t >= a:
             c = satz('baecker',1)-.10 if n == 'baecker' else satz('stopp')+.45
-            if c <= t < b: return ('ZU WEIT: '+f'{(t-c)*52:.0f} m',False) if n == 'baecker' else (ZIEL+'1 cm',True)
+            if c <= t < b: return ('ZU WEIT: '+f'{(t-c)*42:.0f} m',False) if n == 'baecker' else (ZIEL+'1 cm',True)
             b = c if t < c else b
         if a <= t < b:
             u = min(1, max(0, (t-a-.1)/(min(1.3,b-a-.2) if v1 > v0 else (satz('ankunft')+1.0-a if n == 'ankunft' else b-a-.4)))); v = v1 if u >= 1 or v0 == v1 else math.exp(math.log(v0+1)+(math.log(v1+1)-math.log(v0+1))*(1-(1-u)**2))-1; return ZIEL+(f'{v/1e3:,.0f} km'.replace(',','.') if v >= 1000 else f'{v:.0f} m'), v < .5
