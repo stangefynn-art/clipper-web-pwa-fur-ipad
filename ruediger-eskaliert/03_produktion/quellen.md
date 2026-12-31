@@ -23,6 +23,41 @@
 | Geräusch 153277: Beating wings of a pigeon | freesound.org, Nutzer gerardcatala, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Probeszene Innenstadt |
 | Geräusch 414671: short pigeon wing flap | freesound.org, Nutzer zouzmusic, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Probeszene Innenstadt |
 | Geräusch 333412: Gasp 1 with surprise.wav | freesound.org, Nutzer jayfrosting, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Probeszene Innenstadt |
+| Geräusch 109359: wood breaking.aiff | freesound.org, Nutzer SoundCollectah, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 138029: Pigeons Taking Off | freesound.org, Nutzer AMTR, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 162408: F-35C Liftoff and Fly-by | freesound.org, Nutzer qubodup, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 164472: Crack of branch 3.wav | freesound.org, Nutzer Adam_N, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 174892: 110717_02 (3) seagull.wav | freesound.org, Nutzer toiletrolltube, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 190580: gurgle.wav | freesound.org, Nutzer conradts, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 222879: drain gurgle 02.aiff | freesound.org, Nutzer Kneedless, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 233171: Pig - Grunt 3 - 96kHz.wav | freesound.org, Nutzer JarredGibb, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 332668: big thud2.wav | freesound.org, Nutzer Reitanna, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 333392: Boo 6 Get Off the Stage.wav | freesound.org, Nutzer jayfrosting, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 341937: Sizzling meat 2.wav | freesound.org, Nutzer Qwirkie, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 354095: Seven branches are breaking (short), close up, H6.wav | freesound.org, Nutzer Bini_trns, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 386203: Ratchet - Vlc - Tighten 1 | freesound.org, Nutzer ldezem, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 389665: Thump; close.wav | freesound.org, Nutzer TylerAM, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 389712: Truck Driving.wav | freesound.org, Nutzer suspensiondigital, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 389742: Birds! Clean.wav | freesound.org, Nutzer BoredtoInsanity, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 393663: WaHi Airbrakes blast.mp3 | freesound.org, Nutzer chripei, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 395342: Woosh 7 | freesound.org, Nutzer ihitokage, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 397449: tear3.bi.wav | freesound.org, Nutzer yotamorimoto, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 399453: cemeterygate3.aif | freesound.org, Nutzer celadon_noise, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 402238: Simple Swoosh_04.wav | freesound.org, Nutzer s-cheremisinov, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 405705: found matress hit.wav | freesound.org, Nutzer apinasaundi, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 406278: hit - wooden 09.wav | freesound.org, Nutzer Anthousai, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 407029: Wind_Arctic_Storm_Breeze-021.wav | freesound.org, Nutzer erothebest, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 417752: Water splash, emptying a bucket 6 | freesound.org, Nutzer wormer2, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 418229: Spring loaded release | freesound.org, Nutzer KieranKeegan, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 418385: Inside Airplane.wav | freesound.org, Nutzer Mrthenoronha, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 420716: ship horn very close | freesound.org, Nutzer tierrafilm@gmail.com, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 425074: sea 01.wav | freesound.org, Nutzer hmilleo, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 426256: Crumpling Paper.m4a | freesound.org, Nutzer Clurky, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 428931: BOLACHA | freesound.org, Nutzer PauloSilva1, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 431390: Short Increasing Rumble | freesound.org, Nutzer epicdude959, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 432329: Medium Crowd Clapping 2 | freesound.org, Nutzer jentlemen, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 435257: Farts_45.wav | freesound.org, Nutzer penetrermind, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
+| Geräusch 435414: explosion11.wav | freesound.org, Nutzer V-ktor, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 |
 | Schrift Baloo 2 | github.com/google/fonts, ofl/baloo2 | SIL OFL | Untertitel, Anzeigen |
 | 3D-Modelle, Geräusche | selbst erzeugt | eigen | überall |
 | Musik "ACIDTEKK", HELLBLADE & MATORO | TikTok, Bereich "Commercial sounds" | **nicht frei**, nur innerhalb von TikTok | Hintergrundmusik, wird in TikTok hinzugefügt |
