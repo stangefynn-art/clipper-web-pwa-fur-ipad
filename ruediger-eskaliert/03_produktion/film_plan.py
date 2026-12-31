@@ -1,5 +1,5 @@
-"""Schnittplan von Folge 1 aus den Erzähleraufnahmen: Stimme, Schnittzeiten, Untertitel.
-Aufruf: python film_plan.py <Ordner mit <Einstellung>_<Nr>.wav> <Ausgabeordner>   -> stimme.wav, plan.json
+"""Schnittplan einer Folge aus den Erzähleraufnahmen: Stimme, Schnittzeiten, Untertitel.
+Aufruf: python film_plan.py <Ordner mit <Einstellung>_<Nr>.wav> <Ausgabeordner> [Folge, sonst 1]   -> stimme.wav, plan.json
 Mehrere Fassungen je Einstellung: Die Spracherkennung wählt die verständlichste. Fehlt eine Aufnahme, wird ihre Länge geschätzt."""
 import sys, json, re, wave, pathlib, difflib, numpy as np
 SR = 44100; HIER = pathlib.Path(__file__).parent; TEMPO = 1.14
@@ -7,11 +7,16 @@ SR = 44100; HIER = pathlib.Path(__file__).parent; TEMPO = 1.14
 FILM = [('start',.55,.10,'Rüdiger muss die Mülltonne rausbringen.|Sie muss drei Meter vor, und er hat noch drei Minuten.'),('sultan',1.75,.75,'Das ist Sultan.|Sein Nachbar.'),
  ('platz',.20,.25,'Er hat Rüdigers Platz schon reserviert.|Mit einem Handtuch.'),('wette',.25,.35,'Wer um acht da steht, bekommt den Platz.'),('rad',.25,.10,'Leider klemmt ein Rad.'),('knopf',.85,.15,'R'),
  ('stoss',.15,.35,'Er drückt ein kleines bisschen zu fest.'),('lauf',.20,.05,'Rüdiger rennt hinterher und wird mit 247 geblitzt.'),('blitz',.55,.30,'Den Führerschein darf er behalten.|Er war ja zu Fuß.'),
- ('ueber',.25,.55,'Sultan überholt mit 260.|Er blinkt sogar.'),('rampe',.15,.75,'Die Tonne nimmt die Rampe vom Autotransporter.'),('steckt',.80,.40,'Jetzt steckt sie in einem Flugzeug.'),('ham2',.38,.10,'R'),
+ ('ueber',.25,.55,'Sultan überholt mit 260.|Rüdiger bekommt noch sein Parfüm ab.'),('rampe',.15,.75,'Die Tonne nimmt die Rampe vom Autotransporter.'),('steckt',.80,.40,'Jetzt steckt sie in einem Flugzeug.'),('ham2',.38,.10,'R'),
  ('hoch',.20,.95,'Rüdiger nimmt das Treppenhaus.|Von außen.|Sultan nimmt den Aufzug.'),('flug',.55,.85,'Der Herr in Reihe zwölf hatte extra einen ruhigen Platz gebucht.'),('tritt',.15,.75,'Die Tonne klemmt schon wieder.|Rüdiger tritt einmal dagegen.'),
- ('komet',.45,.95,'Sie landet in der Nordsee.'),('held',.25,.35,'Rüdiger holt sie da wieder raus.'),('welle',.45,.40,'Der Einschlag macht eine Welle.|Zum Glück muss die in seine Richtung.'),('duell',.35,.45,'Sultan surft auf dem Roller.|Mit Helm.'),
- ('ankunft',.70,.55,'Um Punkt acht steht die Tonne auf Rüdigers Platz.|Das Handtuch ist jetzt in Dänemark.'),('alt',.55,.70,'Aber heute wird nur Altpapier abgeholt und kein Restmüll.|Sultan kennt den Müllkalender auswendig.'),
+ ('komet',.45,.95,'Sie landet in der Nordsee.'),('held',.25,.35,'Rüdiger holt sie da wieder raus.'),('welle',.45,.40,'Der Einschlag macht eine Welle.|Zum Glück muss die in seine Richtung.'),('duell',.35,.45,'Sultan surft auf dem Roller.|Ohne Hände.'),
+ ('ankunft',.70,.55,'Um Punkt acht steht die Tonne auf Rüdigers Platz.|Das Handtuch ist jetzt in Dänemark.'),('alt',.55,.70,'Aber heute wird nur Altpapier abgeholt und kein Restmüll.|Sultan hat Rüdigers Müllkalender vertauscht.'),
  ('ende',.35,.10,'In der nächsten Folge muss Rüdiger Brötchen holen.|Der Bäcker schließt in drei Minuten.'),('ham3',.35,.72,'R')]
+FILM2 = [('tor',.55,.15,'Rüdiger muss zwei Brötchen holen.|Der Bäcker schließt in drei Minuten.'),('sultan',1.75,.55,'Sultan will auch zwei.|Es gibt aber nur noch zwei.'),('ampel',.45,.65,'Die Ampel ist rot.|Rüdiger wartet.|Sultan nicht.'),('knopf',.85,.15,'R'),
+ ('moebel',.30,.45,'Rüdiger kürzt durchs Möbelhaus ab.|Sultan hat die Pfeile umgedreht.'),('stuhl',.30,.65,'Er nimmt einen Bürostuhl.|Der hat Rollen, aber keine Bremse.'),('wasch',.30,.55,'Der kürzeste Weg geht durch die Waschanlage.|Rüdiger zahlt.|Sultan nicht.'),
+ ('baecker',.35,.55,'Da ist der Bäcker.|Da war der Bäcker.'),('ham2',.38,.10,'R'),('erde',.30,.70,'Umdrehen darf er nicht, das ist eine Einbahnstraße.|Also fährt er einmal um die Erde.'),('wueste',1.15,.55,'Sultan hängt sich hinten dran.|Das spart Akku.'),
+ ('mauer',1.35,0,''),('dschungel',1.35,0,''),('eis',1.5,0,''),('meer',.35,1.0,'Zum Bremsen nimmt er die Hausschuhe.'),('stopp',.75,.35,'Um Punkt sechs steht er vor der Tür.|Er kommt jetzt von der anderen Seite.'),
+ ('pointe',.55,.95,'Die zwei Brötchen waren für Rüdiger zurückgelegt.|Sultan hat gesagt, er ist Rüdiger.'),('ende',.35,.15,'In der nächsten Folge muss Rüdiger eine Glühbirne wechseln.'),('ham3',.35,.72,'R')]
 def laut(a): return a*(.11/max(1e-6, np.sqrt((a[abs(a) > .02]**2).mean())))
 def lies(p, rate=SR):
     w = wave.open(str(p)); a = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768; q = w.getframerate(); return np.interp(np.arange(0,len(a),q/rate), np.arange(len(a)), a)
@@ -41,9 +46,10 @@ def zeiten(woerter, W, n):
         else: i += 1
     return Z
 if __name__ == '__main__':
-    ein, aus = map(pathlib.Path, sys.argv[1:3]); aus.mkdir(parents=True, exist_ok=True); R = lade(); t = 0; T = []; S = []; U = []; SA = []; info = []
+    ein, aus = map(pathlib.Path, sys.argv[1:3]); FILM = FILM2 if sys.argv[3:] == ['2'] else FILM; aus.mkdir(parents=True, exist_ok=True); R = lade(); t = 0; T = []; S = []; U = []; SA = []; info = []
     for n,vor,nach,text in FILM:
         a0 = t; t += vor; saetze = text.split('|'); woerter = [w for s in saetze for w in s.split()]
+        if not text: t = round((t+nach)*24)/24; S.append((n,round(a0,4),round(t,4))); continue
         if text == 'R':
             d = len(R)/SR; T.append((t,R)); SA.append((n,round(t,3),round(t+d,3),'R')); W = 'Das ham wa gleich.'.split(); L = [5,4,3,8]; p = t
             for w,l in zip(W,L): U.append((round(p,3),round(p+d*l/20,3),w)); p += d*l/20

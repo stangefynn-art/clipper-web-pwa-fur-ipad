@@ -38,7 +38,7 @@ def bild(t):
         if a <= t < b: q = t-a; s = stempel(ort,uhr,0); br = min(1,960/s.width); k = 1+.9*max(0,1-q/.13); lege(im, s, 40+s.width*br/2+4*math.sin(q*60)*math.exp(-q*14), 250, k*br, 2.5, min(1,q/.05+.2)); break
     q = meter(t)
     if q: f = F(46); w = int(f.getlength(q[0])); d = ImageDraw.Draw(im); d.rounded_rectangle((52,328,52+w+44,408), 20, fill=(20,125,95) if q[1] else OR, outline=AU, width=6); d.text((74+w/2,367), q[0], font=f, fill=CR, anchor='mm', stroke_width=3, stroke_fill=AU)
-    if tf <= t < L['sultan'][1]: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN','TRENNT SOGAR DEN JOGHURTDECKEL',LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
+    if tf <= t < L['sultan'][1]: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN','REGELN GELTEN FÜR ANDERE',LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
     im = blitz(im,t,tf,.16,.85)
     for n,v0,v1,fa in (('lauf',12,247,OR),('ueber',247,260,LI)):
         if da(n):

@@ -15,7 +15,7 @@ def sultan(sch=1.06):
         h = gelenk('Huefte',w,(s*.16,0,.70)); B.append(h); schlauch([(0,0,.05),(s*.01,-.02,-.28),(0,.01,-.56)],[.165,.135,.09],j,h); schlauch([(s*.155,0,.02),(s*.135,-.02,-.28),(s*.092,.01,-.54)],.014,st,h); kugel((0,-.09,-.62),(.115,.235,.085),weiss,h); quader((0,-.09,-.68),(.21,.43,.05),weiss,h,.022); kugel((0,-.14,-.585),(.06,.12,.05),mat('lasche',LILA,.6),h)
     A = [Arm(((s*.36,0,1.46),(s*.56,-.05,1.18),(s*.52,-.16,.94)),j,j,haut,w,.88) for s in (-1,1)]
     K = gelenk('Kopf',w,(0,0,2.02)); kugel((0,0,0),(.375,.375,.46),haut,K); kugel((0,-.39,-.03),(.058,.075,.075),haut,K); [kugel((s*.37,.02,-.02),(.045,.08,.11),haut,K) for s in (-1,1)]
-    ba = schnitt(kugel((0,-.005,-.02),(.392,.392,.475),bart,K),lambda c: c.z > -.05 or c.y > .16); schlauch([(-.17,-.365,-.185),(-.08,-.42,-.135),(0,-.42,-.15),(.08,-.42,-.135),(.17,-.365,-.185)],[.028,.04,.030,.04,.028],bart,K); m = schlauch([(-.09,-.408,-.228),(.0,-.425,-.232),(.10,-.402,-.205)],.017,mat('lippe',(.45,.13,.10),.45),K)
+    ba = schnitt(kugel((0,-.005,-.02),(.392,.392,.475),bart,K),lambda c: c.z > -.05 or c.y > .16); schlauch([(-.17,-.365,-.185),(-.08,-.42,-.135),(0,-.42,-.15),(.08,-.42,-.135),(.17,-.365,-.185)],[.028,.04,.030,.04,.028],bart,K); m = schlauch([(-.09,-.408,-.236),(.0,-.425,-.238),(.08,-.410,-.215),(.125,-.392,-.172)],.018,mat('lippe',(.45,.13,.10),.45),K)
     for s in (-1,1): schnitt(kugel((0,.02,.02),(.388,.385,.462),mat('fade',(.10,.05,.035),.9),K),lambda c,s=s: c.x*s < .17 or c.z < .0 or c.y < -.12) if s else 0
     schnitt(kugel((0,.045,.05),(.40,.40,.475),bart,K),lambda c: c.z < .24+.10*(c.y < -.1)); [schlauch([(x,-.30+.02*abs(x)*10,.36),(x*1.02,-.22,.50+.02*sin(i*2.1)),(x,.05,.56),(x*.9,.28,.44)],.055,bart,K) for i,x in enumerate((-.24,-.16,-.08,0,.08,.16,.24))]
     gl = mat('glas_s',(.012,.010,.018),.04)   # Sonnenbrille
@@ -33,6 +33,11 @@ def roller():
 def fahrer(S, lehn=.10, hand=(.27,-.46,1.40)):
     """Sultan steht seitlich entspannt auf dem Roller, eine Hand am Lenker."""
     S.beine[0].rotation_euler[0] = -.30; S.beine[1].rotation_euler[0] = .32; S.w.rotation_euler[0] = lehn
+def verschraenkt(S, q=1, sonst=None):
+    """Arme vor der Brust verschränkt, Kinn oben: Sultans Aura-Haltung."""
+    for a,z,y,x in zip(S.arme,(1.24,1.15),(-.50,-.44),(.24,-.24)): v = ((a.s*.36,0,1.46),(a.s*.62,-.24,1.14),(x,y,z)); a.setze(v if q >= 1 or not sonst else armmix(sonst[0 if a.s < 0 else 1],v,q))
+def flakon(e=None):
+    g = gelenk('Flakon',e); quader((0,0,0),(.15,.09,.20),mat('flakon',(.36,.10,.75),.08),g,.03); quader((0,0,.13),(.07,.06,.07),gold(),g,.01); kugel((0,-.02,.18),(.03,.03,.025),gold(),g); return g
 def handtuch(e=None, ort=(0,0,0)):
     g = gelenk('Handtuch',e,ort); n = 24; st = [farbe('orange'),farbe('weiss'),farbe('tuerkis')]
     for k in range(9): v = [(-.46+.102*(k+i),y,.02*sin(y*9+k)+.012*sin(k*2.0)) for y in [-.62+1.24*q/n for q in range(n+1)] for i in (0,1)]; o = netz(v,[(2*q,2*q+1,2*q+3,2*q+2) for q in range(n)],st[(0,1,2,1)[k%4]],g); o.modifiers.new('d','SOLIDIFY').thickness = .02
