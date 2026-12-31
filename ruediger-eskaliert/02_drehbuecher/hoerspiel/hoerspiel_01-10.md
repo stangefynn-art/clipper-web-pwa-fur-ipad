@@ -16,13 +16,13 @@ Knopf zu. Die Kamera ruckt an sein Gesicht heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er drückt einmal. Die Tonne schießt durch sieben Gärten. Im letzten steht ein Mann am Grill. Zack, er sitzt samt Grill oben auf der Tonne und wendet weiter seine Würstchen. Von vorn trägt er eine Schürze. Von hinten nur eine Unterhose mit Herzchen.
+Er drückt einmal. Die Tonne schießt durch sieben Gärten. Im letzten steht ein Mann am Grill. Von vorn trägt er eine Schürze, von hinten nur eine Unterhose mit Herzchen. Rund um ihn fliegen Zaunlatten. Er wendet ein Würstchen.
 
 > Er schiebt mit Gefühl. Das Gefühl ist Wut.
 
-Innenstadt. Funken, Hüte, fliegende Zeitungen. Ein Blitz. Auf dem Foto: Rüdiger, die Tonne und der Mann mit der Grillzange, der freundlich winkt.
+Innenstadt. Funken, Hüte, fliegende Zeitungen. Ein Blitz. Auf dem Foto sieht man Rüdiger mit der Tonne. Und daneben, am Straßenrand, denselben Mann mit demselben Grill. Er winkt.
 
-> Er wird geblitzt. Zu Fuß. Mit Grill.
+> Er wird geblitzt. Zu Fuß.
 
 Plötzlich Ruhe. Zwei Müllwerker sitzen auf ihrem Wagen, jeder mit einem Brot in der Hand. Der eine kaut. Der andere ist ein Skelett mit Schutzhelm. Hinten rast die Tonne vorbei.
 
@@ -42,7 +42,7 @@ Er klappt eine Haushaltsleiter aus. Sie fährt aus und aus und aus, bis sie im H
 
 > Er holt die kleine Leiter. Die große ist für drinnen.
 
-Ein Flugzeug fliegt vorbei. Der Mann mit dem Grill hängt rückwärts an der Leiter. Am Fenster von Reihe zwölf erscheinen, sehr nah und sehr groß, Herzchen. Eine Hand reicht ein Würstchen herein.
+Ein Fahrgast schaut aus dem Flugzeugfenster. Rüdiger klettert vorbei und nickt. Dahinter, auf der Tragfläche, steht der Mann mit dem Grill. Er dreht sich um. Herzchen, sehr nah und sehr groß.
 
 > Reihe zwölf bekommt Würstchen. Die Aussicht war gratis.
 
@@ -54,7 +54,7 @@ Ein Bergbauer steht vor seiner Almhütte. Vor ihm Brandung, Möwen und Krabbenku
 
 > Tirol vermietet Strandkörbe. Seit vier Sekunden.
 
-Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen. Hinter ihm brutzelt der Grill.
+Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen.
 
 > Rüdiger surft nach Hause. Rechts vor links.
 
@@ -66,7 +66,7 @@ Das Müllauto fährt vor. Auf der Seite steht in großen Buchstaben: Altpapier.
 
 > Heute ist leider Altpapier.
 
-Der Mann mit der Schürze klettert von der Tonne, hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
+Neben ihm steht plötzlich der Mann mit dem Grill. Niemand weiß, wie er das macht. Er hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
 
 > Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
 

@@ -5,10 +5,10 @@ S Er schiebt. Es quietscht. Ein Rad bewegt sich keinen Millimeter. Rüdiger scha
 E Das Rad klemmt. Es sucht Streit.
 S Knopf zu. Die Kamera ruckt an sein Gesicht heran.
 R
-S Er drückt einmal. Die Tonne schießt durch sieben Gärten. Im letzten steht ein Mann am Grill. Zack, seine Wäscheleine verhakt sich. Jetzt rutscht er im Klappstuhl samt Grill hinter Rüdiger her und wendet weiter seine Würstchen. Von vorn trägt er eine Schürze. Von hinten nur eine Unterhose mit Herzchen.
+S Er drückt einmal. Die Tonne schießt durch sieben Gärten. Im letzten steht ein Mann am Grill. Von vorn trägt er eine Schürze, von hinten nur eine Unterhose mit Herzchen. Rund um ihn fliegen Zaunlatten. Er wendet ein Würstchen.
 E Er schiebt mit Gefühl. Das Gefühl ist Wut.
-S Innenstadt. Funken, Hüte, fliegende Zeitungen. Ein Blitz. Auf dem Foto: Rüdiger, die Tonne und der Mann mit der Grillzange, der freundlich winkt.
-E Er wird geblitzt. Zu Fuß. Mit Grill.
+S Innenstadt. Funken, Hüte, fliegende Zeitungen. Ein Blitz. Auf dem Foto sieht man Rüdiger mit der Tonne. Und daneben, am Straßenrand, denselben Mann mit demselben Grill. Er winkt.
+E Er wird geblitzt. Zu Fuß.
 S Plötzlich Ruhe. Zwei Müllwerker sitzen auf ihrem Wagen, jeder mit einem Brot in der Hand. Der eine kaut. Der andere ist ein Skelett mit Schutzhelm. Hinten rast die Tonne vorbei.
 E Die Müllabfuhr macht Pause. Einer lebt noch.
 S Eine Skischanze. Die Tonne schießt hinauf, hebt ab und fliegt über das ganze Tal. Unten hält ein Richter eine schlechte Note hoch und zeigt empört auf Rüdigers Füße.
@@ -18,19 +18,19 @@ E Die Tonne parkt in einer Wolke. Über Bremen regnet es Windeln.
 R
 S Er klappt eine Haushaltsleiter aus. Sie fährt aus und aus und aus, bis sie im Himmel verschwindet.
 E Er holt die kleine Leiter. Die große ist für drinnen.
-S Ein Flugzeug fliegt vorbei. Der Mann mit dem Grill hängt rückwärts an der Leiter. Am Fenster von Reihe zwölf erscheinen, sehr nah und sehr groß, Herzchen. Eine Hand reicht ein Würstchen herein.
+S Ein Fahrgast schaut aus dem Flugzeugfenster. Rüdiger klettert vorbei und nickt. Dahinter, auf der Tragfläche, steht der Mann mit dem Grill. Er dreht sich um. Herzchen, sehr nah und sehr groß.
 E Reihe zwölf bekommt Würstchen. Die Aussicht war gratis.
 S Oben gibt Rüdiger der Tonne einen Schubs mit dem Hausschuh. Sie fällt wie ein Komet und schlägt ins Meer ein. Das ganze Meer springt hoch und fliegt nach Süden.
 E Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich.
 S Ein Bergbauer steht vor seiner Almhütte. Vor ihm Brandung, Möwen und Krabbenkutter. Er dreht das Schild an der Hütte um. Darauf steht jetzt: Strandkorb, zwanzig Euro.
 E Tirol vermietet Strandkörbe. Seit vier Sekunden.
-S Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen. Hinter ihm, im Klappstuhl an der Leine, der Mann mit dem Grill.
+S Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen.
 E Rüdiger surft nach Hause. Rechts vor links.
 S Punkt acht. Das Wasser gurgelt in den Gully. Die Tonne steht an der Straße. Im Vorgarten liegt ein Wal. Ein sehr langes, sehr tiefes Geräusch. Die Blumen welken. Gisela schaut Rüdiger an. Rüdiger zeigt auf den Wal.
 E Acht Uhr. Die Tonne steht. Das war der Wal.
 S Das Müllauto fährt vor. Auf der Seite steht in großen Buchstaben: Altpapier.
 E Heute ist leider Altpapier.
-S Der Mann mit der Schürze steht aus dem Klappstuhl auf, hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
+S Neben ihm steht plötzlich der Mann mit dem Grill. Niemand weiß, wie er das macht. Er hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
 E Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
 R
 # 2|Rüdiger holt Brötchen

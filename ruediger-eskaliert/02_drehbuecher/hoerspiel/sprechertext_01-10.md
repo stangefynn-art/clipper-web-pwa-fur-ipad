@@ -6,12 +6,12 @@ Jeder Block hat höchstens 500 Zeichen. "Das ham wa gleich." fehlt, der Satz ist
 
 Teil 1
 ```
-Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten. Das Rad klemmt. Es sucht Streit. Er schiebt mit Gefühl. Das Gefühl ist Wut. Er wird geblitzt. Zu Fuß. Mit Grill. Die Müllabfuhr macht Pause. Einer lebt noch. Er springt vier Kilometer. Punktabzug wegen Hausschuhen. Die Tonne parkt in einer Wolke. Über Bremen regnet es Windeln. Er holt die kleine Leiter. Die große ist für drinnen. Reihe zwölf bekommt Würstchen. Die Aussicht war gratis.
+Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten. Das Rad klemmt. Es sucht Streit. Er schiebt mit Gefühl. Das Gefühl ist Wut. Er wird geblitzt. Zu Fuß. Die Müllabfuhr macht Pause. Einer lebt noch. Er springt vier Kilometer. Punktabzug wegen Hausschuhen. Die Tonne parkt in einer Wolke. Über Bremen regnet es Windeln. Er holt die kleine Leiter. Die große ist für drinnen. Reihe zwölf bekommt Würstchen. Die Aussicht war gratis. Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich.
 ```
 
 Teil 2
 ```
-Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich. Tirol vermietet Strandkörbe. Seit vier Sekunden. Rüdiger surft nach Hause. Rechts vor links. Acht Uhr. Die Tonne steht. Das war der Wal. Heute ist leider Altpapier. Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
+Tirol vermietet Strandkörbe. Seit vier Sekunden. Rüdiger surft nach Hause. Rechts vor links. Acht Uhr. Die Tonne steht. Das war der Wal. Heute ist leider Altpapier. Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
 ```
 
 ## Folge 2: Rüdiger holt Brötchen

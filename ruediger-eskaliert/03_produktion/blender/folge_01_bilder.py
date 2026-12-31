@@ -59,15 +59,12 @@ def klappstuhl(e=None):
     for x in (-.40,.40): schlauch([(x,-.40,.06),(x,.0,.045),(x,.52,.09)],.022,a,g); schlauch([(x,-.34,.06),(x,-.30,.46),(x,.34,.46),(x,.60,1.35)],.020,a,g); schlauch([(x,.30,.06),(x,.34,.46)],.020,a,g); quader((x,-.02,.74),(.07,.55,.03),farbe('holz'),g,.01); schlauch([(x,-.24,.46),(x,-.24,.73)],.015,a,g)
     for i in range(7): x = -.33+.11*i; quader((x,.0,.455),(.108,.64,.016),st[i%2],g,0); quader((x,.475,.93),(.108,.016,.94),st[i%2],g,0,(-.284,0,0))
     return g
-def anhang(L, dx=-1.25, dy=3.4, winkt=False):
-    """Grillmann im Klappstuhl, hängt an der Wäscheleine hinter dem Lauf L."""
-    a = L.A.location; g = klappstuhl(); g.location = (a.x+dx,a.y+dy,.10); g.rotation_euler = (.10,.10,.16); F = griller(g); F.w.scale = (.92,)*3; F.w.location = (0,.04,.05); sitzen(F,-1.35); G = grill(g,(0,-.74,.62)); [schlauch([(.24*cos(q),-.74+.24*sin(q),.72),(.34*cos(q),-.74+.34*sin(q),.07)],.014,farbe('metall'),g) for q in (.5,2.6,4.7)]
-    F.arme[0].setze(((-.40,0,1.16),(-.62,-.18,.98),(-.40,-.50,1.04))); F.arme[1].setze(((.40,0,1.16),(.66,-.06,1.32),(.60,-.20,1.74)) if winkt else ((.40,0,1.16),(.62,-.22,1.04),(.32,-.62,1.10)))
-    if not winkt: [schlauch([(.32,-.64,1.08),(.12+o,-.84,.98)],.012,farbe('metall'),F.w) for o in (-.03,.03)]
-    F.K.rotation_euler = (.04,0,-.10); P = Vector((a.x-.25,a.y+1.55,.95)); Q = g.location+Vector((.30,-.42,.55)); seil = lambda u: P+(Q-P)*u+Vector((0,0,-.10*sin(pi*u))); schlauch([seil(i/8) for i in range(9)],.014,farbe('weiss'))
-    for u,f,b,h in ((.28,'rot',.22,.30),(.52,'tuerkis',.30,.24),(.76,'gelb',.12,.34)): q = seil(u); quader((q.x,q.y+.10,q.z-h*.42),(.02,b,h),farbe(f),None,.004,(.55,0,0))
-    S_ = staub(16,(.66,.60,.54),9); [(o[0].data.materials.__setitem__(0,dunst('staubwolke',(.80,.72,.62),.55)),setattr(o[0],'location',(g.location.x+o[2]*.5,g.location.y+.6+2.0*o[1],.12+.5*o[1]*o[3]*3)),setattr(o[0],'scale',(o[3]*(.6+1.2*o[1]),)*3)) for o in S_]
-    return F
+def grillplatz(x, y, z=0, dreh=0, winkt=False, blick=0):
+    """Der Grillmann steht einfach schon da und grillt. An jedem Ort."""
+    g = gelenk('Grillplatz',None,(x,y,z)); g.rotation_euler[2] = dreh; F = griller(g); F.w.scale = (.98,)*3; F.w.location = (0,0,.02); G = grill(g,(0,-.78,.62)); [schlauch([(.24*cos(q),-.78+.24*sin(q),.72),(.36*cos(q),-.78+.36*sin(q),.02)],.016,farbe('metall'),g) for q in (.5,2.6,4.7)]
+    F.arme[0].setze(((-.40,0,1.16),(-.62,-.10,.96),(-.46,-.34,.98))); F.arme[1].setze(((.40,0,1.16),(.66,-.06,1.32),(.62,-.20,1.74)) if winkt else ((.40,0,1.16),(.62,-.22,1.04),(.32,-.56,1.14)))
+    if not winkt: [schlauch([(.32,-.60,1.12),(.10+o,-.80,.99)],.012,farbe('metall'),F.w) for o in (-.03,.03)]
+    F.K.rotation_euler = (.05,0,blick); return F
 def fernsicht(rnd, n=40, y0=26, y1=80):
     B = [baum(11),baum(12),baum(17)]
     for i in range(n): c,_ = kopie(B[i%3]); c.location = (rnd.uniform(-34,34),rnd.uniform(y0,y1),-.1); q = rnd.uniform(1.3,2.2); c.scale = (q,)*3
@@ -78,7 +75,7 @@ def gaerten():
     stadt.licht(); rnd = random.Random(4); w = foto('m_wiese','leafy_grass',3.0,(.55,1,.40),.8,1.1,.4); quader((0,40,-.06),(160,130,.1),w,None,0); N = Netze(); X = 1.0
     G = [grasbueschel(70,.15,i,.011,.30) for i in range(3)]; saeen(G,[(rnd.uniform(-6,7),2+30*rnd.random()**1.5,0,rnd.uniform(.7,1.2)) for _ in range(3600)])
     for i,y in enumerate((13.4,18,23,28,34)):
-        latten(-7.5,9.0,y,(X-2.1,X+.85) if i < 1 else (X-.85,X+.85)); [N.q((X+s*.95,y,.50),(.10,.04,.95),'creme',0,s*.45) for s in (-1,1)]
+        latten(-7.5,9.0,y,(X-1.0,X+.85) if i < 1 else (X-.85,X+.85)); [N.q((X+s*.95,y,.50),(.10,.04,.95),'creme',0,s*.45) for s in (-1,1)]
     for i in range(40): a = rnd.uniform(0,6.3); r = rnd.uniform(.9,2.4); N.q((X+r*cos(a)*1.0,12.9+rnd.uniform(-.9,.7),.4+abs(r*sin(a))*1.1),(.10,.035,rnd.uniform(.3,.85)),'creme',rnd.random()*3,rnd.random()*3)
     for s in (-1,1):
         for i,(f,y) in enumerate((('putz0',15),('putz3',24.5),('putz5',34))) if s < 0 else enumerate((('putz2',17),('putz1',27),('putz5',37))): landhaus(s*8.6+.6,y,f,s*pi/2*.92,6.0)
@@ -87,12 +84,13 @@ def gaerten():
     B = fernsicht(rnd,34,42,85)
     for x,y,q in ((-4.0,13,.9),(5.3,12.6,.85),(-4.2,21,1.0),(5.6,23,1.0),(-4.6,30,1.1)): c,_ = kopie(B[int(y)%3]); c.location = (x,y,0); c.scale = (q,)*3
     N.z((-2.1,13.2,.20),1.0,.40,'blau',32); N.z((-2.1,13.2,.41),.92,.02,'glas',32); [N.z((x,19,1.0),.04,2.0,'metall',8) for x in (-3.4,5.0)]; schlauch([(-3.4,19,1.95),(.8,19,1.80),(5,19,1.95)],.010,farbe('weiss')); [N.q((-2.9+.75*i,19,1.55),(.55,.02,.58),('orange','weiss','tuerkis','rot','weiss','gelb')[i%6]) for i in range(11) if i not in (4,5)]
-    N.fertig(); L = Lauf(X); L(.42,lambda t: 13.6-V*t); anhang(L); [setattr(q,'location',(0,300,-50)) for q in G+HE+BL]
+    N.fertig(); L = Lauf(X); L(.42,lambda t: 13.6-V*t); grillplatz(-.75,12.0,0,.25,False,.35); [setattr(q,'location',(0,300,-50)) for q in G+HE+BL]
     for o,_a,_b,f in L.P: o.data.materials[0] = farbe('creme')
     k = Kam(28); k((-1.6,2.6,.95),(.35,11.2,1.65),30,-.04)
 def blitz():
     """Zeile 4: mit Grill durch die Innenstadt."""
-    strasse(); verkehr(); passanten(leute(),GEHER)(.2,9); L = Lauf(.35); L(.42,lambda t: 13.6-V*t); F = anhang(L,winkt=True); k = Kam(28); k((-1.15,2.7,1.15),(-.10,11,2.0),29,.04)
+    strasse(); verkehr(); passanten(leute(),GEHER)(.2,9); L = Lauf(.35); L(.42,lambda t: 13.6-V*t); B = gelenk('Blitzer',None,(-3.05,10.4,0)); B.rotation_euler[2] = .5; zylinder((0,0,.7),.07,1.4,mat('mast',(.05,.055,.07),.4),B); quader((0,0,1.75),(.60,.55,.92),mat('blitzkasten',(.95,.30,.04),.35),B,.07); [kugel((0,-.27,1.75+o),(.15,.06,.15),mat('linse',(.02,.05,.08),.05) if o < 0 else leucht('blitzlicht',(1,.97,.9),30),B) for o in (.20,-.18)]
+    F = grillplatz(-1.75,11.3,0,.35,True,.25); k = Kam(28); k((-1.35,2.7,1.15),(-.45,11,2.0),27,.04)
 def muellwagen():
     """Müllwagen, Heck bei y = 0, Front nach +y."""
     N = Netze(); O_ = mat('wagen_o',(.90,.26,.02),.28); T_ = mat('wagen_t',(.02,.24,.27),.35); g = gelenk('Wagen'); quader((0,3.2,2.05),(2.3,4.6,2.5),T_,g,.10); quader((0,6.6,1.75),(2.25,1.7,2.3),O_,g,.18); quader((0,.55,1.95),(2.3,1.0,2.3),O_,g,.10); quader((0,.10,1.85),(1.75,.30,1.35),mat('schlund',(.015,.015,.018),.8),g,.05)
@@ -122,7 +120,7 @@ def pause():
     for i in range(8): a = i*pi/4; schlauch([c,c+Vector((.30*cos(a),0,.30*sin(a)))],.0035,fa)
     for r_ in (.08,.15,.22,.28): schlauch([c+Vector((r_*cos(i*pi/4),0,r_*sin(i*pi/4))) for i in range(9)],.0028,fa)
     kugel(c+Vector((.05,-.02,-.03)),.028,mat('dunkel',DUNKEL,.15)); quader((.82,7.68,.75),(.30,.24,.18),mat('dose',(.05,.30,.40),.3),None,.03); zylinder((.80,7.45,.80),.07,.26,mat('thermos',(.70,.08,.05),.25),None,(0,0,0),.02)
-    L = Lauf(-1.95); L(.42,lambda t: 20-V*t); F = anhang(L,.95,3.2,True); taube((-.35,6.6,.0),.5); k = Kam(30); k((.10,2.6,1.35),(.42,8,1.95),30,.02)
+    L = Lauf(-1.95); L(.42,lambda t: 20-V*t); taube((-.35,6.6,.0),.5); k = Kam(30); k((.10,2.6,1.35),(.42,8,1.95),30,.02)
 def hoch(x, y, p):
     """Höhe aus wenigen Sinuswellen, p = Startwert."""
     return sum(sin(x*f*c+y*f*d+p*k)*a for k,(f,a,c,d) in enumerate(((.045,1,.8,.6),(.08,.55,-.5,.85),(.15,.28,.95,-.3),(.31,.13,.2,1),(.62,.06,-.8,.6)),1))
@@ -160,33 +158,34 @@ def schanze():
     N.q((9,89,29.5),(5,4,5),'rot'); N.q((9,86.9,30.2),(4.4,.2,1.6),'glas'); N.fertig()
     D = [statist((.10,.24,.42),(.30,.16,.08),dick=1.05), statist((.70,.16,.08),(.10,.05,.03),haarform='bob'), statist((.14,.36,.20),(.55,.52,.50),haarform='kurz',dick=1.15)]
     for i,(F,t) in enumerate(zip(D,('9,5','9,5','2,0'))):
-        F.ort(-1.35+1.30*i,7.0,0,0); F.K.rotation_euler = (-.38,0,.22-.10*i); tafel(F,t,(.0,-.56,1.98 if i < 2 else 1.62)); F.K.location.z += 0
-        F.arme[0].setze(((-.38,0,1.16),(-.55,-.30,1.15),(-.20,-.55,1.35 if i < 2 else 1.10))); F.arme[1].setze(((.38,0,1.16),(.55,-.30,1.15),(.20,-.55,1.35)) if i < 2 else ((.38,0,1.16),(.62,.05,1.45),(.74,.15,1.86)))
-    quader((-.05,6.35,.50),(4.3,.10,1.0),farbe('orange'),None,.03); quader((-.05,6.55,1.02),(4.5,.65,.07),farbe('weiss'),None,.02); schrift('RICHTER',(-.05,6.29,.36),.36,farbe('creme'))
+        F.ort(-1.35+1.30*i,7.0,0,0); F.K.rotation_euler = (-.38,0,.22-.10*i); tafel(F,t,(.0,-.56,1.98) if i < 2 else (-.62,-.56,1.98)); F.K.location.z += 0
+        F.arme[0].setze(((-.38,0,1.16),(-.55,-.30,1.15),(-.20 if i < 2 else -.60,-.55,1.35))); F.arme[1].setze(((.38,0,1.16),(.55,-.30,1.15),(.20,-.55,1.35)) if i < 2 else ((.38,0,1.16),(.62,.05,1.45),(.74,.15,1.86)))
+    quader((-.05,6.35,.50),(4.3,.10,1.0),farbe('orange'),None,.03); quader((-.05,6.55,1.02),(4.5,.65,.07),farbe('weiss'),None,.02); schrift('RICHTER',(-.05,6.29,.36),.36,mat('dunkel',DUNKEL,.15))
     for F in D: [setattr(c,'location',(c.location.x,c.location.y,c.location.z+.42)) for c in F.w.children if c.name.startswith('Tafel')]
-    R = ruediger(2,.8); R.knie_an(); E_ = gelenk('Flug',None,(1.55,12.4,7.0)); E_.rotation_euler = (.10,.10,-.28); R.w.parent = E_; R.renn(.36,3.1,1.02); R.w.location = (0,0,0); R.K.rotation_euler = (-.72,0,0); R.strähne.rotation_euler = (.8,0,0); T = tonne(); T.parent = E_; T.location = (0,-1.75,.15); T.rotation_euler = (-1.0,0,0); [a.setze(((a.s*.40,0,1.24),(a.s*.56,-.18,1.52),(a.s*.26,-.22,1.92))) for a in R.arme]
-    class _L: A = gelenk('X',None,(1.9,13.0,6.4))
-    F = anhang(_L,-3.0,3.0,True); bpy.context.view_layer.update(); hebe = [o for o in bpy.context.scene.objects if o.name.startswith('Stuhl')]; [setattr(o,'location',(o.location.x,o.location.y,6.6)) for o in hebe]; kamera_ = Kam(26); kamera_((-.95,.6,1.35),(.25,8.0,4.05),25,.03)
+    R = ruediger(2,.8); R.knie_an(); E_ = gelenk('Flug',None,(.55,10.4,5.2)); E_.rotation_euler = (.10,.10,-.28); R.w.parent = E_; R.renn(.36,3.1,1.02); R.w.location = (0,0,0); R.K.rotation_euler = (-.72,0,0); R.strähne.rotation_euler = (.8,0,0); T = tonne(); T.parent = E_; T.location = (0,-1.75,.15); T.rotation_euler = (-1.0,0,0); [a.setze(((a.s*.40,0,1.24),(a.s*.56,-.18,1.52),(a.s*.26,-.22,1.92))) for a in R.arme]
+    kamera_ = Kam(26); kamera_((-.95,.6,1.35),(.25,8.0,3.95),25,.03)
 def ballen(ort, s, seed=0, dicht=26):
     """Haufenwolke: fester Kern, weicher Rand."""
-    rnd = random.Random(seed); g = gelenk('Wolke',None,ort); g.scale = (s,)*3; k = mat('wolkenkern',(.93,.94,.97),1); d = dunst('wolkenrand',(.95,.96,1.0),.85)
+    rnd = random.Random(seed); g = gelenk('Wolke',None,ort); g.scale = (s,)*3; k = mat('wolkenkern',(.93,.94,.97),1); d = dunst('wolkenrand',(.95,.96,1.0),.85); p_ = principled(k); p_.inputs['Emission Color'].default_value = (.62,.72,.95,1); p_.inputs['Emission Strength'].default_value = .35
     for i in range(dicht): a = rnd.uniform(0,6.3); q = rnd.random()**.6; x,y = 2.0*q*cos(a),1.0*q*sin(a); r_ = (.95-.45*q)*rnd.uniform(.8,1.1); z = .45*(1-q)+rnd.uniform(-.1,.35); kugel((x,y,z),r_*.86,k,g); kugel((x,y,z),r_*1.10,d,g)
     return g
 def windel(ort, rot, s=1):
-    g = gelenk('Windel',None,ort); g.rotation_euler = rot; g.scale = (s,)*3; w = mat('windel',(.93,.93,.95),.8); b = mat('windelb',(.25,.60,.85),.5); o = schnitt(kugel((0,0,0),(.30,.22,.26),w,g),lambda c: c.z > .22 or (abs(c.x) > .45 and c.z < -.1)); q = o.modifiers.new('d','SOLIDIFY'); q.thickness = .14; ring((0,0,.055),1,.05,w,g,(0,0,0),(.29,.215,.8)); [quader((x_*.17,-.205,.03),(.13,.03,.06),b,g,.01,(0,0,-x_*.35)) for x_ in (-1,1)]; kugel((0,-.02,-.02),(.20,.14,.10),mat('inhalt',(.23,.10,.025),.35),g); return g
+    g = gelenk('Windel',None,ort); g.rotation_euler = rot; g.scale = (s,)*3; w = mat('windel',(.93,.93,.95),.8); b = mat('windelb',(.12,.42,.80),.5); o = schnitt(kugel((0,0,0),(.32,.23,.27),w,g),lambda c: c.z > .45); q = o.modifiers.new('d','SOLIDIFY'); q.thickness = .10
+    ring((0,0,.115),1,.09,b,g,(0,0,0),(.288,.208,.30)); [quader((x*.19,-.198,.04),(.13,.03,.075),b,g,.01,(0,0,-x*.45)) for x in (-1,1)]; [ring((x*.235,0,-.10),.105,.022,b,g,(0,pi/2-x*.75,0)) for x in (-1,1)]; [kugel((x*.232,0,-.10),(.045,.095,.10),mat('beinloch',(.10,.09,.10),.9),g) for x in (-1,1)]
+    if hash((round(ort[0],2),round(ort[2],2)))%3: kugel((0,.02,-.155),(.11,.10,.125),mat('fleck',(.27,.12,.025),.7),g)
+    return g
 def wolke():
     """Zeile 7: Die Tonne parkt in einer Wolke, über Bremen regnet es Windeln."""
     strasse(); verkehr(); passanten(leute(),GEHER)(.2,60); rnd = random.Random(5); g = ballen((.3,6,27.5),1.35,3); T = tonne(); T.location = (.55,5.0,30.4); T.rotation_euler = (pi-.42,.25,.35); T.scale = (1.25,)*3
     for o in T.children:
         if abs(o.location.z-1.17) < .01: o.location = (0,-.62,1.32); o.rotation_euler = (1.35,0,0)
     ballen((-6.5,20,24),1.3,8); ballen((7.5,26,26),1.5,11)
-    for i in range(46): z = 28.8-20*rnd.random()**1.3; r_ = .5+.06*(29-z); windel((.35+rnd.gauss(0,1)*r_,3.9+rnd.gauss(0,.8)*r_,z),(rnd.uniform(0,6),rnd.uniform(0,6),rnd.uniform(0,6)),1.0)
-    k = Kam(28); k((-1.1,-3.8,32.6),(.35,6.2,26.4),27,.04)
+    for i in range(24): z = 28.0-19*rnd.random()**1.2; r_ = .5+.06*(29-z); windel((.35+rnd.gauss(0,1)*r_,3.9+rnd.gauss(0,.8)*r_,z),(rnd.uniform(0,6),rnd.uniform(0,6),rnd.uniform(0,6)),1.7)
+    windel((-1.35,-.55,29.35),(.30,.25,-.25),1.5); windel((1.55,.6,28.1),(-.35,-.5,.45),1.6); k = Kam(28); k((-.9,-3.6,32.2),(.30,6.2,26.6),27,.04)
 def leiterbild():
     """Zeile 8: die kleine Leiter."""
     strasse(); verkehr((3,4)); passanten(leute(),GEHER)(.2,9); L = leiter(200); L.location = (.45,9.2,0); L.rotation_euler = (.0,0,0); bpy.data.materials['leiter'].node_tree.nodes; ballen((.6,10.2,31),2.3,3); T = tonne((.9,8.3,33.0)); T.scale = (1.6,)*3; T.rotation_euler = (pi-.5,.3,.2)
     R = ruediger(3,.4); R.knie_an(); R.ort(.45,8.62,2.05,pi); R.arme[0].setze(((-.40,0,1.24),(-.58,-.22,1.40),(-.28,-.50,1.75))); R.arme[1].setze(((.40,0,1.24),(.60,-.24,1.18),(.28,-.50,1.38))); R.K.rotation_euler = (.10,0,-1.15)
-    class _L: A = gelenk('X',None,(0,0,0))
-    F = anhang(_L,-1.35,8.6,False); F.K.rotation_euler = (-.45,0,.55); zylinder((1.75,8.8,.45),.03,.9,farbe('metall')); k = Kam(24); k((-.35,2.9,.75),(.35,9.0,5.1),21,.02)
+    k = Kam(24); k((-.35,2.9,.75),(.35,9.0,5.1),21,.02)
 umgebung.M = {f.__name__: f for f in (start,rad,gaerten,blitz,pause,schanze,wolke,leiterbild)}
 if __name__ == '__main__': umgebung.los()
