@@ -1,0 +1,163 @@
+# 6|Rüdiger nimmt ein Paket an
+S Eine Minute vor drei. Es klingelt. Rüdiger trabt durch den Flur zur Haustür.
+E Rüdiger nimmt ein Paket an. Eins. Eine Minute.
+S Er reißt die Tür auf. Niemand da. Am Türrahmen klebt eine Karte: Wir haben Sie leider nicht angetroffen. Hinten biegt der Lieferwagen um die Ecke.
+E Der Bote ist schon weg. Er hatte es eilig, nicht zu warten.
+S Knopf zu. Die Kamera ruckt heran.
+R
+S Rüdiger trabt hinter dem Lieferwagen her, holt ihn ein und steigt bei voller Fahrt hinten ein. Die Türen fallen zu.
+E Er läuft dem Paket hinterher. Er holt es ein.
+S Ein riesiges Paketzentrum. Der Wagen kippt alles aufs Förderband, auch Rüdiger. Er liegt zwischen Kartons und fährt durch einen Scanner. Es piept.
+E Im Paketzentrum fällt er kaum auf. Er gilt als sperrig.
+S Eine Maschine faltet einen Karton um ihn herum und klebt ihn zu. Nur der Kopf schaut heraus. Aufkleber: Zerbrechlich.
+E Man packt ihn ein. Jemand schreibt zerbrechlich drauf. Zum ersten Mal.
+S Beim Zoll. Ein Beamter schaut Rüdiger lange an, schaut ins Formular und stempelt ihm auf die Stirn.
+E Der Zoll fragt nach dem Inhalt. Rüdiger, sechsundfünfzig, gebraucht.
+S Der Karton steht auf einem schaukelnden Frachter. Rüdigers Gesicht ist grün.
+E Er wird verschifft. Der Status ist grün.
+S Ein Frachtflugzeug über seiner eigenen Stadt. Hinter Rüdiger stehen zehntausend Pakete. Das Licht springt auf Rot, die Klappe geht auf.
+E Letzte Etappe. Der Luftweg.
+R
+S Der ganze Himmel ist voller Pakete an kleinen bunten Fallschirmen. Mittendrin schwebt Rüdiger in seinem Karton, die Arme verschränkt.
+E Zehntausend Pakete kommen pünktlich. Gleichzeitig.
+S Eine Frau öffnet ihre Haustür. Hinter ihr verschwindet das Haus langsam unter Kartons. Sie unterschreibt.
+E Eine Frau hatte nur Socken bestellt. Einzeln.
+S Punkt drei. Rüdiger landet samt Karton genau vor seiner eigenen Haustür. Er streckt einen Arm heraus und klingelt.
+E Fünfzehn Uhr. Rüdiger wird zugestellt.
+S Gisela öffnet, schaut kurz und klebt eine Karte an den Karton: Annahme verweigert.
+E Gisela verweigert leider die Annahme.
+S Neben dem Karton steht ein Fahrrad mit plattem Reifen. Daran hängt ein Zettel.
+E Rüdiger muss ein Fahrrad aufpumpen. Das Wetter zittert.
+R
+# 7|Rüdiger pumpt ein Fahrrad auf
+S Eine Minute vor zehn. Die Garageneinfahrt. Ein altes Fahrrad mit plattem Vorderreifen, daneben eine kleine Handpumpe.
+E Rüdiger pumpt ein Fahrrad auf. Vorne. Eine Minute.
+S Er pumpt dreimal, drückt mit dem Finger auf den Reifen und schüttelt kaum merklich den Kopf.
+E Der Reifen ist noch etwas weich.
+S Knopf zu. Die Kamera ruckt heran.
+R
+S Er pumpt so schnell, dass man die Arme nicht mehr sieht. Der Reifen wächst, erst zur Traktorgröße, dann höher als das Haus. Oben am Giebel hängt das kleine Fahrrad.
+E Jetzt geht es. Das Fahrrad steht im ersten Stock.
+S Rüdiger drückt wieder mit dem Finger. Dieselbe Bewegung, dasselbe Gesicht.
+E Noch etwas weich.
+S Der riesige Reifen hebt ab wie ein Ballon. Rüdiger hängt unten an der Pumpe und pumpt weiter.
+E Der Reifen verlässt das Grundstück. Rüdiger begleitet ihn.
+S Ein Fensterputzer am Hochhaus. Er sieht den Reifen kommen, schiebt seine Gondel ein Stück zur Seite, lässt ihn vorbei und putzt weiter.
+E Ein Fensterputzer macht Platz. Rechts vor links.
+S Der Reifen bleibt zwischen zwei Hochhäusern stecken. Die Fassaden biegen sich nach außen, Scheiben quietschen.
+E Er klemmt zwischen zwei Banken. Beide geben nach.
+S In einem Büro wird es dunkel. Die Angestellten schauen auf, lächeln und schieben die Sonnenblenden hoch.
+E Ein Büro hat endlich Schatten.
+S Rüdiger steht oben auf dem Reifen, hoch über der Stadt. Er streckt langsam den Finger aus. Es quietscht.
+E Er prüft noch einmal nach. Gut. Fast.
+R
+S Ein letzter Pumpstoß. Stille. Dann ein Knall, und ein Ring aus Luft fegt über das ganze Land. Wolken, Hüte und Regenschirme sind weg.
+E Es macht kurz Wind. Bis Portugal.
+S Ein Fernsehstudio. Die Moderatorin steht mit nach hinten gewehten Haaren vor einer völlig leeren Wetterkarte.
+E Das Wetter fällt heute aus.
+S Punkt zehn. Das Fahrrad steht wieder in der Einfahrt, der Reifen ist genau richtig. Ein Mann kommt durchs Gartentor.
+E Zehn Uhr. Der Käufer ist da.
+S Der Mann beugt sich vor, schraubt die Klingel ab, macht einmal Ding und geht.
+E Er wollte leider nur die Klingel.
+S Von der Lenkstange baumelt ein Zettel. Besuch, Kaffee, drei Minuten.
+E Rüdiger muss Kaffee kochen. Die Kühe zittern.
+R
+# 8|Rüdiger kocht Kaffee
+S Drei Minuten vor drei. Die Küche. Eine alte Kaffeemaschine, eine leere Kanne. Rüdiger steht davor und wartet.
+E Rüdiger kocht Kaffee. Eine Kanne. Drei Minuten.
+S Oben hängt ein einzelner Tropfen. Er wird größer. Er zittert. Er fällt nicht.
+E Der erste Tropfen überlegt noch.
+S Knopf zu. Die Kamera ruckt heran.
+R
+S Rüdiger steckt den Gartenschlauch oben in die Maschine und dreht auf. Unten schießt Kaffee heraus, durch die Küche, zum Fenster hinaus und die Straße hinunter.
+E Er nimmt den Gartenschlauch. Jetzt fließt es.
+S Die braune Flut läuft ins Freibad und füllt das Becken bis zum Rand. Dampf steigt auf. Ein Schwimmer hält an und probiert.
+E Das Freibad hat jetzt Kaffee. Bahn drei ohne Zucker.
+S Der Bademeister pfeift. Ein Mann mit Milchtüte am Beckenrand steckt sie schuldbewusst wieder ein. Am Zaun hängt ein Schild: Keine Milch.
+E Der Bademeister ist streng. Milch nur für Schwimmer.
+S Die Feuerwehr fährt vor, klappt die Drehleiter aus und rührt mit einem riesigen Löffel um.
+E Die Feuerwehr rührt um. Im Einsatz.
+S Neben dem Freibad liegt eine Weide. Eine Kuh hebt den Kopf aus einer braunen Pfütze. Ihre Pupillen werden winzig. Dann joggt sie los, mit Stirnband.
+E Eine Kuh hat probiert. Sie joggt jetzt.
+S Rüdiger nimmt einen Schluck aus dem Becken und verzieht keine Miene. Dann schaut er langsam hinüber zur Staumauer in den Bergen.
+E Er schmeckt etwas dünn.
+R
+S Rüdiger spannt ein gewaltiges Filterpapier vor die Staumauer, Lastwagen kippen Kaffeepulver hinein, und die Schleusen öffnen sich. Ein brauner Wasserfall donnert ins Tal.
+E Er brüht den Stausee auf. Von Hand gefiltert.
+S Aus jedem Wasserhahn im Land kommt Kaffee. Menschen, Omas und Hunde traben durch die Straßen, alle im selben Laufstil wie Rüdiger.
+E Das Land ist wach. Bis Donnerstag.
+S Im Zoo. Ein leerer Ast. An einem Nagel hängt ein kleiner Zettel, darauf steht: Ich kündige. Das Faultier.
+E Im Zoo hat das Faultier gekündigt.
+S Punkt drei. Am Kaffeetisch sitzt der Besuch. Rüdiger stellt eine einzige kleine Tasse vor ihn hin.
+E Fünfzehn Uhr. Der Kaffee ist fertig.
+S Der Besuch lächelt höflich, greift in die Tasche und holt einen Teebeutel heraus.
+E Der Besuch trinkt leider Tee.
+S Vom Tassenrand löst sich ein nasser Zettel. Bild aufhängen, aber gerade.
+E Rüdiger muss ein Bild aufhängen. Italien zittert.
+R
+# 9|Rüdiger hängt ein Bild auf
+S Fünf Minuten vor zwölf. Das Wohnzimmer. Rüdiger hält ein kleines Bild an die Wand, im Mund einen Nagel, in der Hand einen Hammer.
+E Rüdiger hängt ein Bild auf. Gerade. Fünf Minuten.
+S Das Bild hängt. Er legt die Wasserwaage an. Die Luftblase sitzt ein winziges Stück daneben.
+E Es hängt schief. Einen Millimeter.
+S Knopf zu. Die Kamera ruckt heran.
+R
+S Er schlägt einmal auf den Nagel. Die ganze Wand kippt um und landet im Nachbarhaus, mitten im Badezimmer.
+E Das Bild ist gerade. Die Wand war das Problem.
+S Dort sitzt der Nachbar mit Badehaube in der Wanne. Er schaut auf die umgekippte Wand, schaut Rüdiger an und schrubbt sich weiter den Rücken.
+E Der Nachbar badet weiter. Man kennt sich.
+S Rüdiger stellt die Wand wieder auf, legt die Wasserwaage an und dreht am Wagenheber. Das ganze Haus hebt sich auf einer Seite.
+E Er richtet das Haus aus. Jetzt ist die Straße schief.
+S Draußen rollen alle geparkten Autos langsam und ordentlich seitlich aus dem Bild.
+E Die Parkplatzsuche hat sich erledigt.
+S Ein riesiger Kran hebt das ganze Stadtviertel an. Rüdiger schiebt einen Bierdeckel darunter.
+E Er unterlegt die Stadt. Mit einem Bierdeckel.
+S Ein Restaurant. Ein Kellner trägt einen Teller Suppe, der bis zum Rand gefüllt ist. Kein Tropfen geht daneben. Er hat Tränen in den Augen.
+E Ein Kellner serviert Suppe. Zum ersten Mal vollständig.
+S Rüdiger steht auf dem Kran und schaut durch die Wasserwaage in die Ferne. Weit hinter den Bergen steht ein Turm. Er ist schief.
+E Alles ist gerade. Bis auf einen.
+R
+S Er schlägt einmal mit dem Hammer gegen den Fuß des Turms. Der Turm knarrt und steht kerzengerade. Davor stehen Touristen und halten für ihr Foto die Hände ins Leere.
+E Der Turm steht. Die Touristen kippen um.
+S Ein Andenkenladen. Der Verkäufer sitzt seufzend vor hundert kleinen schiefen Türmen und biegt einen nach dem anderen gerade.
+E Im Andenkenladen beginnt die Nachtschicht.
+S Punkt zwölf. Wieder das Wohnzimmer. Rüdiger legt die Wasserwaage an. Die Blase sitzt genau in der Mitte.
+E Zwölf Uhr. Das Bild hängt gerade.
+S Er tritt einen Schritt zurück. Auf dem Bild ist eine Kuh. Ihre Beine zeigen zur Decke. Rüdiger legt langsam den Kopf schief.
+E Es hängt leider falsch herum.
+S Hinter dem Bild fällt ein Zettel hervor. Fenster putzen, ein Fleck.
+E Rüdiger muss ein Fenster putzen. Der Nebel zittert.
+R
+# 10|Rüdiger putzt ein Fenster
+S Zehn Minuten vor zwei. Das Wohnzimmerfenster, draußen ist es neblig. Auf der Scheibe sitzt ein einziger kleiner Fleck.
+E Rüdiger putzt ein Fenster. Ein Fleck. Zehn Minuten.
+S Er haucht, wischt und tritt zurück. Der Fleck ist noch da.
+E Er wischt. Der Fleck bleibt sachlich.
+S Knopf zu. Die Kamera ruckt heran.
+R
+S Er holt einen Hochdruckreiniger, groß wie ein Feuerwehrauto. Der Strahl trifft die Scheibe, und das ganze Haus rutscht rückwärts die Straße hinunter.
+E Er nimmt den Hochdruckreiniger. Das Haus gibt nach.
+S Das Haus bleibt vor einem anderen Garten stehen. Rüdiger schaut auf die Scheibe. Der Fleck ist noch da.
+E Das Haus ist umgezogen. Der Fleck auch.
+S Er lädt das ganze Haus auf einen Tieflader und fährt damit durch die Waschanlage. Bürsten schrubben die Dachziegel.
+E Waschanlage. Einmal Haus mit Unterboden.
+S Im Wohnzimmer sitzt Gisela im Sessel und liest Zeitung. Vor allen Fenstern wirbelt Schaum. Sie blättert um.
+E Gisela sitzt noch drin. Sie liest den Wetterbericht.
+S Der Fleck ist noch da. Rüdiger hängt mit einem riesigen Abzieher unter einem Hubschrauber und zieht ein Hochhaus von oben bis unten sauber.
+E Er putzt das Hochhaus gleich mit. Man weiß ja nie.
+S In der obersten Etage fällt plötzlich Sonne ins Zimmer. Ein Chef blinzelt. Neben ihm sitzt ein Mitarbeiter, den er noch nie gesehen hat.
+E Ein Chef sieht zum ersten Mal sein Büro. Es sind Leute drin.
+S Rüdiger dreht den Kopf nach links. Der Fleck wandert mit. Er schaut nach oben. Der Fleck ist jetzt mitten im Nebel.
+E Der Fleck ist jetzt am Himmel.
+R
+S Mit dem Abzieher zieht er vom Hubschrauber aus breite, saubere Streifen durch die Nebeldecke. Dahinter kommen Meer, Strand und ein fremdes Land zum Vorschein.
+E Er wischt den Nebel weg. Dahinter war Dänemark.
+S Der Leuchtturmwärter schaut in die klare Sonne, macht die Lampe aus, schließt die Tür ab und geht mit einem Badetuch zum Strand.
+E Der Leuchtturm hat Feierabend.
+S Punkt zwei. Die Sonne scheint durch das Fenster. Die Scheibe ist so sauber, dass eine Taube dagegenfliegt und sich entschuldigt.
+E Vierzehn Uhr. Die Scheibe ist sauber.
+S Gisela kommt, nimmt Rüdiger die Brille von der Nase, wischt einmal darüber und setzt sie ihm wieder auf.
+E Der Fleck war leider auf seiner Brille.
+S An der Wäscheleine hängt eine einzelne Socke. Daran steckt ein Zettel.
+E Rüdiger muss eine Socke suchen. Der Waschsalon zittert.
+R
