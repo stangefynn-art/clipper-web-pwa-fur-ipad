@@ -46,10 +46,10 @@ t1 = s('alt',1); g('alt',0,'389712',-20,0,1.0,ab=.15); g('alt',.60,'393663',-17,
 g('ende',0,'402238',-14,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',.30,'426256',-24,.5,.4); t1 = s('ende',1); rollt('ende',max(0,t1-.1),min(D['ende'],t1+1.9),-25); ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
 V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -16.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.42*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
 if sys.argv[4] != '-':   # Musik: kräftiger Teil vorweg, dann Aufbau, Drop genau auf den ersten Schubs, danach Schleife ohne Loch
-    x = pegel(lade(sys.argv[4]), -18.5); dr = A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
+    x = pegel(lade(sys.argv[4]), -20); dr = A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
     def dran(o, n): o = o.copy(); n = n.copy(); o[-f:] *= np.linspace(1,0,f); o[-f:] += n[:f]*np.linspace(0,1,f); return np.concatenate([o, n[f:]])
     auf = 3.7; m = dran(teil(24,24+dr-auf+.35), teil(7.45-auf,55)); 
     while len(m) < N: m = dran(m, teil(7.45,55))
-    m = m[:N]; k = int(2*R); c_ = np.concatenate([[0],np.cumsum(np.pad(m**2,(k//2,k-k//2-1),mode='edge'))]); r_ = np.sqrt((c_[k:]-c_[:-k])/k+1e-9); gz = np.clip((10**(-18.5/20)/r_)**.75, .6, 3); a_, b_ = int((dr-auf)*R), int(dr*R); gz[a_:b_] = np.minimum(gz[a_:b_], 1.2)
+    m = m[:N]; k = int(2*R); c_ = np.concatenate([[0],np.cumsum(np.pad(m**2,(k//2,k-k//2-1),mode='edge'))]); r_ = np.sqrt((c_[k:]-c_[:-k])/k+1e-9); gz = np.clip((10**(-20/20)/r_)**.75, .6, 3); a_, b_ = int((dr-auf)*R), int(dr*R); gz[a_:b_] = np.minimum(gz[a_:b_], 1.2)
     O += (rand_(m*gz, .05, .3)*(1-.38*np.clip(h/h.max()*6, 0, 1)))[:,None]
 sf.write(sys.argv[5], np.tanh(O*1.1)*.9, R); print('dauer', round(N/R,2), 'Clips', ' '.join(sorted(QUELLEN)))
