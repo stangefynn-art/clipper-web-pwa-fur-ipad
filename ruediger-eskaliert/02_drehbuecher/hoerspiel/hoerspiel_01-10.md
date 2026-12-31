@@ -4,131 +4,131 @@ Normal = was man sieht, eingerückt = Erzähler im Video, fett = Rüdiger.
 
 ## Folge 1: Rüdiger bringt den Müll raus
 
-Zwei Minuten vor acht. Ein ruhiger Vorgarten, Vögel zwitschern. Rüdiger steht in Strickjacke und Hausschuhen neben der Mülltonne. Am Deckel klebt ein Zettel: Tonne an die Straße, acht Uhr.
+Zwei Minuten vor acht. Ein ruhiger Vorgarten. Rüdiger steht in Strickjacke und Hausschuhen neben der Mülltonne. Am Deckel klebt ein Zettel: Tonne an die Straße, acht Uhr.
 
 > Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten.
 
-Er schiebt. Es quietscht. Ein Rad bewegt sich keinen Millimeter.
+Er schiebt. Es quietscht. Ein Rad bewegt sich keinen Millimeter. Rüdiger schaut das Rad lange an.
 
-> Das Rad klemmt.
+> Das Rad klemmt. Es weiß nicht, bei wem.
 
-Rüdiger schließt langsam den obersten Knopf seiner Strickjacke. Die Kamera ruckt an sein Gesicht heran.
+Knopf zu. Die Kamera ruckt an sein Gesicht heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er drückt einmal kräftig. Die Tonne schießt los und reißt ihn mit, durch vier Gartenzäune hintereinander.
+Er drückt einmal. Die Tonne schießt durch sieben Gärten. Zäune, Wäscheleine, Planschbecken. Im letzten Garten steht ein Mann mit Schürze am Grill. Zack, er sitzt samt Grill oben auf der Tonne und wendet weiter seine Würstchen.
 
 > Er schiebt mit Gefühl. Das Gefühl ist Wut.
 
-Mitten durch die Innenstadt, Funken unter den Rollen, im Café fliegen Hüte und Zeitungen. Ein Blitz. Auf dem Foto: Rüdiger, siebenundvierzig statt dreißig.
+Innenstadt. Funken, Hüte, fliegende Zeitungen. Ein Blitz. Auf dem Foto: Rüdiger, die Tonne und der Mann mit der Grillzange, der freundlich winkt.
 
-> Er wird geblitzt. Zu Fuß.
+> Er wird geblitzt. Zu Fuß. Mit Grill.
 
-Plötzlich Ruhe. Zwei Müllwerker sitzen auf dem Trittbrett ihres Wagens und essen Brot. Hinter ihnen rast eine Mülltonne vorbei. Keiner dreht sich um.
+Plötzlich Ruhe. Zwei Müllwerker sitzen auf ihrem Wagen und essen Brot. Zwischen ihnen hängt ein Spinnennetz. Hinten rast die Tonne vorbei.
 
 > Die Müllabfuhr macht Pause. Seit zweitausendneun.
 
-Die Tonne rast den Berg hinauf, über eine Skischanze und hebt ab. Unten halten drei Richter ihre Tafeln hoch.
+Eine Skischanze. Die Tonne schießt hinauf, hebt ab und fliegt über das ganze Tal. Unten hält ein Richter eine schlechte Note hoch und zeigt empört auf Rüdigers Füße.
 
-> Zwei Richter geben neun Komma fünf. Der dritte ist sein Nachbar.
+> Er springt vier Kilometer. Punktabzug wegen Hausschuhen.
 
-Hoch oben steckt die Tonne in einer dicken weißen Wolke und wackelt. Rüdiger steht unten und schaut hinauf.
+Die Tonne bleibt kopfüber in einer Wolke stecken. Der Deckel geht auf. Über einer Fußgängerzone regnet es Bananenschalen. Die Leute spannen Schirme auf.
 
-> Die Tonne parkt in einer Wolke. Ohne Parkschein.
+> Die Tonne parkt in einer Wolke. Über Bremen regnet es Bananen.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er klappt eine Haushaltsleiter aus. Sie fährt weiter und weiter aus, bis sie im Himmel verschwindet.
+Er klappt eine Haushaltsleiter aus. Sie fährt aus und aus und aus, bis sie im Himmel verschwindet.
 
-> Er holt die kleine Leiter.
+> Er holt die kleine Leiter. Die große ist für drinnen.
 
-Im Flugzeug sieht ein Fahrgast aus dem Fenster. Draußen klettert Rüdiger vorbei und nickt ihm höflich zu.
+Ein Flugzeug fliegt vorbei. Der Mann mit dem Grill hängt an der Leiter und reicht ein Würstchen durchs Fenster. Der Fahrgast sucht Kleingeld.
 
-> Reihe zwölf hat für die Aussicht extra bezahlt.
+> Reihe zwölf bestellt Würstchen. Mit Senf.
 
-Oben gibt Rüdiger der Tonne einen kleinen Schubs mit dem Hausschuh. Sie fällt wie ein Komet und schlägt ins Meer ein. Das Wasser springt zur Seite.
+Oben gibt Rüdiger der Tonne einen Schubs mit dem Hausschuh. Sie fällt wie ein Komet und schlägt ins Meer ein. Das ganze Meer springt hoch und fliegt nach Süden.
 
-> Ein sanfter Tritt. Die Nordsee ist jetzt woanders.
+> Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich.
 
-Ein Angler sitzt auf seinem Hocker, um ihn herum nur noch trockener Sand. Er lässt die Angel im Eimer hängen.
+Ein Bergbauer steht vor seiner Almhütte. Vor ihm Brandung, Möwen und Krabbenkutter. Er dreht das Schild an der Hütte um. Darauf steht jetzt: Strandkorb, zwanzig Euro.
 
-> Der Angler bleibt sitzen. Er hat Urlaub.
+> Tirol vermietet Strandkörbe. Seit vier Sekunden.
 
-Die Nordsee kommt als haushohe Welle zurück. Oben auf der Tonne steht Rüdiger wie auf einem Surfbrett, die Hände in den Taschen.
+Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen. Hinter ihm brutzelt der Grill.
 
-> Rüdiger nimmt die Welle. Der Bus kommt erst um neun.
+> Rüdiger surft nach Hause. Rechts vor links.
 
-Punkt acht. Das Wasser läuft in den Gully. Die Tonne steht genau an der Straße. Auf dem Deckel zappelt ein Fisch.
+Punkt acht. Das Wasser gurgelt in den Gully. Die Tonne steht genau an der Straße. Im Vorgarten liegt ein Wal. Gisela stellt den Rasensprenger an.
 
-> Acht Uhr. Die Tonne steht. Mit Beilage.
+> Acht Uhr. Die Tonne steht. Der Wal ist Besuch.
 
 Das Müllauto fährt vor. Auf der Seite steht in großen Buchstaben: Altpapier.
 
 > Heute ist leider Altpapier.
 
-Ein neuer Zettel fällt ihm auf den Kopf. Darauf steht: Brötchen, drei Minuten.
+Der Mann mit der Schürze klettert von der Tonne, hält Rüdiger einen Teller hin und zuckt mit den Schultern. Es fehlt etwas.
 
-> Rüdiger muss Brötchen holen. Deutschland zittert.
+> Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
 
 **Rüdiger: Das ham wa gleich.**
 
 ## Folge 2: Rüdiger holt Brötchen
 
-Drei Minuten vor sechs am Abend. Rüdiger steht am Gartentor und hält den Zettel in der Hand: Brötchen, drei Minuten.
+Drei Minuten vor sechs am Abend. Rüdiger steht am Gartentor. Hinter ihm hält der Grillmann aus Folge eins noch immer den Teller mit den Würstchen.
 
 > Rüdiger holt Brötchen. Zwei Stück. Drei Minuten.
 
-Eine völlig leere Kreuzung. Die Ampel zeigt Rot. Rüdiger steht stramm am Bordstein. Ein Heuballen rollt vorbei.
+Eine leere Kreuzung, die Ampel zeigt Rot. Neben Rüdiger wartet ein Mann. Sein Bart reicht bis zum Boden, in seinem Hut nistet ein Vogel.
 
-> Die Ampel ist rot. Der Heuballen hat Grün.
+> Die Ampel ist rot. Der Herr daneben kam als Kind.
 
-Er schaut auf die Uhr, schließt den Knopf, und die Kamera ruckt heran.
-
-**Rüdiger: Das ham wa gleich.**
-
-Er biegt ab, direkt in ein riesiges Möbelhaus. Pfeile auf dem Boden. Er trabt an zehn gleichen Sofas vorbei, und dann noch einmal an denselben zehn.
-
-> Er nimmt die Abkürzung. Durchs Möbelhaus.
-
-An der Kasse. Rüdiger hat beide Arme voll mit Teelichtern und weiß selbst nicht, warum.
-
-> Er hat jetzt Teelichter. Alle.
-
-Er sitzt auf einem Bürostuhl, die Tür geht auf, dahinter geht es steil bergab. Der Stuhl rollt, dann rast er, Funken an den Rollen.
-
-> Der Bürostuhl war im Angebot. Die Bremse nicht.
-
-Eine Politesse rennt neben dem Stuhl her und schreibt. Sie hält ihm bei voller Fahrt den Stift hin.
-
-> Er bekommt einen Strafzettel. Wegen fehlender Winterreifen.
-
-Der Stuhl schießt durch eine Waschanlage. Bürsten, Schaum, Heißluft. Hinten kommt Rüdiger heraus und glänzt wie ein neues Auto.
-
-> In der Waschanlage nimmt er Wachs. So viel Zeit muss sein.
-
-Unten im Tal greift der Bäcker nach dem Schild an der Ladentür, um es auf Geschlossen zu drehen. Im Schaufenster wird ein kleiner Punkt immer größer.
-
-> Der Bäcker schließt pünktlich. Eigentlich.
+Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Der Stuhl kracht in die Bäckerei. Das ganze Haus löst sich vom Boden und rutscht weiter den Berg hinunter.
+Rüdiger biegt ab, in ein riesiges Möbelhaus. Zwischen den Sofas steht ein Zelt. Davor sitzt eine Familie am Lagerfeuer, die Kinder haben noch nie Tageslicht gesehen.
 
-> Er kommt rechtzeitig. Mit achtzig.
+> Er kürzt ab. Durchs Möbelhaus. Eine Familie sucht hier den Ausgang. In dritter Generation.
 
-Straßenlaternen knicken weg, Autos springen zur Seite. Vorn auf dem Dach steht noch immer: Bäckerei.
+An der Kasse. Rüdiger trägt einen Berg Teelichter, der bis unter die Decke reicht. Sein Gesicht ist unverändert.
 
-> Die Bäckerei liefert heute aus. Sich selbst.
+> Er wollte nichts kaufen. Er hat jetzt vierhundert Teelichter.
 
-Drinnen wandern Torten über die Theke. Eine Kundin steht völlig ruhig in der Schlange und zählt ihr Kleingeld.
+Er sitzt auf einem Bürostuhl, die Tür geht auf, dahinter geht es steil bergab. Funken an den Rollen, alle Teelichter brennen.
+
+> Der Bürostuhl war im Angebot. Die Bremse kostet extra.
+
+Eine Politesse rennt neben ihm her und schreibt. Ihr Zettel ist so lang, dass er hinter ihr über die ganze Straße flattert.
+
+> Eine Politesse notiert alles. Sie ist auf Seite neun.
+
+Der Stuhl schießt durch ein Kirchenportal, den Mittelgang entlang, an der Braut vorbei. Der Pfarrer fragt gerade etwas. Rüdiger hustet. Alle klatschen.
+
+> Er fährt durch eine Hochzeit. Er ist jetzt verheiratet. Nochmal.
+
+Mit Brautschleier rast Rüdiger ins Tal. Unten greift der Bäcker nach dem Schild an der Tür. Im Schaufenster wird ein kleiner weißer Punkt sehr schnell größer.
+
+> Der Bäcker schließt immer pünktlich. Bis heute.
+
+**Rüdiger: Das ham wa gleich.**
+
+Der Stuhl schlägt ein. Die ganze Bäckerei löst sich vom Boden, rutscht den Berg hinunter und schiebt Kiosk, Bushaltestelle und Rathaus vor sich her.
+
+> Die Bäckerei liefert jetzt aus. Sich selbst. Und das Rathaus.
+
+Drinnen fliegen Torten waagerecht durch den Laden. Der Bürgermeister steckt im Bienenstich. Eine Kundin steht unbewegt in der Schlange.
 
 > Eine Kundin bleibt stehen. Sie war als Nächste dran.
 
-Genau um sechs kommt das Haus zum Stehen, mitten in Rüdigers Vorgarten. Die Tür geht auf, es bimmelt. Er tritt mit einer kleinen Tüte heraus.
+Um sechs steht eine komplette Innenstadt in Rüdigers Vorgarten. Die Ladentür bimmelt. Er kommt mit einer kleinen Tüte heraus.
 
-> Achtzehn Uhr. Zwei Brötchen.
+> Achtzehn Uhr. Zwei Brötchen. Ein Bürgermeister.
 
-Aus dem Küchenfenster streckt Gisela eine Hand heraus. Darin: ein Gefrierbeutel voller Brötchen.
+Die Politesse kommt keuchend an, sieht das Rathaus im Blumenbeet, seufzt und klebt einen Zettel an die Tür.
+
+> Das Rathaus steht im Parkverbot.
+
+Gisela schaut aus dem Fenster. Sie sieht den Schleier, sagt nichts und hebt langsam einen Gefrierbeutel voller Brötchen hoch.
 
 > Gisela hat leider noch welche eingefroren.
 
@@ -144,65 +144,65 @@ Vier Minuten vor acht am Abend. Ein stockdunkler Flur. Man sieht nur Rüdigers A
 
 > Rüdiger wechselt eine Birne. Eine. Vier Minuten.
 
-An der Wand hängt ein leerer Haken. Dahinter sieht man auf der Tapete noch den hellen Umriss einer Leiter.
+Er schaut über den Zaun. Dort steht seine Leiter. Der Nachbar hat Vorhänge drangehängt, eine Klingel und einen Briefkasten.
 
-> Die Leiter hat der Nachbar. Seit neun Jahren.
+> Die Leiter hat der Nachbar. Er wohnt inzwischen drauf.
 
 Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er stapelt Stuhl, Kommode, Badewanne und Klavier übereinander und klettert hinauf. Der Turm schwankt, das Klavier spielt von allein ein paar Töne.
+Er stapelt Stuhl, Kommode, Badewanne und Klavier. In der Wanne sitzt Gisela mit Schaum bis zum Kinn und blättert in einer Zeitschrift.
 
-> Er stapelt Möbel. Oben wohnt jetzt ein Klavier.
+> Er stapelt Möbel. Gisela badet jetzt im dritten Stock.
 
-Mit einem Knall bricht sein Kopf durch das Dach. Neben ihm auf den Ziegeln sitzt eine Taube und schaut ihn an.
+Ganz oben am Klavier sitzt ein Pianist im Frack. Der Turm schwankt, er spielt dramatisch weiter. Von jetzt an kommt die Musik immer von ihm.
 
-> Er kommt an die Decke. Und an die nächste.
+> Das Klavier war gebraucht. Der Pianist auch.
 
-Von hier oben sieht er weit übers Land. Am Horizont kreist das Licht eines Leuchtturms. Er hält seine winzige Birne daneben und vergleicht.
+Rüdigers Kopf kracht durch das Dach. Ein Storch landet, schaut ihn an und legt ihm einen Wurm in den Mund.
+
+> Er kommt durchs Dach. Ein Storch adoptiert ihn.
+
+Weit weg kreist das Licht eines Leuchtturms. Rüdiger hält seine winzige Birne daneben und vergleicht.
 
 > Seine Birne hat vierzig Watt. Da hinten hat jemand mehr.
 
-Ein stockdunkler Leuchtturm. Der Wärter tastet ratlos die Wand ab. Über ihm fehlt die komplette Lampe.
+Die Küste, stockdunkel. Der Wärter kommt mit einer Tasse Tee von der Toilette zurück. Wo eben noch sein Leuchtturm stand, ist ein Loch.
 
-> Der Leuchtturmwärter sucht den Schalter.
+> Der Leuchtturmwärter war nur kurz auf dem Klo.
 
-Rüdiger trabt durch die nächtliche Stadt und trägt die riesige Lampe über dem Kopf. Alle Rollläden gehen gleichzeitig herunter.
+Rüdiger trabt über die Autobahn, den ganzen Leuchtturm auf der Schulter. Bei jeder Brücke geht er höflich in die Knie. Die Autos blinken zurück.
 
-> Rüdiger hat jetzt Fernlicht.
+> Er trägt den Leuchtturm heim. Jemand blendet ihn an. Aus Prinzip.
 
-Im Flur dreht er die Riesenlampe in die winzige Fassung. Es knirscht, die Decke biegt sich durch.
+Im Flur schraubt er den Leuchtturm in die kleine Fassung. Das Haus ächzt. Er drückt den Schalter. Es glimmt ein bisschen.
 
-> Sie passt ins Gewinde. Das Gewinde weint.
-
-Er drückt den Schalter. Die Lampe glimmt ganz schwach, wie ein müdes Glühwürmchen.
-
-> Es fehlt nur etwas Strom.
+> Er passt ins Gewinde. Es fehlt nur etwas Strom.
 
 **Rüdiger: Das ham wa gleich.**
 
-Ein Kraftwerk. In der größten Turbine trabt Rüdiger wie ein Hamster im Rad. Blitze zucken, die Zeiger springen aus den Anzeigen.
+Ein Kraftwerk. Rüdiger trabt in der Turbine wie ein Hamster. Dahinter, in kleinen Rädern bis zum Horizont, laufen echte Hamster mit Schutzhelm.
 
-> Er hilft im Kraftwerk aus. Ehrenamtlich.
+> Im Kraftwerk läuft er selbst. Zwölftausend Hamster haben Schicht.
 
-Deutschland von oben, bei Nacht. Stadt für Stadt geht das Licht aus. Nur aus einem einzigen Haus schießt ein gleißender Strahl.
+Deutschland von oben. Stadt für Stadt geht das Licht aus. Aus einem einzigen Haus schießt ein Strahl, so hell, dass die Hähne krähen und Sonnenblumen sich umdrehen.
 
-> Deutschland ist dunkel. Der Flur nicht.
+> Deutschland ist dunkel. Der Flur hat Sonnenbrand.
 
-Ein tiefes Schiffshorn. Eine ganze Fähre schiebt sich durch die Straße, hält am Gartenzaun und klappt die Rampe herunter. Urlauber steigen aus.
+Ein Schiffshorn. Eine Fähre schiebt sich durch die Straße und legt am Gartenzaun an. Dahinter stehen noch vierzehn Schiffe im Stau und hupen.
 
-> Im Vorgarten legt eine Fähre an. Pünktlich.
+> Im Vorgarten legt eine Fähre an. Vierzehn weitere warten.
 
-Punkt acht. Gisela kommt mit Sonnenbrille in den Flur und bleibt am Lichtschalter stehen.
+Punkt acht. Gisela kommt im Bademantel in den Flur, mit Sonnenbrille. Hinter ihr verbeugt sich der Pianist.
 
-> Zwanzig Uhr. Gisela kommt.
+> Zwanzig Uhr. Gisela hat fertig gebadet.
 
-Neben dem großen Schalter ist ein zweiter, kleiner. Sie drückt ihn. Klick. Die alte Lampe daneben geht an.
+Sie schaut auf den Lichtschalter. Daneben ist noch ein zweiter. Klick. Die alte Birne geht an.
 
 > Der Schalter war leider nur aus.
 
-Ein Zettel segelt durch das Loch im Dach. Rasen mähen, vor der Mittagsruhe.
+Durch das Loch im Dach fallen der Storch und ein Zettel. Rasen mähen, vor der Mittagsruhe.
 
 > Rüdiger muss den Rasen mähen. Der Fußball zittert.
 
@@ -214,73 +214,73 @@ Drei Minuten vor zwölf am Mittag. Vor Rüdiger liegt ein Rasenstück, kaum grö
 
 > Rüdiger mäht den Rasen. Vier Quadratmeter. Drei Minuten.
 
-Er zieht am Seil. Nichts. Noch einmal. Der Mäher hustet eine kleine Rauchwolke aus.
+Er zieht am Seil. Der Mäher hustet. Rüdiger geht drei Schritte zurück, nimmt Anlauf und springt mit beiden Hausschuhen drauf.
 
-> Der Mäher springt nicht an. Rüdiger nimmt das persönlich.
+> Der Mäher springt nicht an. Also springt Rüdiger ihn an.
 
 Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er schraubt vier Laubbläser an den Mäher. Hinten kommen vier blaue Flammen heraus.
+Er schraubt etwas Riesiges an den Mäher. Es ist die Turbine eines Flugzeugs. Dahinter startet das Flugzeug trotzdem und fliegt sehr schräg davon.
 
-> Er hilft etwas nach. Mit vier Laubbläsern.
+> Er leiht sich ein Triebwerk. Das Flugzeug hatte zwei.
 
-Ein Ruck. Der Rasen ist in einer Sekunde gemäht. Dann zieht der Mäher weiter, und Rüdiger weht waagerecht hinterher.
+Eine blaue Flamme. Der Rasen ist weg. Der Mäher schießt weiter, und Rüdiger weht waagerecht hinterher wie eine Fahne.
 
-> Der Rasen ist fertig. Der Mäher nicht.
+> Der Rasen ist fertig. Der Mäher hat noch Hunger.
 
-Durch die Hecken der Nachbarn. In jeder bleibt ein Loch zurück, das genau so aussieht wie Rüdiger.
+Durch die Nachbarschaft. Hecken, Zäune, ein Gartenhaus. Ein Mann mit prächtigem Vollbart schaut über die Hecke. Der Mäher fährt vorbei. Der Bart ist weg. Er hat gar kein Kinn.
 
-> Vier Nachbarn haben jetzt einen Durchgang.
+> Er mäht zwei Hecken, einen Carport und Herrn Lehmanns Bart.
 
-Ein Golfplatz. Ein Golfer holt aus, der Mäher rast vorbei, und plötzlich ist alles gleich kurz gemäht. Er sucht das Loch.
+Eine Weide. Ein dickes, wolliges Schaf mit Namensschild. Der Mäher rast vorbei. Kein Gras mehr. Keine Wolle mehr. Das Schaf steht in Unterhemd da.
 
-> Der Golfplatz ist jetzt überall Loch neun.
+> Ein Schaf verliert seine Arbeit. Und seinen Mantel.
 
-Eine Weide. Ein Schaf mit Namensschild steht vor dem perfekt gemähten Gras. Es hört auf zu kauen.
+Ein volles Stadion. Der Mäher rollt den Rasen hinter sich auf wie einen Teppich. Spieler, Tore und Trainer rollen mit. Der Schiedsrichter hebt aus der Rolle heraus die Fahne.
 
-> Ein Schaf sieht zu. Das war sein Beruf.
+> Im Stadion läuft das Finale. Der Schiedsrichter gibt Abseits. Für alle.
 
-Ein volles Stadion. Der Mäher fährt quer durch das Endspiel und rollt den Rasen hinter sich auf wie einen Teppich. Die Spieler rennen auf der Stelle.
+Ein Wartezimmer im Arbeitsamt. Zwischen zwei Männern sitzt das nackte Schaf, eine Mappe auf den Knien, und zieht eine Nummer.
 
-> Im Stadion läuft das Finale. Jetzt läuft es weg.
+> Das Schaf sitzt beim Arbeitsamt. Es kann auch Excel.
 
-Alles steht still. Der Schiedsrichter schaut Rüdiger hinterher, denkt nach und hebt die Fahne.
-
-> Der Schiedsrichter gibt Abseits.
-
-Der Mäher hält auf die nächste Wiese zu. Dahinter liegt noch eine. Und noch eine. Rüdiger schaut auf die Uhr.
+Rüdiger steht auf einem Hügel. Vor ihm noch mehr Wiesen, bis zum Horizont. Er schaut auf die Uhr.
 
 > Es fehlt nur noch der Rest.
 
 **Rüdiger: Das ham wa gleich.**
 
-Deutschland von oben. In Sekunden zieht ein kleiner Punkt saubere Streifen über das ganze Land, von Küste bis Gebirge.
+Deutschland von oben. Ein kleiner Punkt zieht in Sekunden saubere Streifen über das ganze Land, rutscht über die Grenze und kommt mit Windmühlenflügeln am Mäher zurück.
 
-> Deutschland ist jetzt gemäht. Längs.
+> Er mäht Deutschland. Holland war im Weg.
 
-Punkt zwölf. Der Motor geht aus. Völlige Stille. Rüdiger steht wieder in seinem Garten. Ein Vogel hustet.
+Mitten im Schwarzwald, wo gerade noch Tannen standen, liegt ein glatter Rasen. Ein Reh steht völlig frei da und tut so, als wäre es nicht da.
+
+> Der Schwarzwald ist jetzt ein Golfplatz. Ein Reh fühlt sich beobachtet.
+
+Punkt zwölf. Motor aus. Totenstille im ganzen Land. Irgendwo fällt ein einzelner Grashalm um.
 
 > Zwölf Uhr. Mittagsruhe.
 
-Die Kamera schwenkt langsam über den Zaun. Dort steht das Gras noch kniehoch, und am Tor hängt Rüdigers Name.
+Die Kamera schwenkt über den Zaun. Dort steht das Gras meterhoch. Am Tor hängt Rüdigers Name.
 
 > Es war leider der Rasen vom Nachbarn.
 
-Aus dem hohen Gras weht ein Zettel. Gurkenglas öffnen, zwei Minuten.
+Aus dem hohen Gras taucht ein Kopf auf. Das Schaf. Es trägt eine Warnweste, kaut und hakt etwas auf einem Klemmbrett ab. Daran hängt ein Zettel.
 
-> Rüdiger muss ein Glas öffnen. Der Hafen zittert.
+> Das Schaf hat wieder Arbeit. Rüdiger muss ein Glas öffnen. Der Hafen zittert.
 
 **Rüdiger: Das ham wa gleich.**
 
 ## Folge 5: Rüdiger öffnet ein Gurkenglas
 
-Zwei Minuten vor sechs. Die Küche. Auf dem Tisch steht ein Gurkenglas im warmen Abendlicht, wie ein Pokal.
+Zwei Minuten vor sechs. Im Esszimmer sitzen sechs Gäste mit gehobenen Gabeln. In der Küche steht ein Gurkenglas im Abendlicht, wie ein Pokal.
 
 > Rüdiger öffnet ein Glas. Eins. Zwei Minuten.
 
-Er dreht am Deckel. Sein Gesicht bleibt ruhig, nur der Kopf wird langsam knallrot.
+Er dreht. Sein Gesicht bleibt ruhig, nur der Kopf wird knallrot und beginnt zu pfeifen wie ein Teekessel.
 
 > Der Deckel klemmt. Das Glas wirkt entspannt.
 
@@ -288,53 +288,61 @@ Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Drei schnelle Bilder. Ein Gummihandschuh. Ein Schraubstock. Rüdiger, der dem Glas etwas zuflüstert.
+Drei schnelle Bilder. Ein Gummihandschuh. Ein Schraubstock. Dann sitzen Rüdiger und das Glas nebeneinander auf einem Sofa, gegenüber eine Frau mit Notizblock.
 
-> Gummihandschuh. Schraubstock. Gutes Zureden.
+> Gummihandschuh. Schraubstock. Paartherapie.
 
-Auf dem Feld. Ein Traktor zieht am Deckel, das Glas ist an einen Baum gebunden. Der Deckel hält. Der Baum fährt mit, und die Wiese hängt dran.
+Ein riesiger Muskelmann mit Meistergürtel nimmt das Glas, dreht und schreit. Schnitt. Er steht mit Schürze in einem Laden und bindet einen kleinen Strauß Tulpen.
 
-> Ein Bauer leiht ihm den Traktor. Und ungewollt das Feld.
+> Der stärkste Mann der Welt versucht es. Er macht jetzt was mit Blumen.
 
-Das Glas hängt zwischen zwei Lokomotiven, die in entgegengesetzte Richtungen ziehen. Die Räder drehen durch, Funken fliegen.
+Ein Bauer zieht mit dem Traktor am Deckel. Der Deckel hält. Dafür löst sich der ganze Acker vom Boden und fährt mit, samt Scheune, Kühen und Bäuerin am Küchentisch.
 
-> Zwei Lokomotiven ziehen. In verschiedene Richtungen.
+> Ein Bauer hilft mit dem Traktor. Sein Hof ist jetzt in Hannover.
 
-Im Zug sitzt ein Fahrgast am Fenster. Draußen steht seit Minuten derselbe Baum. Er schaut auf die Uhr und nickt.
+Zwei Lokomotiven ziehen in verschiedene Richtungen. Der Bahnhof dazwischen wird länger und länger, wie Kaugummi. Auf dem Bahnsteig entfernt sich ein Mann langsam von seinem Koffer.
 
-> Ein Fahrgast merkt keinen Unterschied.
+> Zwei Lokomotiven ziehen. Der Bahnsteig ist jetzt vierzig Kilometer lang.
 
-Ganz nah im Glas. Völlige Stille. Etwas Rundes treibt langsam durchs Wasser.
+Eine Anzeigetafel klappert um. Alle Reisenden lesen, nicken und setzen sich wieder hin.
 
-> Im Glas ist es ruhig.
+> Die Bahn meldet Verspätung. Grund: Gurke.
 
-Im Hafen klemmt Rüdiger den Deckel in eine riesige Drehbrücke. Daneben wartet ein Frachter und hupt.
+Ganz nah im Glas. Völlige Stille. Etwas Rundes treibt langsam durchs Wasser. Leise Fahrstuhlmusik.
 
-> Im Hafen gibt es eine Drehbrücke. Sie dreht zum ersten Mal für jemanden persönlich.
+> Im Glas ist es schön.
+
+Im Hafen klemmt Rüdiger den Deckel in die größte Drehbrücke des Landes. Alle Frachter hupen.
+
+> Im Hafen steht eine Drehbrücke. Sie hatte heute frei.
 
 **Rüdiger: Das ham wa gleich.**
 
-Die Brücke dreht sich. Es knarrt. Der Deckel bleibt, wo er ist. Dafür beginnen ringsum die Häuser zu kreisen wie ein Karussell.
+Die Brücke dreht sich. Der Deckel bleibt, wo er ist. Dafür dreht sich alles andere. Häuser, Felder, Berge, das ganze Land kreist um ein Gurkenglas.
 
-> Der Deckel hält. Die Stadt dreht sich.
+> Der Deckel hält. Deutschland dreht sich.
 
-Ein Taxi steht mit ausgeschaltetem Motor da. Der Fahrgast steigt ein, die Straße dreht sich unter ihm weg, er steigt am Bahnhof aus und bezahlt.
+Der Fernsehturm zeigt nach unten. Menschen gehen mit Kaffeebecher kopfüber zur Arbeit. Keiner schaut auf.
 
-> Ein Taxi steht. Der Fahrgast ist trotzdem da.
+> Berlin steht auf dem Kopf. Es fällt keinem auf.
+
+Ein Taxi steht mit abgeschaltetem Motor. Die Stadt dreht sich darunter weg. Der Fahrgast steigt am Meer aus und zahlt.
+
+> Ein Taxi steht. Der Fahrgast ist trotzdem in Kiel.
 
 Alles hält an. Kein Ton. Dann, ganz leise.
 
 > Es macht plopp.
 
-Punkt sechs. Das Esszimmer steht komplett schräg. Die Gäste sitzen ordentlich da und halten ihre Teller fest.
+Punkt sechs. Tisch und Teller kleben an der Decke. Die sechs Gäste sitzen kopfüber daran, die Gabeln noch immer gehoben.
 
-> Achtzehn Uhr. Das Essen ist angerichtet. Leicht links.
+> Achtzehn Uhr. Die Gäste sitzen. An der Decke.
 
-Rüdiger stellt das offene Glas auf den Tisch. Es rutscht, dreht sich, und man sieht zum ersten Mal das Etikett.
+Rüdiger reicht das Glas hinauf. Es dreht sich, und man sieht zum ersten Mal das Etikett.
 
 > Es sind leider Rote Bete.
 
-Es klingelt an der Tür. Unter ihr schiebt sich ein Zettel durch. Paket annehmen.
+Es klingelt. Unter der Tür, die jetzt oben ist, fällt ein Zettel herunter. Paket annehmen.
 
 > Rüdiger muss ein Paket annehmen. Der Zoll zittert.
 
@@ -342,69 +350,73 @@ Es klingelt an der Tür. Unter ihr schiebt sich ein Zettel durch. Paket annehmen
 
 ## Folge 6: Rüdiger nimmt ein Paket an
 
-Eine Minute vor drei. Es klingelt. Rüdiger trabt durch den Flur zur Haustür.
+Eine Minute vor drei. Rüdiger sitzt neben der Haustür auf einem Stuhl, die Hand schon an der Klinke.
 
 > Rüdiger nimmt ein Paket an. Eins. Eine Minute.
 
-Er reißt die Tür auf. Niemand da. Am Türrahmen klebt eine Karte: Wir haben Sie leider nicht angetroffen. Hinten biegt der Lieferwagen um die Ecke.
+Draußen schleicht der Paketbote auf Zehenspitzen heran, haucht ganz leise das Wort Paket gegen die Tür, klebt eine Karte an und rennt um sein Leben.
 
-> Der Bote ist schon weg. Er hatte es eilig, nicht zu warten.
+> Der Bote klingelt nicht. Er haucht.
 
 Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Rüdiger trabt hinter dem Lieferwagen her, holt ihn ein und steigt bei voller Fahrt hinten ein. Die Türen fallen zu.
+Rüdiger trabt dem Lieferwagen hinterher, holt ihn auf der Autobahn ein und steigt hinten ein. Die Türen fallen zu.
 
-> Er läuft dem Paket hinterher. Er holt es ein.
+> Er holt den Lieferwagen ein. Er steigt hinten ein.
 
-Ein riesiges Paketzentrum. Der Wagen kippt alles aufs Förderband, auch Rüdiger. Er liegt zwischen Kartons und fährt durch einen Scanner. Es piept.
+Ein riesiges Paketzentrum. Rüdiger fährt auf dem Förderband durch einen Scanner. Es piept. Auf dem Bildschirm steht: Sperrgut.
 
-> Im Paketzentrum fällt er kaum auf. Er gilt als sperrig.
+> Der Scanner erkennt ihn als Sperrgut. Gisela sagt das auch.
 
-Eine Maschine faltet einen Karton um ihn herum und klebt ihn zu. Nur der Kopf schaut heraus. Aufkleber: Zerbrechlich.
+Eine Maschine klebt ihn in einen Karton, nur der Kopf schaut heraus. Auf dem Karton steht: Nicht werfen. Ein Mitarbeiter liest es, nickt und wirft ihn.
 
-> Man packt ihn ein. Jemand schreibt zerbrechlich drauf. Zum ersten Mal.
+> Auf dem Karton steht: Nicht werfen. Er fliegt sehr weit.
 
-Beim Zoll. Ein Beamter schaut Rüdiger lange an, schaut ins Formular und stempelt ihm auf die Stirn.
+Beim Zoll. Ein Beamter leuchtet Rüdiger ins Ohr, blättert im Formular und stempelt ihm auf die Stirn.
 
 > Der Zoll fragt nach dem Inhalt. Rüdiger, sechsundfünfzig, gebraucht.
 
-Der Karton steht auf einem schaukelnden Frachter. Rüdigers Gesicht ist grün.
+Eine Weltkarte. Eine rote Linie läuft von Rüdigers Haus über Grönland, Japan und die Wüste und endet in Australien. Das eigentliche Ziel liegt vier Meter daneben.
 
-> Er wird verschifft. Der Status ist grün.
+> Er wird umgeleitet. Vier Meter. Über Australien.
 
-Ein Frachtflugzeug über seiner eigenen Stadt. Hinter Rüdiger stehen zehntausend Pakete. Das Licht springt auf Rot, die Klappe geht auf.
+Rotes Land, heiße Sonne. Der Karton steht vor einem Känguru. Es unterschreibt mit der Pfote und steckt ihn in den Beutel.
 
-> Letzte Etappe. Der Luftweg.
+> Dort war niemand da. Ein Känguru hat ihn angenommen.
+
+Ein Frachtflugzeug über seiner Heimatstadt. Hinter Rüdiger stapeln sich eine Million Pakete. Neben ihm sitzt das Känguru, angeschnallt. Das Licht springt auf Rot, die Klappe geht auf.
+
+> Er geht zurück. Per Luftpost. Mit Känguru.
 
 **Rüdiger: Das ham wa gleich.**
 
-Der ganze Himmel ist voller Pakete an kleinen bunten Fallschirmen. Mittendrin schwebt Rüdiger in seinem Karton, die Arme verschränkt.
+Der Himmel wird dunkel. Eine Million Pakete an bunten Fallschirmen. Die Stadt verschwindet unter Pappe, nur die Kirchturmspitze schaut heraus. Darauf klebt eine Benachrichtigungskarte.
 
-> Zehntausend Pakete kommen pünktlich. Gleichzeitig.
+> Eine Million Pakete kommen pünktlich. Die Stadt nicht mehr.
 
-Eine Frau öffnet ihre Haustür. Hinter ihr verschwindet das Haus langsam unter Kartons. Sie unterschreibt.
+Eine Frau steht bis zum Hals in Kartons und unterschreibt. Neben ihr wartet eine Schlange von Boten bis zum Horizont.
 
-> Eine Frau hatte nur Socken bestellt. Einzeln.
+> Eine Frau hatte eine Socke bestellt. Sie unterschreibt noch.
 
-Punkt drei. Rüdiger landet samt Karton genau vor seiner eigenen Haustür. Er streckt einen Arm heraus und klingelt.
+Punkt drei. Rüdiger landet samt Karton und Känguru genau vor seiner Haustür. Er streckt einen Arm heraus und klingelt.
 
 > Fünfzehn Uhr. Rüdiger wird zugestellt.
 
-Gisela öffnet, schaut kurz und klebt eine Karte an den Karton: Annahme verweigert.
+Gisela öffnet. Sie schaut Rüdiger an. Sie schaut das Känguru an. Sie bittet das Känguru herein und schließt die Tür.
 
-> Gisela verweigert leider die Annahme.
+> Gisela behält leider nur das Känguru.
 
-Neben dem Karton steht ein Fahrrad mit plattem Reifen. Daran hängt ein Zettel.
+Rüdiger steht im Karton beim Nachbarn im Regal, zwischen anderen Paketen. Auf seiner Stirn klebt ein Zettel: Fahrrad aufpumpen.
 
-> Rüdiger muss ein Fahrrad aufpumpen. Das Wetter zittert.
+> Er liegt jetzt beim Nachbarn. Rüdiger muss ein Fahrrad aufpumpen. Das Wetter zittert.
 
 **Rüdiger: Das ham wa gleich.**
 
 ## Folge 7: Rüdiger pumpt ein Fahrrad auf
 
-Eine Minute vor zehn. Die Garageneinfahrt. Ein altes Fahrrad mit plattem Vorderreifen, daneben eine kleine Handpumpe.
+Eine Minute vor zehn. Die Einfahrt. Ein altes Fahrrad mit plattem Vorderreifen, mit einer dicken Kette am Haus angeschlossen. Daneben eine kleine Handpumpe.
 
 > Rüdiger pumpt ein Fahrrad auf. Vorne. Eine Minute.
 
@@ -416,53 +428,61 @@ Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er pumpt so schnell, dass man die Arme nicht mehr sieht. Der Reifen wächst, erst zur Traktorgröße, dann höher als das Haus. Oben am Giebel hängt das kleine Fahrrad.
+Er pumpt so schnell, dass man die Arme nicht mehr sieht. Der Reifen wird größer als das Haus. Oben am Giebel hängt winzig das Fahrrad.
 
-> Jetzt geht es. Das Fahrrad steht im ersten Stock.
+> Jetzt geht es. Der Reifen ist größer als das Haus.
 
-Rüdiger drückt wieder mit dem Finger. Dieselbe Bewegung, dasselbe Gesicht.
+Rüdiger drückt mit dem Finger. Dieselbe Bewegung, dasselbe Gesicht.
 
 > Noch etwas weich.
 
-Der riesige Reifen hebt ab wie ein Ballon. Rüdiger hängt unten an der Pumpe und pumpt weiter.
+Der Reifen hebt ab wie ein Ballon. Die Kette spannt sich. Es knirscht. Dann reißt das ganze Haus aus dem Boden und schwebt hinterher.
 
-> Der Reifen verlässt das Grundstück. Rüdiger begleitet ihn.
+> Er hebt ab. Das Fahrrad war angeschlossen. Am Haus.
 
-Ein Fensterputzer am Hochhaus. Er sieht den Reifen kommen, schiebt seine Gondel ein Stück zur Seite, lässt ihn vorbei und putzt weiter.
+Hoch über den Wolken öffnet sich ein Fenster. Gisela gießt die Geranien. Weit unten bekommt ein Schornsteinfeger einen Eimer Wasser ab.
 
-> Ein Fensterputzer macht Platz. Rechts vor links.
+> Gisela gießt die Blumen. In Hessen regnet es kurz.
 
-Der Reifen bleibt zwischen zwei Hochhäusern stecken. Die Fassaden biegen sich nach außen, Scheiben quietschen.
+Ein Düsenjäger fliegt neben dem Reifen. Der Pilot winkt streng nach rechts. Rüdiger streckt ordentlich den Arm aus und biegt ab.
 
-> Er klemmt zwischen zwei Banken. Beide geben nach.
+> Die Luftwaffe hält ihn an. Sein Rücklicht geht nicht.
 
-In einem Büro wird es dunkel. Die Angestellten schauen auf, lächeln und schieben die Sonnenblenden hoch.
+Der Reifen bleibt zwischen zwei Bankentürmen stecken. Die Türme biegen sich nach außen, aus den Fenstern flattert Geld.
 
-> Ein Büro hat endlich Schatten.
+> Er klemmt zwischen zwei Banken. Eine gibt Geld. Freiwillig.
 
-Rüdiger steht oben auf dem Reifen, hoch über der Stadt. Er streckt langsam den Finger aus. Es quietscht.
+Unten in der Stadt japsen die Leute nach Luft. Vor dem riesigen Ventil bildet sich eine Schlange, alle mit Strohhalm.
 
-> Er prüft noch einmal nach. Gut. Fast.
+> In Frankfurt wird die Luft knapp. Sie ist ja im Reifen.
+
+Rüdiger steht oben auf dem Reifen. Er streckt langsam den Finger aus. Es quietscht über der ganzen Stadt.
+
+> Er prüft noch einmal. Fast.
 
 **Rüdiger: Das ham wa gleich.**
 
-Ein letzter Pumpstoß. Stille. Dann ein Knall, und ein Ring aus Luft fegt über das ganze Land. Wolken, Hüte und Regenschirme sind weg.
+Ein letzter Pumpstoß. Stille. Dann ein Knall. Ein Ring aus Luft fegt über das Land. Wolken, Hüte, Zelte und Dackel an der Leine wehen waagerecht.
 
-> Es macht kurz Wind. Bis Portugal.
+> Es macht peng. Portugal liegt jetzt weiter links.
 
-Ein Fernsehstudio. Die Moderatorin steht mit nach hinten gewehten Haaren vor einer völlig leeren Wetterkarte.
+Ein Dorf in Schweden. Vom Himmel regnet es Perücken. Ein Elch bekommt eine blonde Lockenfrisur und schaut in eine Pfütze. Sie steht ihm.
+
+> Alle Toupets sind jetzt in Schweden. Einem Elch steht es.
+
+Ein Fernsehstudio. Die Moderatorin, die Haare senkrecht nach hinten, zeigt auf eine leere Karte.
 
 > Das Wetter fällt heute aus.
 
-Punkt zehn. Das Fahrrad steht wieder in der Einfahrt, der Reifen ist genau richtig. Ein Mann kommt durchs Gartentor.
+Punkt zehn. Das Haus landet, leicht verkehrt herum. Das Fahrrad steht davor, der Reifen ist perfekt. Ein Mann kommt durchs Gartentor.
 
 > Zehn Uhr. Der Käufer ist da.
 
-Der Mann beugt sich vor, schraubt die Klingel ab, macht einmal Ding und geht.
+Er beugt sich vor, schraubt die Klingel ab, macht einmal Ding und geht.
 
 > Er wollte leider nur die Klingel.
 
-Von der Lenkstange baumelt ein Zettel. Besuch, Kaffee, drei Minuten.
+Vom Lenker baumelt ein Zettel. Besuch, Kaffee, drei Minuten.
 
 > Rüdiger muss Kaffee kochen. Die Kühe zittern.
 
@@ -470,65 +490,65 @@ Von der Lenkstange baumelt ein Zettel. Besuch, Kaffee, drei Minuten.
 
 ## Folge 8: Rüdiger kocht Kaffee
 
-Drei Minuten vor drei. Die Küche. Eine alte Kaffeemaschine, eine leere Kanne. Rüdiger steht davor und wartet.
+Drei Minuten vor drei. Am Kaffeetisch sitzt ein stiller kleiner Mann mit Hut. In der Küche steht Rüdiger vor einer alten Kaffeemaschine.
 
 > Rüdiger kocht Kaffee. Eine Kanne. Drei Minuten.
 
-Oben hängt ein einzelner Tropfen. Er wird größer. Er zittert. Er fällt nicht.
+Oben hängt ein einzelner Tropfen. Er wird größer. Er zittert. Er zieht sich wieder zurück.
 
-> Der erste Tropfen überlegt noch.
+> Der erste Tropfen hat es sich anders überlegt.
 
 Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Rüdiger steckt den Gartenschlauch oben in die Maschine und dreht auf. Unten schießt Kaffee heraus, durch die Küche, zum Fenster hinaus und die Straße hinunter.
+Zwanzig Feuerwehrautos stehen vor dem Haus, alle Schläuche führen in die kleine Maschine. Wasser marsch. Kaffee schießt aus Fenstern, Türen und Schornstein.
 
-> Er nimmt den Gartenschlauch. Jetzt fließt es.
+> Er schließt die Feuerwehr an. Alle zwanzig.
 
-Die braune Flut läuft ins Freibad und füllt das Becken bis zum Rand. Dampf steigt auf. Ein Schwimmer hält an und probiert.
+Die braune Flut läuft ins Freibad. Es dampft. Ein dicker Mann springt vom Dreimeterbrett, und eine Wolke Milchschaum spritzt hoch.
 
-> Das Freibad hat jetzt Kaffee. Bahn drei ohne Zucker.
+> Das Freibad hat jetzt Kaffee. Arschbombe mit Milchschaum.
 
-Der Bademeister pfeift. Ein Mann mit Milchtüte am Beckenrand steckt sie schuldbewusst wieder ein. Am Zaun hängt ein Schild: Keine Milch.
+Ein uralter Mann schwimmt gemütlich seine Bahn und bekommt einen Schluck ab. Seine Augen werden riesig. Er schießt aus dem Becken, durch den Zaun, übers Meer.
 
-> Der Bademeister ist streng. Milch nur für Schwimmer.
+> Ein Rentner schluckt etwas davon. Er ist jetzt in Norwegen.
 
-Die Feuerwehr fährt vor, klappt die Drehleiter aus und rührt mit einem riesigen Löffel um.
+Eine Kuh hebt den Kopf aus einer braunen Pfütze. Sie vibriert. Der Bauer setzt sich zum Melken. In den Eimer fließen drei saubere Schichten, oben Schaum.
 
-> Die Feuerwehr rührt um. Im Einsatz.
+> Eine Kuh hat probiert. Sie gibt jetzt Latte macchiato.
 
-Neben dem Freibad liegt eine Weide. Eine Kuh hebt den Kopf aus einer braunen Pfütze. Ihre Pupillen werden winzig. Dann joggt sie los, mit Stirnband.
-
-> Eine Kuh hat probiert. Sie joggt jetzt.
-
-Rüdiger nimmt einen Schluck aus dem Becken und verzieht keine Miene. Dann schaut er langsam hinüber zur Staumauer in den Bergen.
+Rüdiger nimmt einen Schluck aus dem Freibad und verzieht keine Miene. Dann schaut er langsam nach Süden.
 
 > Er schmeckt etwas dünn.
 
 **Rüdiger: Das ham wa gleich.**
 
-Rüdiger spannt ein gewaltiges Filterpapier vor die Staumauer, Lastwagen kippen Kaffeepulver hinein, und die Schleusen öffnen sich. Ein brauner Wasserfall donnert ins Tal.
+Der Bodensee. Hubschrauber lassen ein Filterpapier herunter, groß wie eine Stadt. Lastwagen kippen Kaffeepulver hinein. Der See kocht. Am anderen Ufer stehen die Schweizer mit Tellern.
 
-> Er brüht den Stausee auf. Von Hand gefiltert.
+> Er brüht den Bodensee auf. Die Schweiz bringt Kekse.
 
-Aus jedem Wasserhahn im Land kommt Kaffee. Menschen, Omas und Hunde traben durch die Straßen, alle im selben Laufstil wie Rüdiger.
+Aus jedem Wasserhahn kommt Kaffee. Eine Baustelle auf der Autobahn. Vierzig Arbeiter rasen im Zeitraffer hin und her. Nach zwei Sekunden ist die Straße fertig. Alle weinen.
 
-> Das Land ist wach. Bis Donnerstag.
+> Das Land ist wach. Eine Autobahnbaustelle wird fertig.
 
-Im Zoo. Ein leerer Ast. An einem Nagel hängt ein kleiner Zettel, darauf steht: Ich kündige. Das Faultier.
+Ein Amt. Der Beamte bearbeitet Akten mit Händen und Füßen. Ein Bürger bekommt Post, bevor er den Antrag eingeworfen hat.
 
-> Im Zoo hat das Faultier gekündigt.
+> Ein Amt antwortet sofort. Der Bürger fällt in Ohnmacht.
 
-Punkt drei. Am Kaffeetisch sitzt der Besuch. Rüdiger stellt eine einzige kleine Tasse vor ihn hin.
+Ein Marathon. Ein Faultier läuft mit starrem Blick durchs Ziel, elf Stunden vor allen anderen. Reporter halten ihm Mikrofone hin.
 
-> Fünfzehn Uhr. Der Kaffee ist fertig.
+> Ein Faultier gewinnt den Marathon. Es möchte nicht darüber reden.
 
-Der Besuch lächelt höflich, greift in die Tasche und holt einen Teebeutel heraus.
+Punkt drei. Der Bodensee ist leer. Rüdiger stellt dem stillen Mann mit Hut eine einzige winzige Tasse hin.
+
+> Fünfzehn Uhr. Der Kaffee ist fertig. Der Bodensee auch.
+
+Der Mann lächelt höflich, greift in die Tasche und holt einen Teebeutel heraus.
 
 > Der Besuch trinkt leider Tee.
 
-Vom Tassenrand löst sich ein nasser Zettel. Bild aufhängen, aber gerade.
+Hinten galoppiert die Kuh vorbei. Auf ihrer Stirn klebt ein Zettel: Bild aufhängen, aber gerade.
 
 > Rüdiger muss ein Bild aufhängen. Italien zittert.
 
@@ -536,11 +556,11 @@ Vom Tassenrand löst sich ein nasser Zettel. Bild aufhängen, aber gerade.
 
 ## Folge 9: Rüdiger hängt ein Bild auf
 
-Fünf Minuten vor zwölf. Das Wohnzimmer. Rüdiger hält ein kleines Bild an die Wand, im Mund einen Nagel, in der Hand einen Hammer.
+Fünf Minuten vor zwölf. Das Wohnzimmer. Rüdiger hält ein kleines Bild an die Wand. Gisela sitzt im Sessel und strickt.
 
 > Rüdiger hängt ein Bild auf. Gerade. Fünf Minuten.
 
-Das Bild hängt. Er legt die Wasserwaage an. Die Luftblase sitzt ein winziges Stück daneben.
+Er legt die Wasserwaage an. Die Luftblase sitzt ein winziges Stück daneben.
 
 > Es hängt schief. Einen Millimeter.
 
@@ -548,29 +568,29 @@ Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er schlägt einmal auf den Nagel. Die ganze Wand kippt um und landet im Nachbarhaus, mitten im Badezimmer.
+Er klopft einmal auf den Nagel. Die Wand kippt um und landet im Nachbarhaus, mitten im Bad. Der Nachbar sitzt mit Badehaube in der Wanne, schaut kurz und schrubbt weiter.
 
-> Das Bild ist gerade. Die Wand war das Problem.
+> Das Bild ist gerade. Die Wand ist beim Nachbarn.
 
-Dort sitzt der Nachbar mit Badehaube in der Wanne. Er schaut auf die umgekippte Wand, schaut Rüdiger an und schrubbt sich weiter den Rücken.
-
-> Der Nachbar badet weiter. Man kennt sich.
-
-Rüdiger stellt die Wand wieder auf, legt die Wasserwaage an und dreht am Wagenheber. Das ganze Haus hebt sich auf einer Seite.
+Rüdiger holt die Wand zurück und dreht am Wagenheber. Das Haus hebt sich. Draußen rollen alle geparkten Autos ordentlich seitlich aus dem Bild.
 
 > Er richtet das Haus aus. Jetzt ist die Straße schief.
 
-Draußen rollen alle geparkten Autos langsam und ordentlich seitlich aus dem Bild.
+Er setzt den Wagenheber unter die Straße. Ganz weit hinten beginnt der Horizont zu kippen.
 
-> Die Parkplatzsuche hat sich erledigt.
+> Er richtet die Straße aus. Jetzt ist Hessen schief.
 
-Ein riesiger Kran hebt das ganze Stadtviertel an. Rüdiger schiebt einen Bierdeckel darunter.
+Hessen von der Seite, wie eine Rampe. Eine Kaffeefahrt mit Rentnern rutscht auf Stühlen quer durchs Land. Alle halten ihren Kuchen fest und winken.
 
-> Er unterlegt die Stadt. Mit einem Bierdeckel.
+> Hessens Rentner rutschen nach Bayern. Das war ohnehin geplant.
 
-Ein Restaurant. Ein Kellner trägt einen Teller Suppe, der bis zum Rand gefüllt ist. Kein Tropfen geht daneben. Er hat Tränen in den Augen.
+Ein gewaltiger Kran hebt ein ganzes Bundesland an. Rüdiger kriecht darunter und schiebt etwas Kleines unter die Ecke.
 
-> Ein Kellner serviert Suppe. Zum ersten Mal vollständig.
+> Er unterlegt Hessen. Mit einem Bierdeckel.
+
+Ein Restaurant. Ein Kellner trägt einen randvollen Teller Suppe. Kein Tropfen geht daneben. Der Koch umarmt ihn. Gäste filmen.
+
+> Ein Kellner bringt Suppe. Zum ersten Mal vollständig.
 
 Rüdiger steht auf dem Kran und schaut durch die Wasserwaage in die Ferne. Weit hinter den Bergen steht ein Turm. Er ist schief.
 
@@ -578,25 +598,25 @@ Rüdiger steht auf dem Kran und schaut durch die Wasserwaage in die Ferne. Weit 
 
 **Rüdiger: Das ham wa gleich.**
 
-Er schlägt einmal mit dem Hammer gegen den Fuß des Turms. Der Turm knarrt und steht kerzengerade. Davor stehen Touristen und halten für ihr Foto die Hände ins Leere.
+Er klopft einmal mit dem Hammer an den Turm. Es knarrt, der Turm steht kerzengerade. Davor halten tausend Touristen die Hände ins Leere und fallen um wie Dominosteine.
 
-> Der Turm steht. Die Touristen kippen um.
+> Der Turm steht. Die Touristen nicht.
 
-Ein Andenkenladen. Der Verkäufer sitzt seufzend vor hundert kleinen schiefen Türmen und biegt einen nach dem anderen gerade.
+Ein Telefon klingelt. Gisela nimmt ab, strickt weiter, hört aufgeregtes Italienisch und legt auf.
 
-> Im Andenkenladen beginnt die Nachtschicht.
+> Italien ruft an. Gisela sagt, sie kennt ihn nicht.
 
-Punkt zwölf. Wieder das Wohnzimmer. Rüdiger legt die Wasserwaage an. Die Blase sitzt genau in der Mitte.
+Punkt zwölf. Das Wohnzimmer. Rüdiger legt die Wasserwaage an. Die Blase sitzt genau in der Mitte.
 
 > Zwölf Uhr. Das Bild hängt gerade.
 
-Er tritt einen Schritt zurück. Auf dem Bild ist eine Kuh. Ihre Beine zeigen zur Decke. Rüdiger legt langsam den Kopf schief.
+Auf dem Bild ist eine Kuh. Ihre Beine zeigen zur Decke. Rüdiger legt langsam den Kopf schief.
 
 > Es hängt leider falsch herum.
 
-Hinter dem Bild fällt ein Zettel hervor. Fenster putzen, ein Fleck.
+Von außen. Ein Kran dreht das ganze Haus auf das Dach. Drinnen sitzt Gisela an der Decke und strickt weiter. Die Kuh steht jetzt richtig. Ein Zettel fällt nach oben.
 
-> Rüdiger muss ein Fenster putzen. Der Nebel zittert.
+> Er dreht das Haus um. Rüdiger muss ein Fenster putzen. Der Nebel zittert.
 
 **Rüdiger: Das ham wa gleich.**
 
@@ -606,7 +626,7 @@ Zehn Minuten vor zwei. Das Wohnzimmerfenster, draußen ist es neblig. Auf der Sc
 
 > Rüdiger putzt ein Fenster. Ein Fleck. Zehn Minuten.
 
-Er haucht, wischt und tritt zurück. Der Fleck ist noch da.
+Er haucht, wischt und tritt zurück. Der Fleck ist noch da. Rüdiger und der Fleck starren sich an.
 
 > Er wischt. Der Fleck bleibt sachlich.
 
@@ -614,29 +634,25 @@ Knopf zu. Die Kamera ruckt heran.
 
 **Rüdiger: Das ham wa gleich.**
 
-Er holt einen Hochdruckreiniger, groß wie ein Feuerwehrauto. Der Strahl trifft die Scheibe, und das ganze Haus rutscht rückwärts die Straße hinunter.
+Er holt einen Hochdruckreiniger, groß wie ein Panzer. Der Strahl trifft die Scheibe, und das ganze Haus schießt rückwärts durch vier Städte.
 
-> Er nimmt den Hochdruckreiniger. Das Haus gibt nach.
+> Er nimmt den Hochdruckreiniger. Das Haus zieht um.
 
-Das Haus bleibt vor einem anderen Garten stehen. Rüdiger schaut auf die Scheibe. Der Fleck ist noch da.
+Das Haus steht jetzt am Meer. Fremde Leute bringen Kuchen vorbei und sagen Willkommen. Rüdiger schaut nur auf die Scheibe.
 
-> Das Haus ist umgezogen. Der Fleck auch.
+> Neue Stadt. Neue Nachbarn. Derselbe Fleck.
 
-Er lädt das ganze Haus auf einen Tieflader und fährt damit durch die Waschanlage. Bürsten schrubben die Dachziegel.
+Das Haus fährt auf einem Tieflader durch die Waschanlage. Bürsten schrubben die Dachziegel. Drinnen sitzt Gisela im Sessel, Schaum läuft durchs Zimmer, sie hebt kurz die Füße.
 
-> Waschanlage. Einmal Haus mit Unterboden.
+> Er fährt das Haus durch die Waschanlage. Gisela hebt die Füße.
 
-Im Wohnzimmer sitzt Gisela im Sessel und liest Zeitung. Vor allen Fenstern wirbelt Schaum. Sie blättert um.
+Sechs Hubschrauber ziehen einen Wischmopp, breit wie ein Fußballfeld, über eine Großstadt. Darunter steht eine riesige dunkle Kirche. Der Mopp fährt drüber. Sie ist schneeweiß.
 
-> Gisela sitzt noch drin. Sie liest den Wetterbericht.
+> Er nimmt den großen Mopp. Der Kölner Dom war gar nicht grau.
 
-Der Fleck ist noch da. Rüdiger hängt mit einem riesigen Abzieher unter einem Hubschrauber und zieht ein Hochhaus von oben bis unten sauber.
+Im obersten Stock eines Hochhauses fällt zum ersten Mal Licht ins Zimmer. Ein Chef im Anzug blinzelt. Er sitzt mit seinem Schreibtisch mitten in einem Schwimmbecken. Neben ihm macht jemand Wassergymnastik.
 
-> Er putzt das Hochhaus gleich mit. Man weiß ja nie.
-
-In der obersten Etage fällt plötzlich Sonne ins Zimmer. Ein Chef blinzelt. Neben ihm sitzt ein Mitarbeiter, den er noch nie gesehen hat.
-
-> Ein Chef sieht zum ersten Mal sein Büro. Es sind Leute drin.
+> Ein Chef sieht zum ersten Mal sein Büro. Es ist ein Hallenbad.
 
 Rüdiger dreht den Kopf nach links. Der Fleck wandert mit. Er schaut nach oben. Der Fleck ist jetzt mitten im Nebel.
 
@@ -644,24 +660,24 @@ Rüdiger dreht den Kopf nach links. Der Fleck wandert mit. Er schaut nach oben. 
 
 **Rüdiger: Das ham wa gleich.**
 
-Mit dem Abzieher zieht er vom Hubschrauber aus breite, saubere Streifen durch die Nebeldecke. Dahinter kommen Meer, Strand und ein fremdes Land zum Vorschein.
+Mit dem Mopp zieht er breite, saubere Streifen durch den Nebel. Dahinter kommt ein Land zum Vorschein. Eine Familie sitzt dort in Unterwäsche beim Frühstück und starrt herüber.
 
-> Er wischt den Nebel weg. Dahinter war Dänemark.
+> Er wischt den Nebel weg. Dahinter war Dänemark. Es war nicht angezogen.
 
-Der Leuchtturmwärter schaut in die klare Sonne, macht die Lampe aus, schließt die Tür ab und geht mit einem Badetuch zum Strand.
+Rüdiger wischt weiter. Ein Regenbogen. Ein Wisch, und er ist weg. Ein Kind lässt seinen Luftballon los. Noch ein Wisch, und der Ballon ist auch weg.
 
-> Der Leuchtturm hat Feierabend.
+> Der Regenbogen geht auch ab.
 
-Punkt zwei. Die Sonne scheint durch das Fenster. Die Scheibe ist so sauber, dass eine Taube dagegenfliegt und sich entschuldigt.
+Punkt zwei. Alles glänzt. Die Luft ist so sauber, dass eine Taube mitten im Himmel gegen nichts fliegt und sich entschuldigt.
 
-> Vierzehn Uhr. Die Scheibe ist sauber.
+> Vierzehn Uhr. Alles ist sauber. Vögel fliegen gegen die Luft.
 
-Gisela kommt, nimmt Rüdiger die Brille von der Nase, wischt einmal darüber und setzt sie ihm wieder auf.
+Gisela kommt, nimmt Rüdiger die Brille ab, wischt einmal darüber und setzt sie ihm wieder auf.
 
 > Der Fleck war leider auf seiner Brille.
 
-An der Wäscheleine hängt eine einzelne Socke. Daran steckt ein Zettel.
+Rüdiger schaut noch einmal durchs Fenster. Er sieht zum ersten Mal, dass sie am Meer wohnen. Auf der Leine hängt eine einzelne Socke mit einem Zettel.
 
-> Rüdiger muss eine Socke suchen. Der Waschsalon zittert.
+> Sie wohnen jetzt auf Sylt. Rüdiger muss eine Socke suchen. Der Waschsalon zittert.
 
 **Rüdiger: Das ham wa gleich.**

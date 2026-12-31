@@ -5,7 +5,7 @@ for b in re.split(r'^# ', '\n'.join((D/f).read_text() for f in ('01-05.txt','06-
     L = b.strip().split('\n'); n, t = L[0].split('|'); E = [z[2:] for z in L[1:] if z[0] == 'E']; r = sum(z == 'R' for z in L); w = sum(len(z.split()) for z in E)
     lang = [s for z in E for s in re.split(r'(?<=\.) ', z) if len(s.split()) > 9]
     print(n, t, '| Sätze', len(E), 'Wörter', w, 'Zeichen', len(' '.join(E)), 'R', r, *lang)
-    assert r == 3 and L[-1] == 'R' and 'zitter' in E[-1] and 'leider' in E[-2]
+    assert r == 3 and L[-1] == 'R' and 'zitter' in E[-1] and any('leider' in z for z in E[-3:])
     H += f'\n## Folge {n}: {t}\n\n' + '\n\n'.join('**Rüdiger: Das ham wa gleich.**' if z == 'R' else ('> ' if z[0] == 'E' else '')+z[2:] for z in L[1:]) + '\n'
     B = ['']
     for z in E: B = B[:-1]+[(B[-1]+' '+z).strip()] if len(B[-1])+len(z) < 499 else B+[z]
