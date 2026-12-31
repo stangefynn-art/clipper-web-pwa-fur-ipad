@@ -32,9 +32,9 @@ Eine Skischanze. Die Tonne schießt hinauf, hebt ab und fliegt über das ganze T
 
 > Er springt vier Kilometer. Punktabzug wegen Hausschuhen.
 
-Die Tonne bleibt kopfüber in einer Wolke stecken. Der Deckel geht auf. Über einer Fußgängerzone regnet es Windeln. Ein Mann mit Eistüte schaut nach oben. Sein Eis hat plötzlich zwei Kugeln mehr.
+Die Tonne bleibt kopfüber in einer Wolke stecken. Der Deckel geht auf. Über der ganzen Stadt regnet es Klopapier in langen Bahnen. Ein Mann mit Eistüte schaut nach oben. Er hört auf zu lecken.
 
-> Die Tonne parkt in einer Wolke. Über Bremen regnet es Windeln.
+> Die Tonne parkt in einer Wolke. Über Bremen regnet es Klopapier. Gebrauchtes.
 
 **Rüdiger: Das ham wa gleich.**
 

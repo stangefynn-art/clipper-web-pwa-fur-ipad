@@ -13,8 +13,8 @@ S Plötzlich Ruhe. Zwei Müllwerker sitzen auf ihrem Wagen, jeder mit einem Brot
 E Die Müllabfuhr macht Pause. Einer lebt noch.
 S Eine Skischanze. Die Tonne schießt hinauf, hebt ab und fliegt über das ganze Tal. Unten hält ein Richter eine schlechte Note hoch und zeigt empört auf Rüdigers Füße.
 E Er springt vier Kilometer. Punktabzug wegen Hausschuhen.
-S Die Tonne bleibt kopfüber in einer Wolke stecken. Der Deckel geht auf. Über einer Fußgängerzone regnet es Windeln. Ein Mann mit Eistüte schaut nach oben. Sein Eis hat plötzlich zwei Kugeln mehr.
-E Die Tonne parkt in einer Wolke. Über Bremen regnet es Windeln.
+S Die Tonne bleibt kopfüber in einer Wolke stecken. Der Deckel geht auf. Über der ganzen Stadt regnet es Klopapier in langen Bahnen. Ein Mann mit Eistüte schaut nach oben. Er hört auf zu lecken.
+E Die Tonne parkt in einer Wolke. Über Bremen regnet es Klopapier. Gebrauchtes.
 R
 S Er klappt eine Haushaltsleiter aus. Sie fährt aus und aus und aus, bis sie im Himmel verschwindet.
 E Er holt die kleine Leiter. Die große ist für drinnen.

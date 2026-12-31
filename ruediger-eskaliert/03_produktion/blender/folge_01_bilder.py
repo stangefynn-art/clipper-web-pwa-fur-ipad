@@ -33,10 +33,10 @@ def siedlung(seed=5):
     for q in G+HE+BL+B: q.location = (0,300,-50)
 def start():
     """Zeile 1: Rüdiger steht mit der Tonne am Gartentor."""
-    siedlung(); R = ruediger(0,.1); R.ort(-1.72,-.35,.03,.10); tonne((-.72,-.30,.03)); R.arme[1].setze(GRIFF); R.arme[0].setze(STEH_L); R.K.rotation_euler = (0,0,.12); taube((-.76,-.31,1.235),-.5); k = Kam(30); k((-2.35,-5.9,1.20),(-1.12,1,1.58),30,.02)
+    siedlung(); R = ruediger(0,.1); R.ort(-1.72,-.35,.03,.10); tonne((-.72,-.30,.03)); R.arme[1].setze(GRIFF); R.arme[0].setze(STEH_L); R.K.rotation_euler = (0,0,.12); taube((-.76,-.31,1.235),-.5); umland(48,True,7,30); luftdunst(); k = Kam(30); k((-2.35,-5.9,1.20),(-1.12,1,1.58),30,.02)
 def rad():
     """Zeile 2: Das Rad klemmt, Nahaufnahme am Boden, er rüttelt."""
-    siedlung(); R = ruediger(0,.1); A = gelenk('Kipp',None,(-1.05,-.45,.03)); A.rotation_euler = (-.10,.13,.35); B = tonne(); B.parent = A; R.ort(-1.25,.75,.03,.05); [a.setze(((a.s*.40,0,1.24),(a.s*.52,-.40,1.10),(a.s*.26,-.80,1.12))) for a in R.arme]; R.K.rotation_euler = (.42,0,.05); k = Kam(24); k((-2.05,-2.55,.34),(-1.02,.1,.92),24,.05)
+    siedlung(); R = ruediger(0,.1); A = gelenk('Kipp',None,(-1.05,-.45,.03)); A.rotation_euler = (-.10,.13,.35); B = tonne(); B.parent = A; R.ort(-1.25,.75,.03,.05); [a.setze(((a.s*.40,0,1.24),(a.s*.52,-.40,1.10),(a.s*.26,-.80,1.12))) for a in R.arme]; R.K.rotation_euler = (.42,0,.05); umland(48,True,7,30); luftdunst(); k = Kam(24); k((-2.05,-2.55,.34),(-1.02,.1,.92),24,.05)
 def schnitt(o, weg):
     """Entfernt alle Punkte, für die weg(Weltpunkt der Form) wahr ist."""
     import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b,geom=[q for q in b.verts if weg(q.co)],context='VERTS'); b.to_mesh(o.data); b.free(); return o
@@ -86,7 +86,7 @@ def gaerten():
     N.z((-2.1,13.2,.20),1.0,.40,'blau',32); N.z((-2.1,13.2,.41),.92,.02,'glas',32); [N.z((x,19,1.0),.04,2.0,'metall',8) for x in (-3.4,5.0)]; schlauch([(-3.4,19,1.95),(.8,19,1.80),(5,19,1.95)],.010,farbe('weiss')); [N.q((-2.9+.75*i,19,1.55),(.55,.02,.58),('orange','weiss','tuerkis','rot','weiss','gelb')[i%6]) for i in range(11) if i not in (4,5)]
     N.fertig(); L = Lauf(X); L(.42,lambda t: 13.6-V*t); grillplatz(-.75,12.0,0,.25,False,.35); [setattr(q,'location',(0,300,-50)) for q in G+HE+BL]
     for o,_a,_b,f in L.P: o.data.materials[0] = farbe('creme')
-    k = Kam(28); k((-1.6,2.6,.95),(.35,11.2,1.65),30,-.04)
+    umland(48,True,7,30); luftdunst(); k = Kam(28); k((-1.6,2.6,.95),(.35,11.2,1.65),30,-.04)
 def blitz():
     """Zeile 4: mit Grill durch die Innenstadt."""
     strasse(); verkehr(); passanten(leute(),GEHER)(.2,9); L = Lauf(.35); L(.42,lambda t: 13.6-V*t); B = gelenk('Blitzer',None,(-3.05,10.4,0)); B.rotation_euler[2] = .5; zylinder((0,0,.7),.07,1.4,mat('mast',(.05,.055,.07),.4),B); quader((0,0,1.75),(.60,.55,.92),mat('blitzkasten',(.95,.30,.04),.35),B,.07); [kugel((0,-.27,1.75+o),(.15,.06,.15),mat('linse',(.02,.05,.08),.05) if o < 0 else leucht('blitzlicht',(1,.97,.9),30),B) for o in (.20,-.18)]
@@ -169,22 +169,83 @@ def ballen(ort, s, seed=0, dicht=26):
     rnd = random.Random(seed); g = gelenk('Wolke',None,ort); g.scale = (s,)*3; k = mat('wolkenkern',(.93,.94,.97),1); d = dunst('wolkenrand',(.95,.96,1.0),.85); p_ = principled(k); p_.inputs['Emission Color'].default_value = (.62,.72,.95,1); p_.inputs['Emission Strength'].default_value = .35
     for i in range(dicht): a = rnd.uniform(0,6.3); q = rnd.random()**.6; x,y = 2.0*q*cos(a),1.0*q*sin(a); r_ = (.95-.45*q)*rnd.uniform(.8,1.1); z = .45*(1-q)+rnd.uniform(-.1,.35); kugel((x,y,z),r_*.86,k,g); kugel((x,y,z),r_*1.10,d,g)
     return g
-def windel(ort, rot, s=1):
-    g = gelenk('Windel',None,ort); g.rotation_euler = rot; g.scale = (s,)*3; w = mat('windel',(.93,.93,.95),.8); b = mat('windelb',(.12,.42,.80),.5); o = schnitt(kugel((0,0,0),(.32,.23,.27),w,g),lambda c: c.z > .45); q = o.modifiers.new('d','SOLIDIFY'); q.thickness = .10
-    ring((0,0,.115),1,.09,b,g,(0,0,0),(.288,.208,.30)); [quader((x*.19,-.198,.04),(.13,.03,.075),b,g,.01,(0,0,-x*.45)) for x in (-1,1)]; [ring((x*.235,0,-.10),.105,.022,b,g,(0,pi/2-x*.75,0)) for x in (-1,1)]; [kugel((x*.232,0,-.10),(.045,.095,.10),mat('beinloch',(.10,.09,.10),.9),g) for x in (-1,1)]
-    if hash((round(ort[0],2),round(ort[2],2)))%3: kugel((0,.02,-.155),(.11,.10,.125),mat('fleck',(.27,.12,.025),.7),g)
-    return g
+def luftdunst(d=1150, farbe_=(.50,.64,.86), staerke=.95, ab=60):
+    """Ferne Dinge werden blasser und blauer, wie in echter Luft. Als letztes in der Szene aufrufen."""
+    for m in list(bpy.data.materials):
+        if not m.node_tree: continue
+        nt = m.node_tree; N, V = nt.nodes, nt.links.new; p_ = next((n for n in N if n.type == 'BSDF_PRINCIPLED'),None); o = next((n for n in N if n.type == 'OUTPUT_MATERIAL'),None)
+        if not o or not o.inputs[0].links or any(n.type in ('BSDF_TRANSPARENT','BSDF_GLASS','EMISSION') for n in N): continue
+        alt = o.inputs[0].links[0].from_socket
+        c = N.new('ShaderNodeCameraData'); a = N.new('ShaderNodeMapRange'); a.inputs['From Min'].default_value = ab; a.inputs['From Max'].default_value = d; a.inputs['To Max'].default_value = .88; q = N.new('ShaderNodeMath'); q.operation = 'POWER'; q.inputs[1].default_value = .75; e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*farbe_,1); e.inputs[1].default_value = staerke; x = N.new('ShaderNodeMixShader')
+        V(c.outputs['View Distance'],a.inputs[0]); V(a.outputs[0],q.inputs[0]); V(q.outputs[0],x.inputs[0]); V(alt,x.inputs[1]); V(e.outputs[0],x.inputs[2]); V(x.outputs[0],o.inputs[0])
+def umland(y0=95, stadt_=True, seed=5, innen=0):
+    """Welt bis zum Horizont: Häuser, Felder, Wege, Wälder, Hügel. Es gibt keine Kante."""
+    rnd = random.Random(seed); n = 170; X = lambda i: 1500*math.copysign(abs(2*i/n-1)**1.7,2*i/n-1); Y = lambda j: y0-30+2100*(j/n)**1.8
+    H = lambda x,y: max(0,(hoch(x*.10,y*.10,3.1)+.55))*62*min(1,max(0,(y-y0-140)/900))**1.1+30*max(0,min(1,(y-y0-900)/900))+(abs(x)/260)**2*min(1,max(0,(y-y0)/300))*.6
+    v = [(X(i),Y(j),H(X(i),Y(j))-.14) for j in range(n+1) for i in range(n+1)]
+    T = [('acker%d'%k,t) for k,t in enumerate(((.62,1.0,.36),(1.7,1.25,.36),(.95,1.15,.40),(1.35,.85,.42),(.42,.72,.30),(1.9,1.6,.30)))]; M_ = [foto(a,'leafy_grass',11.0,t,.4,1.05,.3) for a,t in T]; W_ = foto('waldboden','leafy_grass',7.0,(.22,.42,.18),1,.8,.4); F = [[] for _ in range(7)]
+    def feld(x, y):
+        a = x*.94+y*.34+14*sin(y*.011); b = y*.94-x*.34+18*sin(x*.009); g = 62 if y < 700 else 120; i,j = int(a//g),int(b//(g*.7)); return 6 if hoch(x*.21,y*.21,1.3) > .85 else (i*7+j*13+i*j*3)%6
+    for j in range(n):
+        for i in range(n): k = j*(n+1)+i; F[feld((X(i)+X(i+1))/2,(Y(j)+Y(j+1))/2)].append((k,k+1,k+n+2,k+n+1))
+    for f,m in zip(F,M_+[W_]):
+        if f: o = netz(v,f,m); [setattr(q,'use_smooth',True) for q in o.data.polygons]
+    for sx in (-1,1): quader((sx*880,y0-200,-.16),(1720 if stadt_ else 1600,360,.02),M_[0],None,0)
+    BA = [baum(31),baum(32),baum(37)]
+    for b in BA:   # ferne Bäume: Äste weg, einfacher Stamm als Netz (spart viel Speicher)
+        for c in list(b.children):
+            if c.type == 'CURVE': bpy.data.objects.remove(c)
+        t_ = Netze(); t_.z((0,0,1.6),.12,3.2,'holz',8,.07); t_.fertig(b,0)
+    def pflanz(x, y, z, g): c,_ = kopie(BA[rnd.randrange(3)]); c.location = (x,y,z); c.scale = (g,g,g*rnd.uniform(.85,1.1)); c.rotation_euler[2] = rnd.uniform(0,6)
+    z_ = 0
+    for _ in range(9000):
+        x,y = rnd.uniform(-420,420),y0+20+900*rnd.random()**1.5
+        if abs(x) < y*.75+30 and feld(x,y) == 6: pflanz(x,y,H(x,y)-.3,rnd.uniform(1.8,3.0)); z_ += 1
+        if z_ > 620: break
+    for k in range(9):   # Alleen und Feldhecken
+        a = rnd.uniform(-.5,.5); x = rnd.uniform(-160,160); y = y0+60+k*42
+        for q in range(22): pflanz(x+q*7*cos(a),y+q*7*sin(a),H(x+q*7*cos(a),y+q*7*sin(a))-.2,rnd.uniform(1.0,1.6))
+    N = Netze()
+    def haus(x, y, z, b, t, h, w, f, dach):
+        c,d = cos(w),sin(w); P_ = lambda a,e,q: (x+a*c-e*d,y+a*d+e*c,z+q); N.q((x,y,z+h/2),(b,t,h),f,w); vv,ff = N._l(dach,False); k = len(vv); g = t*.42; vv += [P_(s*(b/2+.3),e,q) for s in (-1,1) for e,q in ((-t/2-.4,h-.25),(0,h+g),(t/2+.4,h-.25))]; ff += [(k,k+3,k+4,k+1),(k+1,k+4,k+5,k+2)]; vv,ff = N._l(f,False); k = len(vv); vv += [P_(s*b/2,e,q) for s in (-1,1) for e,q in ((-t/2,h),(0,h+g-.15),(t/2,h))]; ff += [(k,k+1,k+2),(k+3,k+5,k+4)]
+        N.q(P_(b*.25,t*.18,h+g*.8),(.7,.7,1.6),'putz3',w)
+        for s in (-1,1):
+            for e in range(int(h//2.7)):
+                for u in range(int(b//2.3)): N.q(P_(-b/2+1.3+u*2.3,s*(t/2+.02),1.6+e*2.7),(1.0,.06,1.35),'zimmer',w); N.q(P_(-b/2+1.3+u*2.3,s*(t/2+.05),.86+e*2.7),(1.25,.16,.10),'creme',w)
+    def ok(x, y): return abs(x) > innen or y > y0+8
+    if stadt_:
+        for yy in range(-24,int(y0)+95,15):   # Häuserblöcke neben und hinter der Hauptstraße
+            for q in range(-10,11):
+                x = q*13.5+(yy%4)+rnd.uniform(-1.5,1.5); y = yy+rnd.uniform(-1.5,1.5); dicht = 1-max(0,(math.hypot(x,(y-30)*.8)-70)/75)
+                if not ok(x,y) or rnd.random() > dicht*.95: continue
+                haus(x,y,H(x,y)-.1,rnd.uniform(8,11.5),rnd.uniform(7,8.5),rnd.choice((5.4,5.4,8.1,8.1,10.8)),rnd.choice((0,pi/2,pi,.08)),'putz%d'%rnd.randrange(7),rnd.choice(('ziegel','ziegel','ziegel','schiefer')))
+                if rnd.random() < .8: pflanz(x+rnd.choice((-6.8,6.8)),y+rnd.uniform(-4,4),0,rnd.uniform(.8,1.3))
+        for yy in range(-31,int(y0)+90,30): [N.q((sx*82,yy+.2,-.06),(118,4.4,.06),'grau') for sx in (-1,1)]
+    for cx,cy in ((-190,y0+330),(150,y0+260),(330,y0+560),(-60,y0+620)):   # Dörfer in der Ferne
+        for _ in range(26): x,y = cx+rnd.gauss(0,26),cy+rnd.gauss(0,18); haus(x,y,H(x,y)-.3,rnd.uniform(8,11),8,5.4,rnd.uniform(0,3),'putz%d'%rnd.randrange(7),'ziegel')
+        N.z((cx,cy,H(cx,cy)+8),2.4,18,'putz5',4); N.z((cx,cy,H(cx,cy)+22),2.9,11,'schiefer',8,.05)
+    N.fertig(None,0); [setattr(b,'location',(0,300,-60)) for b in BA]; return H
+def klorolle(ort, rot, s=1, lang=3.0, seed=0):
+    """Klopapierrolle im freien Fall, die Bahn weht nach oben."""
+    g = gelenk('Rolle',None,ort); g.rotation_euler = (0,0,rot); g.scale = (s,)*3; w = mat('klopapier',(.92,.92,.93),.9); pp = mat('papprolle',(.42,.26,.13),.85); n = 40
+    kipp = gelenk('Kipp',g); kipp.rotation_euler = (.25,.35,0)
+    v = [(x,r*cos(a*2*pi/n),r*sin(a*2*pi/n)) for x,r in ((-.17,.075),(-.17,.21),(.17,.21),(.17,.075)) for a in range(n)]; netz(v,[(k*n+a,k*n+(a+1)%n,(k+1)*n+(a+1)%n,(k+1)*n+a) for k in range(3) for a in range(n)],w,kipp)
+    v = [(x,.074*cos(a*2*pi/n),.074*sin(a*2*pi/n)) for x in (-.172,.172) for a in range(n)]; netz(v,[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)],pp,kipp)
+    m = 70; v = []
+    for i in range(m+1):
+        u = i/m; z = lang*u; x = .28*sin(u*lang*1.9+seed)*u**.6; y = .205+.30*sin(u*lang*2.6+seed*2)*u**.7; d = .9*u*sin(u*lang*1.3+seed); v += [(x-.165*cos(d),y-.165*sin(d),z),(x+.165*cos(d),y+.165*sin(d),z+.03*sin(i))]
+    o = netz(v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(m)],w,kipp); [setattr(q,'use_smooth',True) for q in o.data.polygons]; return g
 def wolke():
     """Zeile 7: Die Tonne parkt in einer Wolke, über Bremen regnet es Windeln."""
     strasse(); verkehr(); passanten(leute(),GEHER)(.2,60); rnd = random.Random(5); g = ballen((.3,6,27.5),1.35,3); T = tonne(); T.location = (.55,5.0,30.4); T.rotation_euler = (pi-.42,.25,.35); T.scale = (1.25,)*3
     for o in T.children:
         if abs(o.location.z-1.17) < .01: o.location = (0,-.62,1.32); o.rotation_euler = (1.35,0,0)
     ballen((-6.5,20,24),1.3,8); ballen((7.5,26,26),1.5,11)
-    for i in range(24): z = 28.0-19*rnd.random()**1.2; r_ = .5+.06*(29-z); windel((.35+rnd.gauss(0,1)*r_,3.9+rnd.gauss(0,.8)*r_,z),(rnd.uniform(0,6),rnd.uniform(0,6),rnd.uniform(0,6)),1.7)
-    windel((-1.35,-.55,29.35),(.30,.25,-.25),1.5); windel((1.55,.6,28.1),(-.35,-.5,.45),1.6); k = Kam(28); k((-.9,-3.6,32.2),(.30,6.2,26.6),27,.04)
+    for i in range(20): z = 24.5-18*rnd.random()**1.1; r_ = .8+.11*(29-z); klorolle((.35+rnd.gauss(0,1)*r_,3.9+rnd.gauss(0,.7)*r_,z),rnd.uniform(0,6),rnd.uniform(1.3,1.8),rnd.uniform(1.2,2.0),i*1.3)
+    klorolle((-1.30,-.35,28.35),.5,1.35,.95,1); klorolle((1.75,.9,27.2),-.4,1.5,1.2,2.4); umland(100,True,5,24); luftdunst(); k = Kam(28); k((-.9,-3.6,32.2),(.30,6.2,26.6),27,.04)
 def leiterbild():
     """Zeile 8: die kleine Leiter."""
-    strasse(); verkehr((3,4)); passanten(leute(),GEHER)(.2,9); L = leiter(200); L.location = (.45,9.2,0); L.rotation_euler = (.0,0,0); bpy.data.materials['leiter'].node_tree.nodes; ballen((.6,10.2,31),2.3,3); T = tonne((.9,8.3,33.0)); T.scale = (1.6,)*3; T.rotation_euler = (pi-.5,.3,.2)
+    strasse(); verkehr((3,4)); passanten(leute(),GEHER)(.2,9); L = leiter(200); L.location = (.45,9.2,0); L.rotation_euler = (.0,0,0); ballen((.6,10.2,31),2.3,3); principled(bpy.data.materials['wolkenkern']).inputs['Emission Strength'].default_value = 1.1; [setattr(n.inputs[0],'default_value',(.80,.66,1.0,1)) for n in bpy.data.materials['wolkenrand'].node_tree.nodes if n.type == 'BSDF_DIFFUSE']; T = tonne((.9,8.3,33.0)); T.scale = (1.6,)*3; T.rotation_euler = (pi-.5,.3,.2)
     R = ruediger(3,.4); R.knie_an(); R.ort(.45,8.62,2.05,pi); R.arme[0].setze(((-.40,0,1.24),(-.58,-.22,1.40),(-.28,-.50,1.75))); R.arme[1].setze(((.40,0,1.24),(.60,-.24,1.18),(.28,-.50,1.38))); R.K.rotation_euler = (.10,0,-1.15)
     k = Kam(24); k((-.35,2.9,.75),(.35,9.0,5.1),21,.02)
 umgebung.M = {f.__name__: f for f in (start,rad,gaerten,blitz,pause,schanze,wolke,leiterbild)}
