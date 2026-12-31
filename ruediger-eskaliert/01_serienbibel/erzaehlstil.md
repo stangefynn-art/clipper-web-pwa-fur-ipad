@@ -37,3 +37,4 @@ Fester Schluss: "Rüdiger muss [nächste Aufgabe]. [Ort] zittert." Danach Rüdig
 - **Knopf-Ritual:** nur noch einmal pro Folge, beim ersten "Das ham wa gleich."
 - **Look:** Fotomaterialien, volle Umgebung, echtes Tageslicht. Maßstab sind die Bilder aus `03_produktion/blender/umgebung.py`.
 - **Ablauf:** erst Standbilder zeigen, dann bewegen.
+- **Rüdigers Satz ist fertig:** `03_produktion/ton/aufnahmen/das_ham_wa_gleich.wav`, in allen Folgen gleich. Flott, fast auf einer Tonhöhe, am Ende sanft fallend. Nicht dehnen, nicht zusätzlich betonen.

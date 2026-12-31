@@ -11,6 +11,7 @@
 | Stimme "Kerstin" (de_DE-kerstin-low) | github.com/rhasspy/dataset-voice-kerstin, Modell rhasspy/piper-voices | Daten CC0 | Frau Petersen |
 | Fotomaterialien und Himmel | Poly Haven, geladen über huggingface.co/datasets/hanshuo123i/polyhaven-textures-1k und Azily/polyhaven_outdoor | CC0 | Häuser, Straßen, Rinde, Himmel |
 | Erzählerstimme | vom Kanalinhaber mit Fish Audio erzeugt | **Nutzungsrechte des Tarifs und der gewählten Stimme prüfen** | Erzähler |
+| Rüdigers Satz "Das ham wa gleich." | Stimme: Qwen3-TTS nach Vorlage Thorsten Müller. Betonung vom Kanalinhaber vorgesprochen | CC0 / Apache 2.0 | alle Folgen |
 | Schrift Baloo 2 | github.com/google/fonts, ofl/baloo2 | SIL OFL | Untertitel, Anzeigen |
 | 3D-Modelle, Geräusche | selbst erzeugt | eigen | überall |
 | Musik "ACIDTEKK", HELLBLADE & MATORO | TikTok, Bereich "Commercial sounds" | **nicht frei**, nur innerhalb von TikTok | Hintergrundmusik, wird in TikTok hinzugefügt |
