@@ -46,13 +46,13 @@ Ein Fahrgast schaut aus dem Flugzeugfenster. Rüdiger klettert vorbei und nickt.
 
 > Reihe zwölf bekommt Würstchen. Die Aussicht war gratis.
 
-Oben gibt Rüdiger der Tonne einen Schubs mit dem Hausschuh. Sie fällt wie ein Komet und schlägt ins Meer ein. Das ganze Meer springt hoch und fliegt nach Süden.
+Oben gibt Rüdiger der Tonne einen Schubs mit dem Hausschuh. Sie fällt wie ein Komet und schlägt ins Meer ein. Das ganze Meer springt hoch und fliegt nach Osten.
 
-> Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich.
+> Ein sanfter Tritt. Die Nordsee ist jetzt in Sibirien.
 
-Ein Bergbauer steht vor seiner Almhütte. Vor ihm Brandung, Möwen und Krabbenkutter. Er dreht das Schild an der Hütte um. Darauf steht jetzt: Strandkorb, zwanzig Euro.
+Sibirien. Tiefer Schnee, eine Holzhütte. Davor plötzlich Brandung, Möwen und ein Krabbenkutter. Ein Mann mit dicker Fellmütze stellt ein Schild auf: Strandkorb, zwanzig Rubel. Im ersten Strandkorb sitzt schon ein Bär. Mit Sonnenbrille und Eis.
 
-> Tirol vermietet Strandkörbe. Seit vier Sekunden.
+> Russland vermietet Strandkörbe. Minus vierzig Grad. Meerblick.
 
 Dann kommt alles zurück, als Welle, höher als der Kirchturm. Oben auf der Tonne surft Rüdiger, die Hände in den Taschen.
 

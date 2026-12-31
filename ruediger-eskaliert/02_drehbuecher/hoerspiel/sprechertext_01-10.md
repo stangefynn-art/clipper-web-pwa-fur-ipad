@@ -11,7 +11,7 @@ Rüdiger bringt die Tonne raus. Drei Meter. Zwei Minuten. Das Rad klemmt. Es suc
 
 Teil 2
 ```
-Ein sanfter Tritt. Die Nordsee ist jetzt in Österreich. Tirol vermietet Strandkörbe. Seit vier Sekunden. Rüdiger surft nach Hause. Rechts vor links. Acht Uhr. Die Tonne steht. Das war der Wal. Heute ist leider Altpapier. Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
+Ein sanfter Tritt. Die Nordsee ist jetzt in Sibirien. Russland vermietet Strandkörbe. Minus vierzig Grad. Meerblick. Rüdiger surft nach Hause. Rechts vor links. Acht Uhr. Die Tonne steht. Das war der Wal. Heute ist leider Altpapier. Die Würstchen sind durch. Rüdiger muss Brötchen holen. Deutschland zittert.
 ```
 
 ## Folge 2: Rüdiger holt Brötchen
