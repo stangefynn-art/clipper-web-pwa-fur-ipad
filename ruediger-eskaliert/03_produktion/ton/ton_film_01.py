@@ -20,35 +20,33 @@ def lauf(n, a, b, db=-24):
     g(n, a, '105053', db, 0, b-a, .85, loop=True, ab=.2); g(n, a, '389658', db+1, 2.2, b-a, 1.1, ab=.2)
 def ruckel(n):
     for q in (0,.30,.62): g(n, s(n)+q, '389665', -21, .35, .5, .7)
-g('start',0,'389742',-33,0,D['start'],loop=True,ab=.3); g('start',2.95,'414671',-24,pan=.3)
-for c in (.18,.62,1.05,1.42): g('rad',c-.10,'399453',-25,.4+c*.4,.26,1.35); g('rad',c,'427390',-29,0,.35)
+def rollt(n, a, b, db=-26): g(n, a, '105053', db, 0, b-a, 1.25, loop=True, ab=.1)   # E-Roller
+g('start',0,'389742',-33,0,D['start'],loop=True,ab=.3); tb = s('start',1)+.35; g('start',tb,'426256',-28,.3,.5); g('start',tb+.02,'414671',-23,pan=.3)
+tf = s('sultan')-.10; g('sultan',0,'389742',-36,0,.6); g('sultan',.45,'411841',-20,3.2,1.0,1.4,an=.3,ab=.2,pan=.5); rollt('sultan',.45,tf-.1,-24); g('sultan',tf-.45,'340606',-17,.2,.5,1.3); g('sultan',tf-.03,'402238',-14,0,.5,.7); g('sultan',tf,'332668',-11,0,.5,.8); g('sultan',tf,'435414',-22,0,.8,.6); g('sultan',tf+.80,'418229',-24,.2,.4,2.2)
+w = s('platz')+.55; g('platz',w-.1,'402238',-19,0,.5,1.4); g('platz',w+.05,'426256',-24,.5,.5); g('platz',w+.42,'405705',-17,0,.5); g('platz',0,'389742',-38,0,D['platz'],loop=True)
+g('wette',0,'407029',-29,1,D['wette']); [g('wette',q*.28+.3,'341937',-25,q*.3,.22,1.6) for q in range(int(D['wette']/.28)-1)]; g('wette',.32,'332668',-18,0,.5,.6)
+for c in (.18,.62,1.05,1.42): g('rad',c-.10,'399453',-25,.4+c*.4,.26,1.35); g('rad',c,'427390',-28,0,.35)
 g('knopf',.46,'418229',-15,.2,.5,1.5); g('knopf',.10,'426256',-31,.5,.4); ruckel('knopf')
-g('gaerten',0,'109359',-14,.95,.6); lauf('gaerten',0,D['gaerten'])
-for i,q in enumerate((34,28,23,18,13.4)): t = (39.5-.55-q)/9.6; g('gaerten',t,('109359','164472','354095','406278','164472')[i],-16,1.0 if i == 0 else 0,.6,pan=(-.3,.3,-.2,.2,0)[i]); g('gaerten',t,'332668',-18,0,.4)
-g('gaerten',1.6,'341937',-27,0,D['gaerten']-1.6,an=.5)
-tf = s('blitz')+.62
-g('blitz',0,'319184',-34,2,D['blitz'],an=.02,ab=.2); lauf('blitz',0,tf+.35); g('blitz',.5,'406164',-29,.2,.9,pan=-.5); g('blitz',tf-.04,'398412',-15); g('blitz',tf,'428904',-24,.8,.7); g('blitz',tf+.02,'411841',-18,3.9,1.2,1.3,an=.2,ab=.5); g('blitz',tf+.4,'341937',-29,0,D['blitz']-tf-.4,an=.2)
-t1 = s('pause',1); g('pause',0,'319184',-40,4,D['pause']); g('pause',0,'428931',-25,2,D['pause'],.9); g('pause',t1-.7,'411841',-21,3.7,1.5,1.3,.3,.4,.6); g('pause',t1-.15,'138029',-26,0,1.0); g('pause',D['pause']-.35,'406278',-22,0,.3)
-g('schanze',0,'407029',-23,4.8,D['schanze'],an=.05,ab=.2); g('schanze',.05,'402238',-18,0,1.2,.7); g('schanze',.4,'432329',-27,.4,1.8,an=.2,ab=.5)
-for q in (s('schanze',1)-.55,s('schanze',1)-.35,s('schanze',1)+.10): g('schanze',q,'406278',-22,0,.3,1.3)
-g('schanze',s('schanze',1)+.2,'333392',-25,.2,D['schanze']-s('schanze',1)-.2,ab=.2)
-g('wolke',0,'402238',-17,0,.5,1.2); g('wolke',.38,'389665',-15,.3,.7,.6); g('wolke',.95,'397449',-22,.2,.5); g('wolke',1.4,'426256',-29,.3,3.2,.9,an=.2,ab=.6); g('wolke',0,'407029',-34,0,D['wolke'],an=.3,ab=.3)
-g('ham2',0,'426256',-33,.3,D['ham2']); ruckel('ham2')
-g('leiter',.04,'386203',-20,0,.5)
-for i in range(16): g('leiter',.45+.5*(i/16)**.45,'386203',-24+i*.3,0,.12,1+.06*i)
-g('leiter',.95,'332668',-15,0,.4,.8); g('leiter',.95,'427390',-22)
-for i in range(int((D['leiter']-1.1)*6)): g('leiter',1.1+i/6,'406278',-29,0,.12,1.2+.1*(i%2),pan=(-.2,.2)[i%2])
-g('flug',0,'418385',-30,2,D['flug'],ab=.05); [g('flug',.05+i/6,'406278',-31,0,.12,1.3,af=',lowpass=f=1500') for i in range(5)]; g('flug',1.05,'418229',-21,.2,.4,1.8); g('flug',s('flug',1),'341937',-30,0,D['flug']-s('flug',1),af=',lowpass=f=2500')
-tk = s('tritt')+.55; g('tritt',0,'407029',-32,0,D['tritt']); g('tritt',tk-.2,'395342',-19,0,.4); g('tritt',tk,'405705',-13,0,.6); g('tritt',tk,'427390',-17); g('tritt',tk+.05,'402238',-18,.1,.7,.8)
-g('nordsee',0,'425074',-33,0,D['nordsee'],ab=.2); g('nordsee',0,'162408',-20,0,.5,1.2,an=.02,ab=.1); g('nordsee',.48,'435414',-13,0,.9,.75); g('nordsee',.52,'417752',-19,.4,1.0,.8,ab=.5); g('nordsee',.8,'174892',-31,3,1.5); g('nordsee',D['nordsee']-1.05,'431390',-18,0,1.05,.9,an=.2,ab=.1); g('nordsee',D['nordsee']-.45,'190580',-24,.2,.4)
-g('russland',0,'407029',-29,0,D['russland'],ab=.2); g('russland',.4,'425074',-29,1,D['russland']-.4,an=.2,ab=.3); g('russland',.53,'332668',-14,0,.4,1.1); g('russland',.53,'406278',-17,0,.3); g('russland',1.0,'174892',-28,5.5,1.2); g('russland',s('russland',2)+.05,'233171',-24,0,.9,.7)
-th = s('welle',1)-.15; g('welle',0,'431390',-28,0,th,.6,an=.3,ab=.4); g('welle',0,'425074',-27,.5,D['welle'],an=.3,ab=.2); g('welle',th,'417752',-24,.5,1.8,ab=.5); g('welle',th+.15,'406164',-22,.2,.7,pan=.3); g('welle',.9,'420716',-32,1.0,1.4,ab=.4); g('welle',D['welle']-.75,'417752',-15,.5,.75,.8)
-g('wal',0,'222879',-26,0,1.2,ab=.4); g('wal',0,'389742',-38,0,D['wal'],loop=True); g('wal',s('wal',1)-.38,'435257',-17,0,1.5,.42,ab=.3,af=',lowpass=f=1400'); g('wal',D['wal']-1.0,'417752',-30,.8,.9)
-ta = s('altpapier')+.05; g('altpapier',0,'389712',-22,0,ta+.1,ab=.1); g('altpapier',ta-.35,'393663',-18,.5,1.4,ab=.6); g('altpapier',ta,'389742',-37,0,D['altpapier']-ta)
-g('ende',.08,'402238',-22,.2,.5,1.3); g('ende',.1,'341937',-28,0,D['ende']-.1); g('ende',s('ende',1)-.1,'426256',-25,.5,.6); g('ende',0,'389742',-38,0,D['ende'],loop=True); ruckel('ham3')
-V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -18.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.74*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
+g('stoss',.28,'395342',-20,0,.3); g('stoss',.52,'332668',-9,0,.6,.7); g('stoss',.52,'435414',-15,0,1.0,.8); g('stoss',.53,'109359',-13,.95,.7); g('stoss',.62,'354095',-17); g('stoss',.55,'427390',-14); g('stoss',.6,'411841',-17,3.9,1.2,1.3,ab=.5); g('stoss',.75,'333412',-20,0,.6,.8,pan=.4)
+def rasen(n, a, b, db=0): lauf(n,a,b,-22+db); g(n,a,'386384',-25+db,0,b-a,.8,loop=True,an=.2,ab=.1); g(n,a,'407029',-25+db,1,b-a,1.4,an=.2,ab=.1)
+rasen('lauf',0,D['lauf']); g('lauf',.35,'402238',-17,0,.6,.8); [g('lauf',q,'411841',-21,3.9,.6,1.7,pan=(-1)**i*.7,an=.1,ab=.3) for i,q in enumerate((1.2,1.7,2.1,2.45,2.8,3.1)) if q < D['lauf']-.2]
+tb = .42; rasen('blitz',0,tb+.3); g('blitz',tb-.04,'398412',-12); g('blitz',tb,'428904',-21,.8,.7); g('blitz',tb+.02,'411841',-15,3.9,1.2,1.4,an=.05,ab=.5); g('blitz',0,'319184',-36,2,D['blitz'],an=.02,ab=.2); g('blitz',s('blitz',1)-.05,'406278',-22,0,.3,1.3)
+t1 = s('ueber',1); rasen('ueber',0,D['ueber'],-3); rollt('ueber',0,D['ueber'],-23); [g('ueber',t1-.15+.385*q,'418229',-19,.2,.12,2.4) for q in range(4) if t1+.385*q < D['ueber']-.1]; g('ueber',D['ueber']-.45,'411841',-15,3.7,.45,1.7,an=.05,ab=.1,pan=-.4)
+tr = min(1.35,D['rampe']*.45); rasen('rampe',0,tr+.5,-2); g('rampe',tr,'427390',-13); g('rampe',tr,'340606',-14,0,.4,1.1); g('rampe',tr+.26,'402238',-12,0,.7,.7); g('rampe',tr+.28,'162408',-19,0,D['rampe']-tr-.28,1.1,an=.05); g('rampe',tr+.55,'340606',-20,.4,.6,1.6)
+g('steckt',0,'162408',-20,0,D['steckt'],.7,an=.1,ab=.3); g('steckt',.2,'402238',-16,0,.5,1.2); g('steckt',.62,'332668',-9,0,.5,.8); g('steckt',.62,'427390',-12); g('steckt',.63,'435414',-19,0,1,.9); g('steckt',.75,'397449',-24,.2,.5)
+g('ham2',0,'319184',-36,3,D['ham2']); ruckel('ham2'); s2 = s('hoch',2); rasen('hoch',0,D['hoch']-.55,-3); [g('hoch',.2+q*.31,'332668',-22,0,.25,1.5+.1*(q%3),pan=(-1)**q*.3) for q in range(int((D['hoch']-.9)/.31))]; g('hoch',s2+.25,'418229',-19,.2,.4,2.6,pan=.3); g('hoch',s2+.7,'398412',-22,pan=.3); g('hoch',D['hoch']-.55,'402238',-12,0,.55,.7)
+g('flug',0,'418385',-29,2,D['flug'],ab=.05); [g('flug',.05+i/6,'406278',-29,0,.12,1.3,af=',lowpass=f=1500') for i in range(6)]; g('flug',D['flug']-.95,'386203',-22,0,.2); g('flug',D['flug']-.68,'332668',-15,0,.3,1.4)
+t1 = s('tritt',1); tk = t1+.62; g('tritt',0,'407029',-26,0,D['tritt']); g('tritt',0,'162408',-29,0,D['tritt'],.7); [g('tritt',q,'399453',-23,.5,.24,1.3) for q in (.3,.7,1.1) if q < t1-.3]; g('tritt',tk-.2,'395342',-16,0,.4); g('tritt',tk,'332668',-8,0,.6,.7); g('tritt',tk,'427390',-13); g('tritt',tk,'435414',-15,0,1.0,.9); g('tritt',tk+.08,'402238',-14,.1,.7,.8)
+ti = D['komet']-.62; g('komet',0,'386384',-20,0,ti,.6,loop=True,an=.3,ab=.05); g('komet',0,'162408',-20,0,ti,.8,an=.6,ab=.05); g('komet',ti,'435414',-8,0,.62,.55); g('komet',ti,'332668',-10,0,.6,.6); g('komet',ti+.03,'417752',-17,.4,.59,.7)
+g('held',0,'407029',-20,0,D['held'],1.5,ab=.1); g('held',0,'435414',-20,.3,1.2,.5,ab=.6); g('held',.05,'402238',-15,0,.6,.7); g('held',D['held']-.6,'411841',-17,3.7,.6,1.5,an=.2,ab=.1)
+th = s('welle',1)-.1; g('welle',0,'398038',-12); g('welle',0,'431390',-22,0,th,.6,an=.1,ab=.4); g('welle',0,'425074',-22,.5,D['welle'],an=.1,ab=.2); g('welle',th,'417752',-20,.5,1.8,ab=.5); g('welle',th+.15,'406164',-21,.2,.7,pan=.3); g('welle',.9,'420716',-28,1.0,1.4,ab=.4); g('welle',D['welle']-.75,'417752',-13,.5,.75,.8)
+t1 = s('duell',1); g('duell',0,'425074',-22,3,D['duell'],1.2); g('duell',.1,'417752',-22,.4,1.4); g('duell',D['duell']-.9,'174892',-28,3,.9); [g('duell',t1+.2+.18*q,'406278',-19,0,.12,1.8) for q in range(3)]
+th = s('ankunft')+1.0; g('ankunft',0,'425074',-19,.5,th+.4,.9,ab=.5); g('ankunft',0,'431390',-22,0,th-.2,.7,ab=.3); g('ankunft',th-.35,'417752',-15,.4,1.6,.9,ab=.6); g('ankunft',th,'427390',-12); g('ankunft',th,'332668',-13,0,.4,.9); g('ankunft',th+.2,'222879',-25,0,1.8,ab=.6); g('ankunft',th-.1,'402238',-20,0,.6,1.3,pan=-.5); [g('ankunft',th+.2+.39*q,'398038',-26,0,.2,1.7) for q in range(6)]
+t1 = s('alt',1); g('alt',0,'389712',-20,0,1.0,ab=.15); g('alt',.60,'393663',-17,.5,1.3,ab=.6); g('alt',1.5,'406278',-20,0,.3); g('alt',1.65,'426256',-23,.5,.8); g('alt',2.3,'427390',-22); g('alt',t1,'402238',-21,0,.4,1.4); g('alt',t1+1.25,'332668',-13,0,.4,.9); g('alt',t1+1.3,'432329',-28,.4,1.2,ab=.3); g('alt',D['alt']-1.2,'389712',-24,2,1.2,1.1); g('alt',0,'389742',-38,0,D['alt'],loop=True)
+g('ende',0,'402238',-14,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',.30,'426256',-24,.5,.4); t1 = s('ende',1); rollt('ende',max(0,t1-.1),min(D['ende'],t1+1.9),-25); ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
+V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -18.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.42*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
 if sys.argv[4] != '-':
-    m = lade(sys.argv[4], max(0, 7.45-A['gaerten']), None); v = max(0, A['gaerten']-7.45); m = np.concatenate([np.zeros(int(v*R)), pegel(m, -31)]); k = int(1.0*R)   # Drop genau auf den ersten Schubs
+    m = lade(sys.argv[4], max(0, 7.45-(A['stoss']+.52)), None); v = max(0, (A['stoss']+.52)-7.45); m = np.concatenate([np.zeros(int(v*R)), pegel(m, -20)]); k = int(1.0*R)   # Drop genau auf den ersten Schubs
     while len(m) < N: m = np.concatenate([m[:-k], m[-k:]*np.linspace(1,0,k)+m[int(16*R):int(17*R)]*np.linspace(0,1,k), m[int(17*R):]])
     O += (rand_(m[:N], .3, .8)*duck)[:,None]
 sf.write(sys.argv[5], np.tanh(O*1.1)*.9, R); print('dauer', round(N/R,2), 'Clips', ' '.join(sorted(QUELLEN)))

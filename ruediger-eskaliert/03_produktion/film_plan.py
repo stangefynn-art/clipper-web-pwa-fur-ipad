@@ -1,35 +1,69 @@
-"""Schnittplan von Folge 1 aus dem Sprechertext. Erzeugt Platzhalterstimme, Schnittzeiten und Untertitel.
-Aufruf: python film_plan.py <Stimmenordner> <Ausgabeordner>   -> stimme.wav, plan.json
-Mit fertigem Erzähler (ElevenLabs) nur sprich() ersetzen, alle Schnitte passen sich von selbst an."""
-import sys, json, re, wave, pathlib, numpy as np
-SR = 44100; HIER = pathlib.Path(__file__).parent
+"""Schnittplan von Folge 1 aus den Erzähleraufnahmen: Stimme, Schnittzeiten, Untertitel.
+Aufruf: python film_plan.py <Ordner mit <Einstellung>_<Nr>.wav> <Ausgabeordner>   -> stimme.wav, plan.json
+Mehrere Fassungen je Einstellung: Die Spracherkennung wählt die verständlichste. Fehlt eine Aufnahme, wird ihre Länge geschätzt."""
+import sys, json, re, wave, pathlib, difflib, numpy as np
+SR = 44100; HIER = pathlib.Path(__file__).parent; TEMPO = 1.14
 # Einstellung, Vorlauf, Nachlauf (Sekunden), Sätze. R = Rüdigers Satz
-FILM = [('start',.75,.25,'Rüdiger bringt die Tonne raus.|Drei Meter.|Zwei Minuten.'),('rad',.45,.35,'Das Rad klemmt.|Es sucht Streit.'),('knopf',.85,.25,'R'),
- ('gaerten',.55,.45,'Er schiebt mit Gefühl.|Das Gefühl ist Wut.'),('blitz',.75,.75,'Er wird geblitzt.|Zu Fuß.'),('pause',.45,.55,'Die Müllabfuhr macht Pause.|Einer lebt noch.'),
- ('schanze',.50,.45,'Er springt vier Kilometer.|Punktabzug wegen Hausschuhen.'),('wolke',.45,.30,'Die Tonne parkt in einer Wolke.|Über Bremen regnet es Klopapier.|Gebrauchtes.'),('ham2',.45,.25,'R'),
- ('leiter',.35,.35,'Er holt die kleine Leiter.|Die große ist für drinnen.'),('flug',.55,.45,'Reihe zwölf bekommt Würstchen.|Die Aussicht war gratis.'),('tritt',.20,.25,'Ein sanfter Tritt.'),('nordsee',.95,.65,'Die Nordsee ist jetzt in Sibirien.'),
- ('russland',.35,.35,'Russland vermietet Strandkörbe.|Minus vierzig Grad.|Meerblick.'),('welle',.80,.90,'Rüdiger surft nach Hause.|Rechts vor links.'),('wal',.35,.40,'Acht Uhr.|Die Tonne steht.|Das war der Wal.'),
- ('altpapier',.70,.50,'Heute ist leider Altpapier.'),('ende',.45,.30,'Die Würstchen sind durch.|Rüdiger muss Brötchen holen.|Deutschland zittert.'),('ham3',.40,.70,'R')]
+FILM = [('start',.55,.10,'Rüdiger muss die Mülltonne rausbringen.|Sie muss drei Meter vor, und er hat noch drei Minuten.'),('sultan',1.75,.75,'Das ist Sultan.|Sein Nachbar.'),
+ ('platz',.20,.25,'Er hat Rüdigers Platz schon reserviert.|Mit einem Handtuch.'),('wette',.25,.35,'Wer um acht da steht, bekommt den Platz.'),('rad',.25,.10,'Leider klemmt ein Rad.'),('knopf',.85,.15,'R'),
+ ('stoss',.15,.35,'Er drückt ein kleines bisschen zu fest.'),('lauf',.20,.05,'Rüdiger rennt hinterher und wird mit 247 geblitzt.'),('blitz',.55,.30,'Den Führerschein darf er behalten.|Er war ja zu Fuß.'),
+ ('ueber',.25,.55,'Sultan überholt mit 260.|Er blinkt sogar.'),('rampe',.15,.75,'Die Tonne nimmt die Rampe vom Autotransporter.'),('steckt',.80,.40,'Jetzt steckt sie in einem Flugzeug.'),('ham2',.38,.10,'R'),
+ ('hoch',.20,.95,'Rüdiger nimmt das Treppenhaus.|Von außen.|Sultan nimmt den Aufzug.'),('flug',.55,.85,'Der Herr in Reihe zwölf hatte extra einen ruhigen Platz gebucht.'),('tritt',.15,.75,'Die Tonne klemmt schon wieder.|Rüdiger tritt einmal dagegen.'),
+ ('komet',.45,.95,'Sie landet in der Nordsee.'),('held',.25,.35,'Rüdiger holt sie da wieder raus.'),('welle',.45,.40,'Der Einschlag macht eine Welle.|Zum Glück muss die in seine Richtung.'),('duell',.35,.45,'Sultan surft auf dem Roller.|Mit Helm.'),
+ ('ankunft',.70,.55,'Um Punkt acht steht die Tonne auf Rüdigers Platz.|Das Handtuch ist jetzt in Dänemark.'),('alt',.55,.70,'Aber heute wird nur Altpapier abgeholt und kein Restmüll.|Sultan kennt den Müllkalender auswendig.'),
+ ('ende',.35,.10,'In der nächsten Folge muss Rüdiger Brötchen holen.|Der Bäcker schließt in drei Minuten.'),('ham3',.35,.72,'R')]
 def laut(a): return a*(.11/max(1e-6, np.sqrt((a[abs(a) > .02]**2).mean())))
-def lade():
-    w = wave.open(str(HIER/'ton/aufnahmen/das_ham_wa_gleich.wav')); a = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768; q = w.getframerate(); a = np.interp(np.arange(0,len(a),q/SR), np.arange(len(a)), a); i = np.where(abs(a) > .015)[0]; return laut(a[max(0,i[0]-800):i[-1]+2500])*1.1
-def stimme(ordner):
-    from piper import PiperVoice, SynthesisConfig
-    v = PiperVoice.load(str(pathlib.Path(ordner)/'de_DE-thorsten-medium.onnx'))
-    def sprich(s):
-        c = list(v.synthesize(s, SynthesisConfig(length_scale=.80))); a = np.concatenate([x.audio_float_array for x in c]); h = c[0].sample_rate*.86; a = np.interp(np.arange(0,len(a),h/SR), np.arange(len(a)), a); i = np.where(abs(a) > .015)[0]; return laut(a[max(0,i[0]-600):i[-1]+1800])
-    return sprich
+def lies(p, rate=SR):
+    w = wave.open(str(p)); a = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768; q = w.getframerate(); return np.interp(np.arange(0,len(a),q/rate), np.arange(len(a)), a)
+def lade(): a = lies(HIER/'ton/aufnahmen/das_ham_wa_gleich.wav'); i = np.where(abs(a) > .015)[0]; return laut(a[max(0,i[0]-800):i[-1]+2500])*1.1
+def norm(s): return re.sub(r'[^a-zäöüß0-9 ]','',s.lower().replace('zweihundertsiebenundvierzig','247').replace('zweihundertsechzig','260').replace(' 3 ',' drei ').replace(' 8 ',' acht ').replace(' 12 ',' zwölf '))
+_m = None
+def hoere(p):
+    """Wörter mit Zeiten, zwischengespeichert neben der Aufnahme."""
+    global _m; c = p.with_suffix('.json')
+    if c.exists(): return json.load(open(c))
+    if _m is None:
+        from faster_whisper import WhisperModel; _m = WhisperModel('small', compute_type='int8', cpu_threads=2)
+    W = [(w.word.strip(),round(w.start,3),round(w.end,3)) for s in _m.transcribe(lies(p,16000).astype(np.float32), language='de', word_timestamps=True)[0] for w in s.words]; json.dump(W, open(c,'w'), ensure_ascii=False); return W
+def zeiten(woerter, W, n):
+    """Ordnet die gehörten Zeiten den Wörtern des Drehbuchs zu, Lücken werden gleichmäßig gefüllt."""
+    a = [norm(w) for w in woerter]; b = [norm(w[0]) for w in W]; Z = [None]*len(a)
+    for x,y,l in difflib.SequenceMatcher(None,a,b,False).get_matching_blocks():
+        for i in range(l): Z[x+i] = [W[y+i][1],W[y+i][2]]
+    i = 0
+    while i < len(Z):
+        if Z[i] is None:
+            j = i
+            while j < len(Z) and Z[j] is None: j += 1
+            v = Z[i-1][1] if i else (W[0][1] if W else 0); e = Z[j][0] if j < len(Z) else max(v+.2, W[-1][2] if W else n); l = [len(w)+1 for w in woerter[i:j]]; p = v
+            for q in range(j-i): d = (e-v)*l[q]/sum(l); Z[i+q] = [p,p+d]; p += d
+            i = j
+        else: i += 1
+    return Z
 if __name__ == '__main__':
-    aus = pathlib.Path(sys.argv[2]); aus.mkdir(parents=True, exist_ok=True); sprich = stimme(sys.argv[1]); R = lade(); t = 0; T = []; S = []; U = []; SA = []
+    ein, aus = map(pathlib.Path, sys.argv[1:3]); aus.mkdir(parents=True, exist_ok=True); R = lade(); t = 0; T = []; S = []; U = []; SA = []; info = []
     for n,vor,nach,text in FILM:
-        a0 = t; t += vor
-        for k,s in enumerate(text.split('|')):
-            if k: t += .26
-            a = R if s == 'R' else sprich(s); T.append((t,a)); d = len(a)/SR; SA.append((n,round(t,3),round(t+d,3),s)); W = 'Das ham wa gleich.'.split() if s == 'R' else s.split(); L = [len(w)+1.6+(1.2 if w[-1] in '.!' else 0) for w in W]; p = t
-            for w,l in zip(W,L): U.append((round(p,3),round(p+d*l/sum(L),3),w)); p += d*l/sum(L)
-            U[-1] = (U[-1][0],round(U[-1][1]+.22,3),U[-1][2]); t += d
-        t = round((t+nach)*24)/24; S.append((n,round(a0,4),round(t,4)))
-    o = np.zeros(int((t+.1)*SR))
-    for b,a in T: i = int(b*SR); o[i:i+len(a)] += a[:len(o)-i]
+        a0 = t; t += vor; saetze = text.split('|'); woerter = [w for s in saetze for w in s.split()]
+        if text == 'R':
+            d = len(R)/SR; T.append((t,R)); SA.append((n,round(t,3),round(t+d,3),'R')); W = 'Das ham wa gleich.'.split(); L = [5,4,3,8]; p = t
+            for w,l in zip(W,L): U.append((round(p,3),round(p+d*l/20,3),w)); p += d*l/20
+            t += d
+        else:
+            best = None
+            for p in sorted(ein.glob(n+'_*.wav')):
+                W = hoere(p); g = difflib.SequenceMatcher(None,norm(' '.join(woerter)),norm(' '.join(w[0] for w in W))).ratio(); best = max(best or (0,), (round(g,3),str(p),W), key=lambda q: q[0])
+            if best: a = laut(lies(best[1])); i = np.where(abs(a) > .012)[0]; i0 = max(0,i[0]-600); a = a[i0:i[-1]+2600]; Z = [((x-i0/SR)/TEMPO,(y-i0/SR)/TEMPO) for x,y in zeiten(woerter,best[2],len(a)/SR)]; d = len(a)/SR/TEMPO; T.append((t,a)); info.append((n,best[0],pathlib.Path(best[1]).name))
+            else:
+                L = [len(w)+1.6+(4 if w[-1] in '.!' else 0) for w in woerter]; d = sum(L)/15.5; p = 0; Z = []; info.append((n,'geschätzt'))
+                for l in L: Z.append((p,p+l/15.5)); p += l/15.5
+            i = 0
+            for s in saetze: k = len(s.split()); SA.append((n,round(t+max(0,Z[i][0]),3),round(t+Z[i+k-1][1],3),s)); i += k
+            U += [(round(t+max(0,x),3),round(t+max(x+.08,y),3),w) for (x,y),w in zip(Z,woerter)]; t += d
+        U[-1] = (U[-1][0],round(U[-1][1]+.22,3),U[-1][2]); t = round((t+nach)*24)/24; S.append((n,round(a0,4),round(t,4)))
+    import subprocess; o = np.zeros(int((t+.1)*SR))
+    for b,a in T:
+        if a is not R: a = np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={TEMPO}','-f','f32le','-'], input=a.astype('<f4').tobytes(), capture_output=True).stdout,'<f4')
+        i = int(b*SR); o[i:i+len(a)] += a[:len(o)-i]
     w = wave.open(str(aus/'stimme.wav'),'w'); w.setparams((1,2,SR,0,'NONE','')); w.writeframes((np.clip(o,-.98,.98)*32767).astype('<i2').tobytes()); json.dump({'schnitt':S,'saetze':SA,'worte':U,'dauer':t}, open(aus/'plan.json','w'), ensure_ascii=False, indent=0)
-    for n,a,b in S: print(f'{n:10s}{a:6.2f}{b:7.2f}{b-a:6.2f}')
+    for q in info: print(*q)
+    for n,a,b in S: print(f'{n:9s}{a:6.2f}{b:7.2f}{b-a:6.2f}')
