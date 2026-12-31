@@ -63,3 +63,7 @@
 | Musik "ACIDTEKK", HELLBLADE & MATORO | TikTok, Bereich "Commercial sounds" | **nicht frei**, nur innerhalb von TikTok | Hintergrundmusik, wird in TikTok hinzugefügt |
 
 Die Musikdatei liegt absichtlich nicht im Repository. Von jeder Folge entstehen zwei Fassungen: eine mit Musik nur für TikTok und eine ohne Musik für YouTube und Instagram.
+
+## Erdkarten (karte.py)
+- Küsten: Natural Earth, 10m land und 50m lakes, gemeinfrei, github.com/nvkelso/natural-earth-vector
+- Farben: NASA Blue Marble, gemeinfrei, aus dem npm-Paket three-globe
