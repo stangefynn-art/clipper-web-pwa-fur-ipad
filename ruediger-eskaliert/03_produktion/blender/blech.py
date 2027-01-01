@@ -105,6 +105,23 @@ def felge(e, k, r, hell, dunkel_, speichen=5, dick=1, sattel=None):
             netz(v,[(0,2,6,4),(4,6,10,8),(0,1,5,4),(4,5,9,8),(2,3,7,6),(6,7,11,10)],hell,e)
 
 def kennz_(*a, **k): g = schild_(*a,**k); g.scale = (.80,)*3; return g
+def prisma(P_, d, m, e, z=0):
+    """Flaches Teil aus einem konvexen Umriss in der xy-Ebene, Dicke d."""
+    n = len(P_); me = bpy.data.meshes.new('Prisma'); me.from_pydata([(x,y,z) for x,y in P_]+[(x,y,z+d) for x,y in P_],[],[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]); o = bpy.data.objects.new('Prisma',me); bpy.context.scene.collection.objects.link(o); me.materials.append(m); o.parent = e; return o
+def zeichen(art, ort, n, r, e):
+    """Abgewandelte Markenzeichen, Blickrichtung n: 'doppelzack' (Ring mit Blitz, der einmal zu oft zackt) oder 'bwm' (Rundung in Lila und Weiß, Buchstaben vertauscht)."""
+    from mathutils import Matrix
+    n = Vector(n).normalized(); x = Vector((0,0,1)).cross(n).normalized(); y = n.cross(x); g = gelenk('Zeichen',e,ort); g.rotation_euler = Matrix((x,y,n)).transposed().to_euler(); g.scale = (r,)*3
+    c = mat('chrom_z',(.72,.72,.74),.14); principled(c).inputs['Metallic'].default_value = 1; sw = mat('zeichen_s',(.006,.006,.008),.2)
+    def bogen(a, b, r0, k=10): return [(r0*cos(a+(b-a)*i/k),r0*sin(a+(b-a)*i/k)) for i in range(k+1)]
+    if art == 'doppelzack':
+        ring((0,0,.10),.88,.10,c,g); M_ = [(-1.06,.13),(-.16,.13),(-.34,-.13),(.34,.13),(.16,-.13),(1.06,-.13)]; B_ = [.03,.10,.10,.10,.10,.03]
+        for (a,b),(p,q) in zip(zip(M_,M_[1:]),zip(B_,B_[1:])): prisma([(a[0],a[1]-p),(b[0],b[1]-q),(b[0],b[1]+q),(a[0],a[1]+p)] if b[0] > a[0] else [(b[0],b[1]-q),(a[0],a[1]-p),(a[0],a[1]+p),(b[0],b[1]+q)],.12,c,g,.08)
+    else:
+        zylinder((0,0,.05),1,.10,sw,g); ring((0,0,.10),.97,.05,c,g); ring((0,0,.11),.60,.03,c,g); li = mat('zeichen_l',(.20,.03,.60),.2); we = mat('zeichen_w',(.88,.88,.90),.2)
+        for i in range(4): prisma([(0,0)]+bogen(i*pi/2,(i+1)*pi/2,.59),.03,li if i%2 else we,g,.10)
+        for b,w in zip('BWM',(.72,0,-.72)): schrift(b,(-.78*sin(w),.78*cos(w),.11),.36,we,g,(0,0,w),.02)
+    return g
 def profil(P_, x0, x1, m, e):
     """Querschnitt (y,z) in x-Richtung ausgezogen, mit weichen Kanten."""
     n = len(P_); o = netz([(x0,y,z) for y,z in P_]+[(x1,y,z) for y,z in P_],[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[tuple(range(n)),tuple(2*n-1-i for i in range(n))],m,e); b = o.modifiers.new('k','BEVEL'); b.width = .02; b.segments = 3; return o
@@ -144,7 +161,7 @@ class Auto(Wagen):
         L = bpy.data.lights.new('Innen','POINT'); L.energy = 26; L.shadow_soft_size = .3; L.color = (1,.95,.88); o = bpy.data.objects.new('Innen',L); bpy.context.scene.collection.objects.link(o); o.parent = A; o.location = (-fx*.6,fy-.25,zr-.12); s.IL = L
     def blick(s, was='lenkrad'):
         """Kameraplätze im Innenraum: lenkrad (über die Schulter nach vorn), hebel (auf den Schalthebel)."""
-        bpy.context.view_layer.update(); M = s.A.matrix_world; o,z = {'lenkrad':((s.fx-.16,s.fy+.05,s.zr-.20),(s.fx-.20,s.fy-1.6,s.zb-.10)),'hebel':((-s.fx*.95,s.fy+.02,s.zb+.10),(.02,s.fy-.40,s.zb-.27))}[was]; return tuple(M@Vector(o)),tuple(M@Vector(z))
+        bpy.context.view_layer.update(); M = s.A.matrix_world; o,z = {'lenkrad':((s.fx-.44,s.fy-.02,s.zr-.27),(s.fx-.10,s.fy-1.0,s.zb-.16)),'hebel':((-s.fx*.95,s.fy+.02,s.zb+.10),(.02,s.fy-.40,s.zb-.27))}[was]; return tuple(M@Vector(o)),tuple(M@Vector(z))
 def dedupe(P_):
     o = []
     for p in P_:

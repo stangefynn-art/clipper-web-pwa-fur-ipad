@@ -1,4 +1,4 @@
-"""Sultans schwarzer M4. 3D-Modell: „BMW M4 Competition“ von samsidparty (CC BY 4.0, siehe quellen.md), umlackiert und ohne Markenlogos.
+"""Sultans schwarzer M4. 3D-Modell: „BMW M4 Competition“ von samsidparty (CC BY 4.0, siehe quellen.md), umlackiert, Markenzeichen abgewandelt.
 Test: python m4.py <aus.png> [vorn|seite|hinten|front|innen|lenkrad|hebel]"""
 from blech import *
 import pathlib
@@ -25,7 +25,8 @@ class M4(Auto):
             c,d = mitte_(r_); q = gelenk('Rad',s.g,tuple(c)); s.R.append(q); s.rr = d[2]/2
             for o in D['Rubber']+D['Metal']+D['MetalScratched']:
                 if (mitte_(o)[0]-c).length < .25: o.data.transform(Matrix.Translation(-c)); o.parent = q
-                    
+            k = 1 if c.x > 0 else -1; X = [k*v.co.x for o in D['Metal'] if o.parent == q for v in o.data.vertices if math.hypot(v.co.y,v.co.z) < .05]; zeichen('bwm',(k*((max(X) if X else .10)+.002),0,0),(k,0,0),.042,q)
+        zeichen('bwm',(0,-2.700,.868),(0,-.6,.8),.050,A); zeichen('bwm',(0,2.690,1.168),(0,.98,-.19),.056,A); zeichen('bwm',(.443,-.376,1.10),(0,.93,.37),.030,A); schrift('M4EVER',(-.50,2.648,1.162),.060,st['Metal'],A,(pi/2-.15,0,pi),.004)
         s.WS = D['Glass'][0]; s.WS.visible_shadow = False; V = [v.co for v in D['Paint'][0].data.vertices]; s.zr = max(v[2] for v in V); s.zb = s.zr*.70; s.fx,s.fy = .42,.18
         y0 = min(v[1] for v in V); y1 = max(v[1] for v in V); s.K1 = kennz_(kennz,A,y0-.03,.60); s.K2 = kennz_(kennz,A,y1-.02,1.02,True); s.glut_ = quader((0,0,.15),(1.5,3.9,.01),leucht('unterboden_m',(.40,.04,1),9),s.g,0); s.glut_.visible_camera = False
         L = bpy.data.lights.new('Innen','POINT'); L.energy = 26; L.shadow_soft_size = .3; L.color = (1,.95,.88); o = bpy.data.objects.new('Innen',L); bpy.context.scene.collection.objects.link(o); o.parent = A; o.location = (-s.fx*.6,s.fy-.35,s.zr-.16); s.IL = L; s.F = None
