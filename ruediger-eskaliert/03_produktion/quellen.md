@@ -66,6 +66,7 @@
 | Geräusch 402465: Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre | freesound.org, Nutzer LampEight, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
 | Geräusch 249931: pressing a light toggle switch | freesound.org, Nutzer hintringer, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
 | Geräusch 245410: breaking glass.wav | freesound.org, Nutzer Spankous, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
+| 3D-Modell „BMW M4 Competition“ | samsidparty, sketchfab.com/3d-models/1b9a4e0b06b546449a32c0b33d52b4ff, über Objaverse (huggingface.co/datasets/allenai/objaverse) | CC BY 4.0, **Namensnennung nötig** (in die Videobeschreibung) | Duelle; umlackiert, Logos entfernt |
 | Schrift Baloo 2 | github.com/google/fonts, ofl/baloo2 | SIL OFL | Untertitel, Anzeigen |
 | 3D-Modelle, Geräusche | selbst erzeugt | eigen | überall |
 | Musik "ACIDTEKK", HELLBLADE & MATORO | TikTok, Bereich "Commercial sounds" | **nicht frei**, nur innerhalb von TikTok | Hintergrundmusik, wird in TikTok hinzugefügt |
