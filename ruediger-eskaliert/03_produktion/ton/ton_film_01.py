@@ -1,4 +1,4 @@
-"""Ton von Folge 1 und 2 (die Folge erkennt das Skript am Plan), nur echte CC0-Aufnahmen, Zeiten aus plan.json.
+"""Ton von Folge 1 bis 3 (die Folge erkennt das Skript am Plan), nur echte CC0-Aufnahmen, Zeiten aus plan.json.
 Aufruf: python ton_film_01.py <Clip-Ordner> <plan.json> <stimme.wav> <Musik.wav oder -> <aus.wav>"""
 import sys, json, subprocess, numpy as np, soundfile as sf
 from pathlib import Path
@@ -22,8 +22,8 @@ def ruckel(n):
     for q in (0,.30,.62): g(n, s(n)+q, '389665', -21, .35, .5, .7)
 def rollt(n, a, b, db=-26): g(n, a, '105053', db, 0, b-a, 1.25, loop=True, ab=.1)   # E-Roller
 def rasen(n, a, b, db=0): lauf(n,a,b,-22+db); g(n,a,'386384',-25+db,0,b-a,.8,loop=True,an=.2,ab=.1); g(n,a,'407029',-25+db,1,b-a,1.4,an=.2,ab=.1)
-ZWEI = 'tor' in D
-if not ZWEI:
+ZWEI = 'tor' in D; DREI = 'flur' in D
+if not ZWEI and not DREI:
     g('start',0,'389742',-33,0,D['start'],loop=True,ab=.3); tb = s('start',1)+.35; g('start',tb,'426256',-28,.3,.5); g('start',tb+.02,'414671',-23,pan=.3)
     tf = s('sultan')-.10; g('sultan',0,'389742',-36,0,.6); g('sultan',.45,'411841',-20,3.2,1.0,1.4,an=.3,ab=.2,pan=.5); rollt('sultan',.45,tf-.1,-24); g('sultan',tf-.45,'340606',-17,.2,.5,1.3); g('sultan',tf-.03,'402238',-14,0,.5,.7); g('sultan',tf,'332668',-11,0,.5,.8); g('sultan',tf,'435414',-22,0,.8,.6); g('sultan',tf+.80,'418229',-24,.2,.4,2.2)
     w = s('platz',2)+.42; g('platz',w-.6,'411841',-17,3.6,.7,1.4,an=.15,ab=.2,pan=.4); g('platz',w-.35,'340606',-17,.2,.45,1.3); g('platz',w,'405705',-17,0,.5); g('platz',w,'332668',-15,0,.4,.8); g('platz',s('platz',1),'426256',-26,.5,.5); g('platz',0,'389742',-38,0,D['platz'],loop=True)
@@ -41,12 +41,12 @@ if not ZWEI:
     t1 = s('tritt',1); tk = t1+.62; g('tritt',0,'407029',-26,0,D['tritt']); g('tritt',0,'162408',-29,0,D['tritt'],.7); [g('tritt',q,'399453',-23,.5,.24,1.3) for q in (.3,.7,1.1) if q < t1-.3]; g('tritt',tk-.2,'395342',-16,0,.4); g('tritt',tk,'332668',-8,0,.6,.7); g('tritt',tk,'427390',-13); g('tritt',tk,'435414',-15,0,1.0,.9); g('tritt',tk+.08,'402238',-14,.1,.7,.8)
     ti = D['komet']-.62; g('komet',0,'386384',-20,0,ti,.6,loop=True,an=.3,ab=.05); g('komet',0,'162408',-20,0,ti,.8,an=.6,ab=.05); g('komet',ti,'435414',-8,0,.62,.55); g('komet',ti,'332668',-10,0,.6,.6); g('komet',ti+.03,'417752',-17,.4,.59,.7)
     g('held',0,'407029',-20,0,D['held'],1.5,ab=.1); g('held',0,'435414',-20,.3,1.2,.5,ab=.6); g('held',.05,'402238',-15,0,.6,.7); g('held',D['held']-.6,'411841',-17,3.7,.6,1.5,an=.2,ab=.1)
-    th = s('welle',1)-.1; g('welle',0,'398038',-12); g('welle',0,'431390',-22,0,th,.6,an=.1,ab=.4); g('welle',0,'425074',-22,.5,D['welle'],an=.1,ab=.2); g('welle',th,'417752',-20,.5,1.8,ab=.5); g('welle',th+.15,'406164',-21,.2,.7,pan=.3); g('welle',.9,'420716',-28,1.0,1.4,ab=.4); g('welle',D['welle']-.75,'417752',-13,.5,.75,.8)
-    t1 = s('duell',1); g('duell',0,'425074',-22,3,D['duell'],1.2); g('duell',.1,'417752',-22,.4,1.4); g('duell',D['duell']-.9,'174892',-28,3,.9); [g('duell',t1+.2+.18*q,'406278',-19,0,.12,1.8) for q in range(3)]
+    g('welle',0,'398038',-10); g('welle',0,'332668',-8,0,.6,.5); g('welle',0,'431390',-20,0,D['welle'],.6,an=.3,ab=.2); g('welle',.3,'425074',-21,.5,D['welle']-.3,an=.4,ab=.2); g('welle',.2,'417752',-20,.4,1.8,.7,ab=.5); ts = .55; g('rauf',0,'425074',-21,2,D['rauf'],1.1); g('rauf',ts-.05,'417752',-15,.4,1.0,1.2,ab=.4); g('rauf',ts+.45,'332668',-13,0,.4,.9); g('rauf',s('rauf',1)-.3,'402238',-17,0,.5,1.1); g('rauf',D['rauf']-.6,'411841',-17,3.9,.6,1.1,an=.2,ab=.1); g('einlauf',0,'417752',-13,.5,1.5,.7); g('einlauf',0,'425074',-19,.5,D['einlauf'],an=.05,ab=.2); g('einlauf',0,'398038',-16); g('einlauf',.9,'420716',-26,1.0,.8,ab=.3)
+    t1 = s('duell',1); g('duell',0,'425074',-22,3,D['duell'],1.2); g('duell',.1,'417752',-22,.4,1.4); g('duell',D['duell']-.9,'174892',-28,3,.9)
     th = s('ankunft')+1.0; g('ankunft',0,'425074',-19,.5,th+.4,.9,ab=.5); g('ankunft',0,'431390',-22,0,th-.2,.7,ab=.3); g('ankunft',th-.35,'417752',-15,.4,1.6,.9,ab=.6); g('ankunft',th,'427390',-12); g('ankunft',th,'332668',-13,0,.4,.9); g('ankunft',th+.2,'222879',-25,0,1.8,ab=.6); g('ankunft',th-.1,'402238',-20,0,.6,1.3,pan=-.5); [g('ankunft',th+.2+.39*q,'398038',-26,0,.2,1.7) for q in range(6)]
     t1 = s('alt',1); g('alt',0,'389712',-20,0,1.0,ab=.15); g('alt',.60,'393663',-17,.5,1.3,ab=.6); g('alt',1.5,'406278',-20,0,.3); g('alt',1.65,'426256',-23,.5,.8); g('alt',2.3,'427390',-22); g('alt',t1,'402238',-21,0,.4,1.4); g('alt',t1+1.25,'332668',-13,0,.4,.9); g('alt',t1+1.3,'432329',-28,.4,1.2,ab=.3); g('alt',D['alt']-1.2,'389712',-24,2,1.2,1.1); g('alt',0,'389742',-38,0,D['alt'],loop=True)
     g('ende',0,'402238',-14,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',.30,'426256',-24,.5,.4); t1 = s('ende',1); rollt('ende',max(0,t1-.1),min(D['ende'],t1+1.9),-25); ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
-else:
+elif ZWEI:
     g('tor',0,'389742',-33,0,D['tor'],loop=True,ab=.3); g('tor',.75,'426256',-24,.5,.5); g('tor',s('tor',1)+.8,'414671',-23,pan=.3)
     tf = s('sultan')-.10; g('sultan',0,'389742',-36,0,.6); g('sultan',.45,'411841',-20,3.2,1.0,1.4,an=.3,ab=.2,pan=.5); rollt('sultan',.45,tf-.1,-24); g('sultan',tf-.45,'340606',-17,.2,.5,1.3); g('sultan',tf-.03,'402238',-14,0,.5,.7); g('sultan',tf,'332668',-11,0,.5,.8); g('sultan',tf,'435414',-22,0,.8,.6); g('sultan',tf+.80,'418229',-24,.2,.4,2.2)
     g('ampel',0,'319184',-36,2,D['ampel'],an=.1,ab=.2); [g('ampel',.3+.5*q,'406278',-30,0,.1,.8) for q in range(int((D['ampel']-.5)/.5))]; t2 = s('ampel',2); rollt('ampel',max(0,t2-.5),min(D['ampel'],t2+1.0),-20); g('ampel',t2+.05,'402238',-14,0,.7,1.0); g('ampel',t2+.35,'414671',-24,pan=.4)
@@ -63,9 +63,24 @@ else:
     th = s('stopp')+.45; rasen('stopp',0,th-.4,-3); g('stopp',th-.75,'340606',-12,0,.75,1.0,ab=.06); g('stopp',th,'332668',-14,0,.4,1.0); g('stopp',th,'418229',-20,.2,.5,2.0); g('stopp',th+.1,'334672',-22,.05,1.2,.7,ab=.6); g('stopp',th+.3,'319184',-36,2,max(.3,D['stopp']-th-.3))
     t1 = s('pointe',1); g('pointe',.05,'418229',-18,.2,.6,2.4); [g('pointe',.15+.3*q,'406278',-24,0,.12,1.0) for q in range(3)]; g('pointe',.95,'426256',-21,.5,.5); g('pointe',t1+.2,'332668',-14,0,.4,.8); g('pointe',t1+1.55,'332668',-12,0,.4,.9); g('pointe',0,'319184',-36,2,min(8,D['pointe']))
     g('ende',0,'402238',-14,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',.30,'426256',-24,.5,.4); t1 = s('ende'); rollt('ende',t1+.9,D['ende'],-25); ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
+elif DREI:
+    HORN = 0
+    g('flur',0,'434344',-30,0,.95,ab=.05); [g('flur',q,'249931',-24,0,.15,1.3) for q in (.35,.70)]; g('flur',.95,'249931',-16,0,.3,.9); g('flur',1.3,'426256',-28,.5,.4); g('flur',s('flur',1)-.1,'426256',-22,.5,.5)
+    g('leiter',0,'389742',-34,0,D['leiter'],loop=True,ab=.2); [g('leiter',.2+.5*q,'406278',-28,0,.12,.9,pan=.3) for q in range(int((D['leiter']-.3)/.5))]; t1 = s('leiter',1); [g('leiter',.3+.21*q,'426256',-29,.5,.14,1.6) for q in range(int((t1+.4)/.21))]; g('leiter',t1-.15,'402238',-20,0,.4,1.3)
+    g('knopf',.46,'418229',-15,.2,.5,1.5); g('knopf',.10,'426256',-31,.5,.4); ruckel('knopf')
+    [(g('turm',q,'332668',-10+i,0,.5,.7+.1*i),g('turm',q,'402238',-17,0,.4,.8)) for i,q in enumerate((.66,1.21,1.71))]; g('turm',1.60,'411841',-20,3.9,.5,1.7); g('turm',2.05,'332668',-15,0,.4,1.1); [g('turm',q,'402465',-25,1.0,1.0,1.1,an=.1,ab=.2) for q in (2.3,3.4) if q < D['turm']-.3]
+    DROP = .42; t1 = s('dach',1); g('dach',.42,'427390',-11); g('dach',.42,'354095',-14); g('dach',.42,'332668',-9,0,.5,.7); g('dach',.42,'435414',-21,0,1,.7); g('dach',t1+.70,'245410',-13,0,1.0,1.3); g('dach',.9,'407029',-30,1,D['dach']-.9,ab=.2)
+    t1 = s('fern',1); g('fern',0,'407029',-29,1,D['fern'],ab=.1); g('fern',t1+.27,'411841',-15,3.7,.7,1.4,an=.1,ab=.2); g('fern',t1+.43,'402238',-12,0,.6,.7); g('fern',t1+.45,'354095',-19)
+    rasen('tragen',0,D['tragen'],-1); [g('tragen',q,'332668',-20,0,.25,.5) for q in np.arange(.3,D['tragen']-.2,.55)]; rollt('tragen',max(0,s('tragen',1)-.6),D['tragen'],-24); g('tragen',s('tragen',1)-.4,'411841',-18,3.7,.8,1.5,an=.2,ab=.3); g('tragen',0,'411841',-17,3.7,.8,.9,an=.1,ab=.3)
+    t1 = s('dreh',1); g('dreh',0,'389742',-35,0,D['dreh'],loop=True,ab=.2); g('dreh',.1,'402465',-23,1.0,1.0,.9,an=.1,ab=.2); [(g('dreh',t1+.25+.42*i,'402465',-15,1.0,.40,.6),g('dreh',t1+.25+.42*i,'332668',-14,0,.35,.6),g('dreh',t1+.27+.42*i,'354095',-25)) for i in range(5) if t1+.25+.42*i < D['dreh']-.1]
+    ruckel('ham2'); t1 = s('dunkel',1); dt = max(.12,(t1-.80)/8); [g('dunkel',.55+dt*i,'332668',-15,0,.3,1.3-.09*i) for i in range(8)]; g('dunkel',t1-.05,'402238',-12,0,.8,.6); g('dunkel',t1,'434344',-24,0,D['dunkel']-t1,.7,an=.1,ab=.2)
+    t1 = s('schiff',1); g('schiff',.05,'420716',-13,HORN,2.2,.9,an=.05,ab=.5); g('schiff',0,'386384',-20,0,t1+.2,.5,loop=True,an=.2,ab=.3); g('schiff',t1+.15,'332668',-10,0,.6,.5); g('schiff',t1+.15,'402465',-20,1.0,1.0,.5,ab=.3); g('schiff',t1+.95,'420716',-22,HORN,.45,1.7)
+    t1 = s('schwester',1); t2 = s('schwester',2); g('schwester',0,'434344',-31,0,D['schwester'],.8,loop=True,ab=.1); [g('schwester',.1+.28*q,'406278',-23,0,.12,1.2) for q in range(3)]; g('schwester',t1+.60,'332668',-16,0,.3,1.3); g('schwester',t1+.60,'418229',-22,.2,.3,2.4); g('schwester',t2-.3,'402238',-15,0,.5,1.0); rollt('schwester',t2-.4,t2+.1,-22)
+    t1 = s('pointe',1); g('pointe',.35,'426256',-26,.5,.4); g('pointe',t1-.3,'402238',-18,0,.9,.6); g('pointe',t1+.2,'434344',-25,0,D['pointe']-t1-.2,1.0,loop=True,an=.4,ab=.2); [g('pointe',t1+1.4+.11*q,'418229',-21,.2,.15,2.0+.2*q) for q in range(5) if t1+1.4+.11*q < D['pointe']-.1]; g('pointe',min(t1+2.0,D['pointe']-.4),'332668',-12,0,.4,.9)
+    g('ende',0,'402238',-14,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',.30,'426256',-24,.5,.4); t1 = s('ende'); rollt('ende',t1+.9,D['ende'],-25); ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
 V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -16.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.42*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
 if sys.argv[4] != '-':   # Musik: kräftiger Teil vorweg, dann Aufbau, Drop genau auf den ersten Schubs, danach Schleife ohne Loch
-    x = pegel(lade(sys.argv[4]), -20); dr = A['stuhl']+DROP if ZWEI else A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
+    x = pegel(lade(sys.argv[4]), -20); dr = A['stuhl']+DROP if ZWEI else A['dach']+DROP if DREI else A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
     def dran(o, n): o = o.copy(); n = n.copy(); o[-f:] *= np.linspace(1,0,f); o[-f:] += n[:f]*np.linspace(0,1,f); return np.concatenate([o, n[f:]])
     auf = 3.7; m = dran(teil(24,24+dr-auf+.35), teil(7.45-auf,55)); 
     while len(m) < N: m = dran(m, teil(7.45,55))

@@ -62,6 +62,10 @@
 | Geräusch 340606: Steel_Disk_Scrape_3.wav | freesound.org, Nutzer mickyman5000, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
 | Geräusch 386384: Torch - Gas flow | freesound.org, Nutzer ldezem, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
 | Geräusch 398038: water splash 1 | freesound.org, Nutzer swordofkings128, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 1 und 2 |
+| Geräusch 434344: Buzzing old fridge | freesound.org, Nutzer draftcraft, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
+| Geräusch 402465: Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre | freesound.org, Nutzer LampEight, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
+| Geräusch 249931: pressing a light toggle switch | freesound.org, Nutzer hintringer, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
+| Geräusch 245410: breaking glass.wav | freesound.org, Nutzer Spankous, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
 | Schrift Baloo 2 | github.com/google/fonts, ofl/baloo2 | SIL OFL | Untertitel, Anzeigen |
 | 3D-Modelle, Geräusche | selbst erzeugt | eigen | überall |
 | Musik "ACIDTEKK", HELLBLADE & MATORO | TikTok, Bereich "Commercial sounds" | **nicht frei**, nur innerhalb von TikTok | Hintergrundmusik, wird in TikTok hinzugefügt |

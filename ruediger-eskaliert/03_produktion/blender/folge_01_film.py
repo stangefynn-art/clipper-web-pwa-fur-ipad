@@ -273,9 +273,44 @@ def held():
         q = e(t,0,D); w_ = rein(t,D-.35,D); k(mix((-2.4,-5.4,.6),(-1.55,-4.4,.95),q), mix((.0,.2,.25),(.05,-.1,.35),q), 27, .12*sin(t*2.2)-.10, .016+.05*w_, t)
     return u
 def _surfer(m, x=0): return m
-def welle_():
-    """Der Einschlag schiebt eine Riesenwelle an, Rüdiger steht auf der Tonne."""
-    m = bau(B.welle_); D = DA['welle']; G = gelenk('Alles'); eltern(G,[m.W,m.S,m.SG,m.KU]+m.FI); A0 = [(o,o.location.copy(),i) for i,o in enumerate(m.FI)]; S0 = m.S.location.copy(); K0 = m.KU.location.copy(); kr = m.KU.rotation_euler.copy(); s1 = satz('welle',1); th = s1-.1; c = m.c
+class See:
+    """Meeresoberfläche, die sich je Bild wirklich verformt. hoehe(x, y, t) bekommt numpy-Felder."""
+    def __init__(s, hoehe, x=60, y0=-25, y1=170, n=190):
+        import numpy as np; s.np = np; u = np.linspace(-1,1,n); X = x*np.sign(u)*abs(u)**1.5; Y = y0+(y1-y0)*np.linspace(0,1,n)**1.35; s.X,s.Y = np.meshgrid(X,Y); s.h = hoehe; w = wasser('see',(.012,.21,.27),.8,.55)
+        s.o = netz([(float(a),float(b),0) for a,b in zip(s.X.ravel(),s.Y.ravel())],[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(n-1) for i in range(n-1)],w); [setattr(q,'use_smooth',True) for q in s.o.data.polygons]; flaeche_(y1-2,1600,1500,-.15,w,.05); [quader((v*(x+399),y0+150,-.35),(800,420,.1),w,None,0) for v in (-1,1)]
+    def __call__(s, t): np = s.np; Z = s.h(s.X,s.Y,t); s.o.data.vertices.foreach_set('co',np.stack([s.X,s.Y,Z],-1).ravel().astype('f4')); s.o.data.update(); return lambda x,y: float(s.h(np.array([[float(x)]]),np.array([[float(y)]]),t)[0,0])
+def geburt():
+    """Der Einschlag drückt das Meer weg, eine Wassersäule steigt auf, und der Ring wächst zur Riesenwelle."""
+    import numpy as np; stadt.licht(); D = DA['welle']; s1 = satz('welle',1); M_ = 78.0; RR = lambda t: 3+67*max(0,min(1,t/D))**1.25; HH = lambda t: 1.0+12.5*e(t,.15,D*.95)
+    def H(X,Y,t):
+        r = np.sqrt(X**2+(Y-M_)**2); d = r-RR(t); h = HH(t); z = np.where(d > 0,np.exp(-(d/(2.2+.30*h))**2),np.exp(-(d/(5+1.1*h))**2))*h*(1+.07*np.sin(X*.35+1)+.05*np.sin(X*.9+t*2)); kr = -4*math.exp(-t*1.6)*np.exp(-(r/5)**2); return z+kr+.16*np.sin(X*.55+t*2.1)*np.cos(Y*.42-t*2.6)+.07*np.sin(X*1.7-t*3+Y)
+    SE = See(H); rnd = random.Random(6); gi = mat('gischt',(.86,.93,.97),.55); SA = [(kugel((0,0,0),1,gi),rnd.gauss(0,1),rnd.gauss(0,1),rnd.random(),rnd.uniform(.5,1.7)) for _ in range(110)]; KA = [(kugel((0,0,0),1,gi),rnd.uniform(-1,1),rnd.gauss(0,1),rnd.random(),rnd.uniform(.35,1.1)) for _ in range(230)]; GL = kugel((0,M_,1),1,glut('einschlagglut',(1,.62,.20),18)); RI = [welle_ring() for _ in range(2)]; R = ruediger(3,.6); T = tonne_r((0,0,0)); BO = gelenk('Boje'); ko = zylinder((0,0,.55),.42,1.3,farbe('rot'),BO,(0,0,0),.10); kugel((0,0,1.35),.14,leucht('bojenlicht',(1,.55,.1),12),BO); k = Kam(28); luftdunst(900,(.60,.74,.88),.85,90)
+    def u(t):
+        h = SE(t)
+        for o,a,b,c,g in SA: q = t-.05*abs(a)-.25*c; z = 30*c**.5*q-15*q*q if q > 0 else -9; o.location = (a*(1.3+2.6*max(0,q)),M_+b*(1.3+2*max(0,q)),z); o.scale = (g*(1+.9*max(0,q)),)*3 if z > -2 else (.001,)*3
+        for o,a,b,c,g in KA: w = a*.95; r = RR(t)+.9+.5*b-1.2*c; x,y = r*sin(w),M_-r*cos(w); z = h(x,y); k_ = e(t,.5,D*.8)*HH(t)/13.5; o.location = (x,y,z+.15+.25*abs(sin(t*9+c*9))); o.scale = (max(.001,g*k_),)*3
+        GL.scale = (max(.001,9*math.exp(-t*5)),)*3
+        for i,o in enumerate(RI): o.location = (0,M_,1.5); o.scale = (max(.001,70*max(0,t-.12*i)),)*3
+        zx,zy = -.85,3.2; zh = h(zx,zy); R.ort(zx,zy,zh-1.02+.06*sin(t*3),pi-.15+1.5*(1-e(t,.15,.40))*0); R.steh(); R.K.rotation_euler = (-.30*e(t,s1-.3,s1+.3),0,-.9*(e(t,s1+.5,s1+.75)-e(t,s1+1.15,s1+1.4))); [a.setze(((a.s*.40,0,1.24),(a.s*.78,-.12,1.16),(a.s*.95,-.42,1.08+.05*sin(t*5)))) for a in R.arme]; T.location = (.75,3.7,h(.75,3.7)-.28); T.rotation_euler = (.35+.10*sin(t*2.3),.28*sin(t*2.9),.4); BO.location = (3.6,15,h(3.6,15)-.3); BO.rotation_euler = (.18*sin(t*2),.22*sin(t*2.4),0)
+        q = e(t,.2,D); k((-.15,-3.4,1.75+.5*q+.5*max(0,zh)), mix((.0,40,6.5),(.0,30,8.5),q), 26, .03*sin(t*2), .05*math.exp(-t*3)+.022*q, t)
+    return u
+def rauf():
+    """Oben auf der Welle: Rüdiger springt aus dem Wasser auf die Tonne, Sultan steht schon da."""
+    import numpy as np; stadt.licht(); D = DA['rauf']; s1 = satz('rauf',1); h0 = 12.0
+    def H(X,Y,t): d = Y-.4*np.sin(X*.25+t); return np.where(d < 0,np.exp(-(d/4.6)**2),np.exp(-(d/13)**2))*h0*(1+.03*np.sin(X*.5+t*1.3))+.14*np.sin(X*1.1+t*4)*np.cos(Y*.9+t*3)+.25*np.sin(X*.3-t)
+    SE = See(H,55,-40,150); rnd = random.Random(7); gi = mat('gischt',(.86,.93,.97),.55); KA = [(kugel((0,0,0),1,gi),rnd.uniform(-20,20),rnd.gauss(0,.6),rnd.random(),rnd.uniform(.10,.42)) for _ in range(300)]; SP = [(kugel((0,0,0),1,gi),rnd.uniform(-1,1),rnd.uniform(.5,1.3),rnd.uniform(-1,1),rnd.uniform(.03,.12)) for _ in range(60)]; SU = gelenk('Surfer'); TO = tonne(); TO.parent = SU; TO.scale = (1.35,)*3; TO.rotation_euler = (pi/2,0,0); TO.location = (0,.95,-.50); R = ruediger(4,.8); S,g,RA,BL = sultan_faehrt(); fl = flaeche((-4,-12,15),(0,-1,13),900,4,(1,.92,.82)); k = Kam(30); ts = .55; luftdunst(900,(.60,.74,.88),.9,90)
+    def u(t):
+        h = SE(t); ab = rein(t,D-.55,D+.25)
+        for o,x,b,c,q in KA: y = b-.5*((t*1.4+c)%1)*2.2; X_ = (x+t*1.5+20)%40-20; o.location = (X_,y,h(X_,y)+.10+.18*abs(sin(t*7+c*9))); o.scale = (q*(1.1-.4*((t*1.4+c)%1)),)*3
+        x,y = -.85,-1.25-2.0*ab; z = h(x,y)+.55-.6*ab; sch = .25*math.exp(-max(0,t-ts-.45)*3)*sin(max(0,t-ts-.45)*12)*(t > ts+.45); SU.location = (x,y,z+.12*sin(t*4)); SU.rotation_euler = (-.16-.45*ab,.10*sin(t*2.4)+sch,.16); f = min(1,max(0,(t-ts)/.45)); p = mix((x-1.5,y-.2,z-1.25+.10*sin(t*8)),(x,y+.02,z+.10+.12*sin(t*4)),f); R.ort(p[0],p[1],p[2]+1.35*sin(pi*f),.10); R.steh(); R.w.rotation_euler = (-.5*sin(pi*f),sch*1.3,.10); R.K.rotation_euler = (0,0,.95*e(t,s1-.05,s1+.2)*(1-e(t,D-.4,D-.2))-.30*(1-f)); R.strähne.rotation_euler = (.5+.2*sin(t*30),0,0)
+        auf = f*(1-e(t,ts+1.2,ts+1.5)); [a.setze(armmix(((a.s*.40,0,1.24),(a.s*.64,-.02,1.02),(a.s*.46,-.24,.82)),((a.s*.40,0,1.24),(a.s*.76,-.02,1.50),(a.s*.95,-.05,1.72+a.s*.18*sin(t*14))),max(auf,1-f))) for a in R.arme]
+        for o,a,b,c,q in SP: r = t-ts-.02; o.location = (x-1.4+a*1.8*r,y-.3+c*1.3*r,z-.5+4.2*b*r-5*r*r) if 0 < r < 1.3 else (0,0,-9); o.scale = (q,)*3
+        gx,gy = 1.55,-.55-2.2*ab; g.location = (gx,gy,h(gx,gy)+.10+.10*sin(t*3.4+1)); g.rotation_euler = (-.06-.40*ab,.05*sin(t*2.2),-.16); [setattr(r,'rotation_euler',(-26*t,0,0)) for r in RA]; verschraenkt(S); S.K.rotation_euler = (-.16,0,-.10-.35*e(t,s1+.2,s1+.5)*(1-e(t,D-.5,D-.3)))
+        z_ = e(t,s1-.35,s1+.10); k(mix((-1.3,-8.6,h0+.9),(.15,-8.2,h0+1.0),z_)+Vector((0,-1.2*ab,-1.0*ab)) if isinstance(mix((0,0,0),(1,1,1),.5),Vector) else tuple(q+w for q,w in zip(mix((-1.3,-8.6,h0+.9),(.15,-8.2,h0+1.0),z_),(0,-1.2*ab,-1.0*ab))), mix((-1.0,-1,h0+1.15),(.35,-.9,h0+1.35),z_), 31-2*z_, .05*sin(t*2), .010+.05*ab, t)
+    return u
+def einlauf():
+    """Die Riesenwelle bricht in die Innenstadt ein."""
+    m = bau(B.welle_); D = DA['einlauf']; G = gelenk('Alles'); eltern(G,[m.W,m.S,m.SG,m.KU]+m.FI); A0 = [(o,o.location.copy(),i) for i,o in enumerate(m.FI)]; S0 = m.S.location.copy(); K0 = m.KU.location.copy(); kr = m.KU.rotation_euler.copy(); th = .95; c = m.c
     def u(t):
         y_ = 30*(1-raus(t,-.5,th)); w2 = rein(t,D-.55,D+.12); G.location = (0,y_-16*w2,.0); m.PA(t,14+y_); b = math.exp(-max(0,t-th)*4)*sin(max(0,t-th)*14)*(t > th); m.S.location = (.05+.55*sin(t*2.3)*(1-e(t,th-.4,th)),S0.y+.3*b,S0.z+.16*sin(t*4)); m.S.rotation_euler = (-.12+.20*b,-.16+.16*sin(t*2.3+1),.20); m.R.K.rotation_euler = (.12,0,-.28); m.R.w.rotation_euler[1] = .05*sin(t*4); m.W.scale = (1,1,1+.015*sin(t*3)); m.SG.location = (0,0,.12*sin(t*7)); m.KU.location = (K0.x,K0.y,K0.z+.25*sin(t*3)); m.KU.rotation_euler = (kr.x+.10*sin(t*2.7),kr.y,kr.z)
         for o,l,i in A0: q = (t*.8+i*.37)%1; o.location = (l.x+.5*(q-.5),l.y-.9*q,l.z-1+4.2*q*(1-q)); o.rotation_euler = (.1,-1.1+2.2*q,(.2,.4,2.8)[i])
@@ -327,6 +362,6 @@ def ende(titel='BRÖTCHEN', unter='NOCH 3 MINUTEN', leiter_=False):
     def u(t):
         h = raus(t,.15,.45); Z.location = mix((-3.6,-4.4,.6),(-1.05,-3.75,1.05),h); Z.rotation_euler = (-.10+.05*sin(t*3),.10-.6*(1-h),.10); R.K.rotation_euler = (.30*e(t,.4,.6)*(1-e(t,s1+.9,s1+1.1)),0,.35*(1-e(t,s1+.9,s1+1.1))); R.arme[1].setze(armmix(STEH_R,((.40,0,1.24),(.62,-.40,1.00),(.42,-.88,.92)),h)); x = 7-14*e(t,s1-.1,s1+1.9); fahrend(S,g,RA,x,-1.75,t,6,-pi/2 if False else 0); g.rotation_euler = (0,0,-pi/2); g.location.z = .05; S.K.rotation_euler = (0,0,.9); lenker(S,.8); q = e(t,0,D); k(mix((-1.5,-8.4,1.65),(-1.35,-7.2,1.60),q), mix((-1.35,-2.5,1.50),(-1.35,-2.5,1.50),q), 30, .02, .003, t)
     return u
-BAU = {'start':start,'sultan':auftritt,'platz':platz,'wette':wette,'rad':rad,'knopf':knopf,'stoss':stossen,'lauf':lauf,'blitz':blitz,'ueber':ueberholt,'rampe':rampe,'steckt':steckt,'ham2':ham2,'hoch':hochhaus_,'flug':reihe12,'tritt':tritt,'komet':komet,'held':held,'welle':welle_,'duell':duell_welle,'ankunft':ankunft,'alt':altpapier,'ende':ende,'ham3':ham3}
+BAU = {'start':start,'sultan':auftritt,'platz':platz,'wette':wette,'rad':rad,'knopf':knopf,'stoss':stossen,'lauf':lauf,'blitz':blitz,'ueber':ueberholt,'rampe':rampe,'steckt':steckt,'ham2':ham2,'hoch':hochhaus_,'flug':reihe12,'tritt':tritt,'komet':komet,'held':held,'welle':geburt,'rauf':rauf,'einlauf':einlauf,'duell':duell_welle,'ankunft':ankunft,'alt':altpapier,'ende':ende,'ham3':ham3}
 SCHNITTE = [(n,a,b,BAU[n]) for n,a,b in PLAN['schnitt'] if n in BAU]
 if __name__ == '__main__': werkzeug.haupt(SCHNITTE)

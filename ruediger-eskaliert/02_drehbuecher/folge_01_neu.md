@@ -19,7 +19,9 @@
 | 13 | flug | Rüdiger geht draußen über den Flügel und grüßt, der Fluggast zieht die Blende runter | Der Herr in Reihe zwölf hatte extra einen ruhigen Platz gebucht. |
 | 14 | tritt | Tritt gegen die Tonne | Die Tonne klemmt schon wieder. Rüdiger tritt einmal dagegen. |
 | 15 | komet, held | Blick auf die Erde, die Tonne schlägt wie ein Komet ein. Rüdiger fliegt mit der Faust voraus hinterher | Sie landet in der Nordsee. Rüdiger holt sie da wieder raus. |
-| 16 | welle, duell | Der Einschlag schiebt eine Riesenwelle in die Stadt, beide surfen Kopf an Kopf | Der Einschlag macht eine Welle. Zum Glück muss die in seine Richtung. Sultan surft auf dem Roller. Ohne Hände. |
+| 16 | welle | Der Einschlag hebt das Meer an, der Ring wächst zur Riesenwelle und kommt auf Rüdiger zu | Der Einschlag macht eine Welle. Zum Glück muss die in seine Richtung. |
+| 16a | rauf | Auf dem Wellenkamm springt Rüdiger auf die Tonne, Sultan steht schon mit verschränkten Armen da | Rüdiger springt auf die Tonne. Sultan steht schon oben. |
+| 16b | einlauf, duell | Die Welle bricht in die Stadt ein, beide reiten Kopf an Kopf | Sultan reitet die Welle auf dem Roller. Ohne Hände. |
 | 17 | ankunft | Die Welle läuft in der Straße aus, die Tonne rutscht auf den Platz | Um Punkt acht steht die Tonne auf Rüdigers Platz. Das Handtuch ist jetzt in Dänemark. |
 | 18 | alt | Das Altpapierauto holt nur Sultans blaue Tonne. Punktestand Sultan 1 : 0 Rüdiger | Aber heute wird nur Altpapier abgeholt und kein Restmüll. Sultan hat Rüdigers Müllkalender vertauscht. |
 | 19 | ende, ham3 | Anderer Bildfilter, „NÄCHSTE FOLGE“, Rüdiger rennt in die Kamera | In der nächsten Folge muss Rüdiger Brötchen holen. Der Bäcker schließt in drei Minuten. **R** |

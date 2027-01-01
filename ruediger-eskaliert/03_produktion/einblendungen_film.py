@@ -6,13 +6,17 @@ sys.path.insert(0, str(Path(__file__).parent))
 from einblendungen import *
 P = json.load(open(sys.argv[1])); L = {n:(a,b) for n,a,b in P['schnitt']}; H = Path(__file__).parent; FO = Image.open(H/'blitzfoto_247.png').convert('RGBA'); LI = (112,58,196,255); H_ = 1920
 satz = lambda n,k=0: [q for q in P['saetze'] if q[0] == n][k][1]
-ORT = [('start','start','VORGARTEN','07:57'),('platz','stoss','VORGARTEN','07:57'),('lauf','rampe','INNENSTADT','07:58'),('steckt','flug','ÜBER DER STADT','07:58'),('tritt','tritt','TRAGFLÄCHE','07:59'),('komet','held','NORDSEE','07:59'),('welle','duell','INNENSTADT','07:59'),('ankunft','ankunft','VORGARTEN','08:00'),('alt','alt','VORGARTEN','08:00')]
-WEG_ = {'start':(3,3),'stoss':(3,60),'lauf':(60,900),'ueber':(900,2400),'steckt':(2400,11000),'komet':(11000,480000),'welle':(480000,900),'duell':(900,90),'ankunft':(90,0)}
+ORT = [('start','start','VORGARTEN','07:57'),('platz','stoss','VORGARTEN','07:57'),('lauf','rampe','INNENSTADT','07:58'),('steckt','flug','ÜBER DER STADT','07:58'),('tritt','tritt','TRAGFLÄCHE','07:59'),('komet','rauf','NORDSEE','07:59'),('einlauf','duell','INNENSTADT','07:59'),('ankunft','ankunft','VORGARTEN','08:00'),('alt','alt','VORGARTEN','08:00')]
+WEG_ = {'start':(3,3),'stoss':(3,60),'lauf':(60,900),'ueber':(900,2400),'steckt':(2400,11000),'komet':(11000,480000),'welle':(480000,450000),'rauf':(450000,400000),'einlauf':(400000,900),'duell':(900,90),'ankunft':(90,0)}
 ZWEI = 'tor' in L; ZIEL, NAME, STAND, NEXT = 'BIS ZUR STRASSE: ', 'REGELN GELTEN FÜR ANDERE', '1 : 0', 'RÜDIGER HOLT BRÖTCHEN'
 if ZWEI:
     ZIEL, NAME, STAND, NEXT = 'BIS ZUM BÄCKER: ', 'HAT NOCH NIE GEWARTET', '2 : 0', 'RÜDIGER WECHSELT DIE GLÜHBIRNE'
     ORT = [('tor','tor','VORGARTEN','17:57'),('ampel','knopf','INNENSTADT','17:57'),('moebel','moebel','MÖBELHAUS','17:58'),('stuhl','stuhl','INNENSTADT','17:58'),('wasch','wasch','WASCHANLAGE','17:58'),('baecker','ham2','BÄCKEREI','17:58'),('erde','erde','EINMAL RUM','17:59'),('wueste','wueste','WÜSTE','17:59'),('mauer','mauer','CHINA','17:59'),('dschungel','dschungel','DSCHUNGEL','17:59'),('eis','eis','SÜDPOL','17:59'),('meer','meer','ATLANTIK','17:59'),('stopp','pointe','BÄCKEREI','18:00')]
     WEG_ = {'tor':(800,800),'moebel':(700,900),'stuhl':(900,300),'wasch':(300,80),'baecker':(80,0),'erde':(40075000,31000000),'wueste':(24000000,21000000),'mauer':(17000000,16000000),'dschungel':(12000000,11000000),'eis':(7000000,6000000),'meer':(3000000,900000),'stopp':(2000,0)}
+DREI = 'flur' in L
+if DREI:
+    STAND, NEXT = '3 : 0', 'RÜDIGER MÄHT DEN RASEN'; WEG_ = {}
+    ORT = [('flur','flur','FLUR','19:56'),('leiter','knopf','VORGARTEN','19:57'),('turm','turm','FLUR','19:57'),('dach','fern','DACH','19:58'),('tragen','tragen','INNENSTADT','19:58'),('dreh','dreh','VORGARTEN','19:59'),('ham2','ham2','FLUR','19:59'),('dunkel','dunkel','DEUTSCHLAND','19:59'),('schiff','schiff','VORGARTEN','19:59'),('schwester','schwester','FLUR','20:00'),('pointe','pointe','HAUSWAND','20:00')]
 def meter(t):
     for n,(v0,v1) in WEG_.items():
         a, b = L[n]; a += 2.4 if n == 'start' else 0
@@ -39,7 +43,7 @@ def tafel():
     return _k['tafel']
 def bild(t):
     im = Image.new('RGBA', (W,H_)); da = lambda n: L[n][0] <= t < L[n][1]
-    for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',0,.7)):
+    for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',0,.7),('tragen',0,.7)):
         if n in L and da(n) and t-L[n][0] >= x: linien(im,t,y*min(1,(t-L[n][0]-x)/.5))
     if t > HAM[-1][1]+.25: linien(im,t,1)
     for v,n,ort,uhr in ORT:
@@ -55,8 +59,8 @@ def bild(t):
     if tb <= t < L.get('blitz',(0,0))[1]:
         im = blitz(im,t,tb,.22,1)
         if t >= tb+.16: q = min(1,(t-tb-.16)/.12); lege(im, FO, 555, 830, .7+.3*q, 7-4*q)
-    a = satz('pointe',1)+1.5 if ZWEI else satz('alt',1)+1.25
-    if a <= t < L['pointe' if ZWEI else 'alt'][1]: q = t-a; lege(im, tafel(), 540, 1705, 1+.8*max(0,1-q/.14), -2, min(1,q/.05+.2))
+    a = satz('pointe',1)+1.9 if DREI else satz('pointe',1)+1.5 if ZWEI else satz('alt',1)+1.25
+    if a <= t < L['pointe' if ZWEI or DREI else 'alt'][1]: q = t-a; lege(im, tafel(), 540, 1705, 1+.8*max(0,1-q/.14), -2, min(1,q/.05+.2))
     if t >= L['ende'][0]:
         k = min(1,(t-L['ende'][0])/.25); k = 1-(1-k)**3; d = ImageDraw.Draw(im); o = int(190*k); d.rectangle((0,0,W,o),fill=AU); d.rectangle((0,1920-int(330*k),W,1920),fill=AU); d.rectangle((0,o,W,o+10),fill=OR); d.rectangle((0,1920-int(330*k)-10,W,1920-int(330*k)),fill=OR); lege(im, schild('NÄCHSTE FOLGE',NEXT,OR), 540, 1720+400*(1-k), .92, 0)
     for a,b,w in P['worte']:
