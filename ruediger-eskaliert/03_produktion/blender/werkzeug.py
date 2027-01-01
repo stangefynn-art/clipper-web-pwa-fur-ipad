@@ -380,7 +380,8 @@ def haupt(SCHNITTE):
             for o in obs: o.animation_data_clear() if o.animation_data else None
             for o, p0, p1, p2 in zip(obs, *posen):
                 if p1 is None: continue
-                if o.type == 'CAMERA': p0,p2 = (p0 if nrn[0] == nrn[1] else p1),(p2 if nrn[2] == nrn[1] else p1)
+                if o.type == 'CAMERA' and (nrn[0] != nrn[1]) != (nrn[2] != nrn[1]):   # Umschnitt: Bewegung aus der eigenen Einstellung fortsetzen
+                    sp = lambda q: (2*Vector(p1[0])-Vector(q[0]), p1[1].copy(), p1[2]); p0,p2 = (sp(p2),p2) if nrn[0] != nrn[1] else (p0,sp(p0))
                 for k_, pfad in enumerate(('location','rotation_euler','scale')):
                     if any(abs(x-y) > 1e-5 for x, y in zip(p0[k_], p1[k_])) or any(abs(x-y) > 1e-5 for x, y in zip(p2[k_], p1[k_])):
                         if (Vector(p2[k_])-Vector(p1[k_])).length > 6 and pfad == 'location' and o.parent: continue

@@ -2,7 +2,7 @@
 
 **Vom Kanalinhaber vorgegeben**
 - **Jedes Video dauert länger als 60 Sekunden** (Ziel 65 bis 75). Gilt für alle Videos, auch für die normalen Folgen.
-- Autos nach echten Vorbildern bauen, geschlossen, mit Szenen in Innenperspektive. Keine Markenlogos.
+- Autos nach echten Vorbildern bauen, geschlossen, mit Szenen in Innenperspektive. Logos nur leicht abgewandelt (Blitz mit einem Zacken zu viel, „BWM“).
 - Beide brauchen Aura. Rennen brauchen richtig coole Kameraaufnahmen.
 - Fahren muss glatt aussehen, mehr wie in den Referenzvideos.
 - Kein „wieder gestern“.

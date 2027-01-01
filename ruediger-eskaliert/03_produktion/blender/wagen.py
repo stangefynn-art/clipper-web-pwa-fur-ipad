@@ -77,8 +77,9 @@ class Spur:
 def turbine(e=None, ort=(0,0,0), s=1):
     """Flugzeugtriebwerk, Einlass bei -y. Gibt (Gelenk, Schaufelrad, Flamme) zurück."""
     g = gelenk('Turbine',e,ort); g.scale = (s,)*3; t = mat('fl_t',(.02,.20,.24),.3); karosse([(-1.35,.60,-.60,.60),(-1.30,.72,-.72,.72),(-.6,.80,-.80,.80),(.5,.74,-.74,.74),(1.1,.52,-.52,.52),(1.35,.44,-.44,.44)],t,g,2); ring((0,-1.34,0),.64,.07,mat('chrom',(.5,.5,.52),.2),g); zylinder((0,-1.37,0),.58,.02,mat('fl_schlund',(.02,.02,.025),.5),g,(pi/2,0,0)); F = gelenk('Schaufeln',g,(0,-1.42,0)); [quader((.31*cos(a),0,.31*sin(a)),(.46,.02,.10),mat('chrom',(.5,.5,.52),.2),F,0,(0,-a,0)) for a in [2*pi*i/12 for i in range(12)]]; kugel((0,-.03,0),(.14,.18,.14),farbe('orange'),F); ring((0,-.7,0),.80,.03,farbe('orange'),g)
-    L = [(kugel((0,0,0),1,glut('tflamme%d'%(i//4),((1,.85,.5),(1,.35,.05),(.9,.10,.01))[i//4],(20,9,5)[i//4]),g),i) for i in range(12)]
-    def fl(t, an=1, l=3.2): [(setattr(o,'location',(.05*sin(t*60+i),1.4+l*(i/11)*an,.05*sin(t*70+i*2))),setattr(o,'scale',(max(.001,(.44-.30*i/11)*an*(1+.15*sin(t*55+i))),)*2+(max(.001,(.44-.30*i/11)*an),))) for o,i in L]
+    N_ = 20; L = [(kugel((0,0,0),1,glut('tflamme%d'%(i//4),((1,.90,.65),(1,.66,.25),(1,.40,.08),(1,.20,.03),(.8,.08,.01))[i//4],(9,7,5.5,4,2.6)[i//4]),g),i) for i in range(N_)]
+    def fl(t, an=1, l=3.2):   # viele gestreckte Körper ineinander: ergibt einen glatten, spitz zulaufenden Strahl
+        for o,i in L: q = i/(N_-1); w = .10*q; r = max(.001,(.40*(1-q)**.75+.035)*min(1,an*1.5)*(1+.07*sin(t*55+i*1.7))); o.location = (w*sin(t*41+i*.5),1.30+l*q*an,w*sin(t*47+i*.6)); o.scale = (r,max(.001,(.42+.16*l*(1-.4*q))*an),r)
     return g,F,fl
 def ham_innen(satz_, kulisse):
     """Rüdigers Satz am Steuer: Kamera auf dem Armaturenbrett, drei harte Rucke aufs Gesicht. kulisse() baut die Umgebung und gibt (Corsa, Bewegung(t)) zurück."""
