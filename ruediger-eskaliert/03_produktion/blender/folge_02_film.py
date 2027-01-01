@@ -124,7 +124,7 @@ def baecker():
         p(t,yR,yS,.55,-.45,42,gross=.7); d = max(0,t-tv); w = math.exp(-d*2.4)*sin(d*24)*(d > 0); B_.ort(5.75,3.75,.12,-pi/2-.25); B_.arme[1].setze(armmix(((.42,0,1.16),(.62,-.10,.95),(.52,-.22,.75)),((.42,0,1.16),(.66,-.25,1.35),(.40,-.45,1.62)),e(t,.2,.5)*(1-e(t,tv,tv+.2)))); B_.K.rotation_euler = (0,0,-.65*(1-e(t,tv-.05,tv+.10))*e(t,.3,.6)*-1+.95*e(t,tv,tv+.12)*-1); B_.w.rotation_euler[1] = .10*w
         f = max(0,t-tv-.04); M.location = (.9*f+.3*sin(f*7)*f,.3*f,.38+3.4*f-2.7*f*f if f < 1.3 else .5); M.location.x = -2.2*f; M.rotation_euler = (4*f,5*f,0); SC.location = (HAUS-1.05,1.15,2.05); SC.rotation_euler = (.6*w,.10*w,0); L.rotation_euler = (.0,.014*w,-pi/2)
         for i,(o,a,b,c) in enumerate(PA): o.location = (3.6-1.8*a-1.2*d,2.5+4*c-9*d*b*math.exp(-d*1.2),.02+(3.0*d-1.9*d*d)*b if d and (3.0*d-1.9*d*d) > 0 else .14); o.rotation_euler = (7*d*b,5*d,9*d*a)
-        q = e(t,0,tv-.3); s_ = math.exp(-((t-tv-.12)/.16)**2); k(mix((-2.8,-5.5,1.35),(-2.6,-5.1,1.35),q), mix((1.5,3.8,1.85),(3.4,3.0,1.85),e(t,tv+.35,tv+.9)), 21, .02+.05*w, .003+stoss(t,tv,.10)+stoss(t,tv+.42,.07), t)
+        q = e(t,0,tv-.3); s_ = math.exp(-((t-tv-.12)/.16)**2); k(mix((-2.8,-5.5,1.35),(-2.6,-5.1,1.35),q), mix((2.9,3.4,1.80),(4.2,2.7,1.80),e(t,tv+.35,tv+.9)), 21, .02+.05*w, .003+stoss(t,tv,.10)+stoss(t,tv+.42,.07), t)
     return u
 def _kul2():
     strassenbaecker(); passanten(leute(),GEHER)(.2,9)
@@ -149,12 +149,12 @@ def kamel():
     H = gelenk('Hals',g,(0,-.80,1.80)); schlauch([(0,0,0),(0,-.42,.05),(0,-.62,.50),(0,-.66,.95)],[.26,.22,.18,.17],m,H); K = gelenk('KKopf',H,(0,-.68,1.08)); kugel((0,-.05,0),(.24,.30,.23),m,K); kugel((0,-.36,-.06),(.18,.25,.16),m,K); [kugel((x*.19,-.12,.12),(.075,.075,.085),farbe('weiss'),K) for x in (-1,1)]; [kugel((x*.225,-.165,.115),.040,d,K) for x in (-1,1)]; [halb((x*.19,-.12,.135),(.085,.085,.085),m,K,.02,.2) for x in (-1,1)]; [kugel((x*.2,.12,.18),(.05,.05,.12),m,K) for x in (-1,1)]
     U = kugel((0,-.42,-.17),(.145,.17,.06),mat('lippe_k',(.42,.20,.12),.6),K); return g,H,K,U
 def wueste():
-    stadt.licht(); sa = foto('m_sand','white_rough_plaster',5.0,(1.25,.78,.40),.8,1.15,.15); duene('Sand',sa); rnd = random.Random(2); [netz([(x-r,y,-1),(x,y-r,-1),(x+r,y,-1),(x,y+r,-1),(x,y,r*.95)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],foto('m_pyr','granite_tile',7.0,(1.3,.95,.60),.8,1.7,.3)) for x,y,r in ((-34,150,26),(26,190,34),(66,150,17))]; N = Netze(); [N.k((x,y,.1),(r,r*.8,r*.6),'putz0') for x,y,r in [(rnd.choice((-1,1))*rnd.uniform(5,16),rnd.uniform(-6,60),rnd.uniform(.10,.45)) for _ in range(46)]]; N.fertig(None,0)
+    stadt.licht(); sa = foto('m_sand','white_rough_plaster',5.0,(1.25,.78,.40),.8,1.15,.15); duene('Sand',sa); quader((0,-355,-.06),(1000,600,.1),sa,None,0); rnd = random.Random(2); [netz([(x-r,y,-1),(x,y-r,-1),(x+r,y,-1),(x,y+r,-1),(x,y,r*.95)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],foto('m_pyr','granite_tile',7.0,(1.3,.95,.60),.8,1.7,.3)) for x,y,r in ((-34,150,26),(26,190,34),(66,150,17))]; N = Netze(); [N.k((x,y,.1),(r,r*.8,r*.6),'putz0') for x,y,r in [(rnd.choice((-1,1))*rnd.uniform(5,16),rnd.uniform(-6,60),rnd.uniform(.10,.45)) for _ in range(46)]]; N.fertig(None,0)
     KG = gelenk('Kaktus',None,(6.2,13,0)); gr = mat('kaktus',(.06,.26,.08),.7); [schlauch(p_,r,gr,KG) for p_,r in (([(0,0,-.2),(0,0,1.5),(0,0,3.0)],[.34,.34,.26]),([(0,0,1.2),(.75,0,1.3),(.85,0,2.2)],[.18,.20,.16]),([(0,0,1.6),(-.65,0,1.7),(-.75,0,2.4)],[.16,.18,.14]))]; g,H,K,U = kamel(); g.location = (-2.7,.6,0); g.rotation_euler[2] = .72; D = DA['wueste']; tv = satz('wueste',0)-.30; tc = tv+.62; s1 = satz('wueste',1); p = Paar((.95,.70,.42),90,True); yR = lauf_y(tv,34); yS = lambda t: yR(t)+3.6; k = Kam(27); luftdunst(900,(.80,.70,.58),.8,60)
     def u(t):
         p(t,yR,yS,1.55,1.40,34,gross=1.7,breit=1.6); d = t-tv; lenker(p.S,0); p.S.K.rotation_euler = (-.14,0,-.5*e(t,.4,.8)); p.S.arme[1].setze(((.36,0,1.46),(.60,-.10,1.2),(.42,-.30,1.02))); bl = -.55*e(d,-.9,-.1)+1.35*e(d,-.05,.22); K.rotation_euler = (0,0,.45-bl*.85); H.rotation_euler = (0,0,-.35*bl); U.location = (.05*sin(t*9),-.42,-.17-.03*abs(sin(t*9)))
         if t >= tc:   # mitfahren: Rüdiger zieht, Sultan ruht sich aus
-            Y = yR(t); q = e(t,tc,D); p.S.K.rotation_euler = (-.22,0,-.25*e(t,tc+.5,tc+.8)); verschraenkt(p.S); p.R.K.rotation_euler = (.05,0,-1.5*(e(t,s1-.1,s1+.15)-e(t,s1+.75,s1+1.0))); k(mix((-1.9,Y-3.9,1.15),(-2.2,Y-2.7,1.35),q), mix((1.35,Y+1.5,1.25),(1.4,Y+2.6,1.35),q), 25, .05*sin(t*2.4), .018, t); return
+            Y = yR(t); q = e(t,tc,D); p.S.K.rotation_euler = (-.22,0,-.25*e(t,tc+.5,tc+.8)); verschraenkt(p.S); p.R.K.rotation_euler = (.05,0,-1.5*(e(t,s1-.1,s1+.15)-e(t,s1+.75,s1+1.0))); k(mix((-1.5,Y-5.0,1.15),(-1.1,Y-5.4,1.35),q), mix((.95,Y+.6,1.45),(1.05,Y+.6,1.50),q), 29, .05*sin(t*2.4), .018, t); return
         z = e(d,.05,.5); k(mix((-.7,-6.9,1.75),(-.9,-6.5,1.75),e(t,0,D)), mix((.10,3,1.85),(-.6,1,1.95),z), 27, .02, .004+stoss(d,0,.14), t)
     return u
 def mauer():
@@ -220,7 +220,7 @@ def stopp():
             q_ = (t/1.1+pp)%1; t0 = t-q_*1.1; qq = raus(t0,-.25,th); X0 = .4+5.30*e(t0,th-.75,th); y0 = -46+45.35*qq+1.55*e(t0,th-.75,th)-.15; f_ = .75 if t0 > th-.3 else .3; o.location = (X0+f_*e(t0,th-.55,th-.05)+b*.25,y0+f_*(1-e(t0,th-.55,th-.05))+b*.2,.15+1.5*q_); o.scale = (max(.001,r*(.5+2.4*q_)*(1-q_)**.5),)*3
         for i,o in enumerate(GL): o.location = (X+.92*e(t,th-.55,th-.05)+(i-.5)*.0,yy+(i-.5)*.34,.20) if t > th-.1 else (0,0,-9); o.scale = (.10,.09,.04)
         for i,o in enumerate(SB): o.location = (.4+(i-.5)*.4,(y-46-.5)/2,.012); o.scale = (1,max(.01,y+46),1)
-        z = e(t,s1-.35,s1+.15); zi = e(t,th-.9,th); k(mix((3.3,6.6,1.15),(3.0,5.4,1.45),e(t,0,s1)), mix(mix((.6,-6,1.2),(5.35,.75,1.25),zi),(5.45,.75,1.45),z), 25+4*z, -.03, .02*(t < th)+stoss(t,th,.12), t)
+        z = e(t,s1-.35,s1+.15); zi = e(t,th-.9,th); k(mix((3.6,6.8,1.15),(5.0,5.7,1.45),e(t,th-.5,s1)), mix(mix((.6,-6,1.2),(5.35,.75,1.25),zi),(5.45,.75,1.45),z), 25+4*z, -.03, .02*(t < th)+stoss(t,th,.12), t)
     return u
 def pointe():
     """Sultan kommt mit der Tüte aus der Bäckerei, auf der Brust klebt ein Schild: RÜDIGER."""
