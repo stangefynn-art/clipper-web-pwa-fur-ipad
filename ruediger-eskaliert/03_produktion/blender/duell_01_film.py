@@ -250,7 +250,7 @@ def pointe():
         q = e(t,te,s0+1.2)
         for i,g in enumerate(ZT): s = q*1.08-.062*i; p = weg_(max(0,s)); p2 = weg_(max(0,s)+.03); d = Vector(p2)-Vector(p); g.location = Vector(p)+Vector((0,0,.03*sin(i*1.7+t*5))); g.rotation_euler = d.to_track_quat('Y','Z').to_euler() if d.length > 1e-6 else (0,0,0); g.scale = (1,1,1) if s > 0 else (.001,)*3
         h = raus(t,s0+.7,s0+.95); tx.location = mix((-1.3,-1.9,1.5),(-1.25,-2.45,1.42),h); tx.scale = (max(.001,h),)*3; tx.rotation_euler = (-.15,.04*sin(t*6),.05); c.F.K.rotation_euler = (.45*e(t,s0+.6,s0+.9)*(1-e(t,s1+.5,s1+.8)),0,-.3*(1-e(t,s0+.4,s0+.7))+.85*e(t,s1+.5,s1+.8))
-        z = e(t,s1-.30,s1+.15); z2 = e(t,s1+1.0,s1+1.35); k(mix(mix((-.5,-9.4,1.95),(-.95,-5.7,.95),z),(1.05,-6.3,.90),z2), mix(mix((-.35,0,1.75),(-1.22,-2.6,.95),z),(1.30,-3.0,.95),z2), 27+2*z, .03*z, .003+stoss(t,.18,.03)+stoss(t,s1+.2,.02), t)
+        z = e(t,s1-.30,s1+.15); z2 = e(t,s1+1.0,s1+1.35); k(mix(mix((-.5,-9.4,1.95),(-1.05,-4.9,.92),z),(1.15,-5.3,.86),z2), mix(mix((-.35,0,1.75),(-1.22,-2.6,.95),z),(1.30,-3.0,.95),z2), 27+2*z, .03*z, .003+stoss(t,.18,.03)+stoss(t,s1+.2,.02), t)
     return u
 BAU = {'test':test,'sultan':auftritt,'knopf':nahe('knopf',(1.0,-4.6,0),.05,0,lambda: (stadt_(((-1,-8,6),)),linie(),Corsa(fahrer=False)(-1.3,.2,0,0,.25))),'maeher':maeher,'dose':dose,'turbine':turbine_,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'los':los,'blick':blick,'gang2':gang2,'gang3':gang3,'gang4':gang4,'gang5':gang5,'gang6':gang6,'gang7':gang7,'bremsen':bremsen,'pointe':pointe,'ham3':ham3}
 SCHNITTE = [(n,a,b,BAU[n]) for n,a,b in PLAN['schnitt']]
