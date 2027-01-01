@@ -322,7 +322,8 @@ def altpapier():
 def ende(titel='BRÖTCHEN', unter='NOCH 3 MINUTEN', leiter_=False):
     """Vorschau: neuer Zettel. Anderer Bildfilter kommt beim Zusammensetzen."""
     gasse(); R = ruediger(4,.3); R.ort(-1.75,-2.6,.05,.10); R.arme[0].setze(STEH_L); D = DA['ende']; s1 = satz('ende')+1.0 if leiter_ else satz('ende',1); Z = gelenk('Zettel'); quader((0,0,0),(1.0,.02,.74),farbe('weiss'),Z,.01); [schrift(tx,(0,-.016,h),g,m_,Z) for tx,h,g,m_ in ((titel,.13,min(.21,1.45/len(titel)),mat('dunkel',DUNKEL,.15)),(unter,-.15,.125,farbe('rot')))]; from szenen import gisela; k = Kam(30); S,g,RA,BL = sultan_faehrt(); BT = gelenk('Tüte',g,(.62,-.42,1.02)); quader((0,0,0),(.40,.26,.52),mat('tuete',(.62,.42,.22),.9),BT,.03); [kugel((x,0,.30),(.11,.10,.09),mat('broetchen',(.72,.40,.12),.7),BT) for x in (-.09,.09)]
-    if leiter_: BT.scale = (.001,)*3; LE = gelenk('Klauleiter',g,(.42,.1,1.62)); [quader((0,0,z),(.07,3.4,.09),farbe('holz'),LE,.01) for z in (-.22,.22)]; [quader((0,-1.5+.33*i,0),(.05,.06,.40),farbe('holz'),LE,.01) for i in range(10)]
+    if leiter_: BT.scale = (.001,)*3
+    if leiter_ is True: LE = gelenk('Klauleiter',g,(.42,.1,1.62)); [quader((0,0,z),(.07,3.4,.09),farbe('holz'),LE,.01) for z in (-.22,.22)]; [quader((0,-1.5+.33*i,0),(.05,.06,.40),farbe('holz'),LE,.01) for i in range(10)]
     def u(t):
         h = raus(t,.15,.45); Z.location = mix((-3.6,-4.4,.6),(-1.05,-3.75,1.05),h); Z.rotation_euler = (-.10+.05*sin(t*3),.10-.6*(1-h),.10); R.K.rotation_euler = (.30*e(t,.4,.6)*(1-e(t,s1+.9,s1+1.1)),0,.35*(1-e(t,s1+.9,s1+1.1))); R.arme[1].setze(armmix(STEH_R,((.40,0,1.24),(.62,-.40,1.00),(.42,-.88,.92)),h)); x = 7-14*e(t,s1-.1,s1+1.9); fahrend(S,g,RA,x,-1.75,t,6,-pi/2 if False else 0); g.rotation_euler = (0,0,-pi/2); g.location.z = .05; S.K.rotation_euler = (0,0,.9); lenker(S,.8); q = e(t,0,D); k(mix((-1.5,-8.4,1.65),(-1.35,-7.2,1.60),q), mix((-1.35,-2.5,1.50),(-1.35,-2.5,1.50),q), 30, .02, .003, t)
     return u
