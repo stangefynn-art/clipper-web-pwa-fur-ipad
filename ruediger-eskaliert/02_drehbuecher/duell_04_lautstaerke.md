@@ -1,7 +1,7 @@
 # Duell 4: Die Lautstärke (Entwurf, wartet auf Freigabe)
 
 Ein Ziel: Rüdiger will schlafen. Knüpft an Duell 3 an, der BMW parkt vor seiner Tür. R = „Das ham wa gleich.“
-Herkunft: Kofferraum-Anlage = Sultans Auto. Stereoanlage = steht schon im Schlafzimmer. Festivalboxen = Rückblende. Stromausfall = Folge der Boxen. Autobatterie = Sultans Auto.
+Herkunft: Kofferraum-Anlage = Sultans Auto. Stereoanlage = steht schon im Schlafzimmer. Festivalboxen = Rückblende. Stromausfall = Folge der Boxen. BMW läuft ohne Steckdose weiter.
 Musik: Bass und Deutschrap nur mit freier Lizenz oder selbst gemacht, kein echter Künstler.
 
 | Nr | Was man sieht | Erzähler |
@@ -18,8 +18,8 @@ Musik: Bass und Deutschrap nur mit freier Lizenz oder selbst gemacht, kein echte
 | 10 | Rückblende, 2 Sekunden: Schild FESTIVAL, der Wachmann schläft, Rüdiger schiebt eine riesige Box auf der Sackkarre an ihm vorbei | (nur Ton) |
 | 11 | Boxenwand hinter dem Haus. Ein Ton: Die Schallwelle schiebt Autos, Bäume und die Häuser gegenüber weg. Sultan lehnt schräg im Sturm, Arme verschränkt | Jetzt hört ihn die ganze Stadt. Sie zieht gerade um. |
 | 12 | Gesicht ganz nah, er greift zum Regler | R |
-| 13 | Er dreht weiter. Deutschland von oben, ein Licht nach dem anderen geht aus | Die Boxen brauchen ein bisschen Strom. Genauer gesagt: allen. |
-| 14 | Stille, Grillen zirpen, Rüdiger legt sich zufrieden hin | Endlich ist es still. Eigentlich hat Rüdiger gewonnen. |
-| 15 | Lila Licht geht an, der Bass setzt ein, Sultan grinst. Rüdigers Bett hüpft wieder. Sultan 4 : 0 | Doch Sultan hat eine Autobatterie. Punkt für Sultan. |
+| 13 | Er dreht weiter. Das Kabel der Box steckt in der Steckdose und glüht. Deutschland von oben, ein Licht nach dem anderen geht aus | Die Box braucht ein bisschen Strom. Genauer gesagt: den von ganz Deutschland. |
+| 14 | Alles dunkel, die Box verstummt, Grillen zirpen, Rüdiger legt sich zufrieden hin | Der Strom ist weg. Endlich ist es still. Eigentlich hat Rüdiger gewonnen. |
+| 15 | Die ganze Straße ist schwarz, nur der BMW leuchtet lila auf und der Bass setzt ein. Sultan grinst, Rüdigers Bett hüpft wieder. Sultan 4 : 0 | Doch Sultans Auto braucht keine Steckdose. Punkt für Sultan. |
 | 16 | Vorschaufilter, NÄCHSTE FOLGE | noch offen |
 | 17 | Rüdiger rennt in die Kamera | R |
