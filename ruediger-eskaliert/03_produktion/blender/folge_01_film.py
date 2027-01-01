@@ -108,12 +108,12 @@ def rad():
 def nahe(name, ort, dreh, n0, kulisse, los=False):
     """Nahaufnahme für Rüdigers Satz: drei harte Rucke auf das Gesicht, der Mund bewegt sich. los: danach rennt er in die Kamera."""
     def f():
-        kulisse(); a = satz(name); D = DA[name]; R0 = ruediger(n0,.25); R0.ort(*ort,dreh); knopf_ = name == 'knopf'; R1 = ruediger(n0+1,.25) if knopf_ else R0; R1.ort(*ort,dreh); k = Kam(45,None); x,y,z = ort; c,s_ = cos(dreh),sin(dreh); K = KNOPF_Z[n0]; vor = lambda d,h,q=0: (x+s_*d+c*q,y-c*d+s_*q,z+h); M = [kugel((0,-.462,-.215),1,mat('mund_auf',(.045,.006,.008),.6),R.K) for R in {id(R0):R0,id(R1):R1}.values()]
+        kulisse(); a = satz(name); D = DA[name]; R0 = ruediger(n0,.25); R0.ort(*ort,dreh); knopf_ = name == 'knopf'; R1 = ruediger(n0+1,.25) if knopf_ else R0; R1.ort(*ort,dreh); k = Kam(45,None); x,y,z = ort; c,s_ = cos(dreh),sin(dreh); K = KNOPF_Z[n0]; vor = lambda d,h,q=0: (x+s_*d+c*q,y-c*d+s_*q,z+h); M = [R0.mund,R1.mund]
         if los: R0.knie_an()
         def u(t):
             zu = knopf_ and t > .50
             if knopf_: R0.zeige(not zu); R1.zeige(zu)
-            sp = (a < t < a+.95)*abs(sin((t-a)*13.5))**.7*(1-.4*e(t,a+.5,a+.95)); [setattr(m,'scale',(.050+.018*sp,.022,.004+.056*sp) if sp > .12 else (.001,)*3) for m in M]
+            sp = sprich_ham(t,a); [m(*sp) for m in M]; sp = sp[0]
             for R in (R0,R1):
                 R.K.rotation_euler = (.42*(1-e(t,a-.30,a-.05)) if knopf_ else (-.62 if name == 'ham2' else 0)*(1-e(t,a-.32,a-.08)),.02*sin(t*2),.0); R.K.scale = (1,1,1+.020*sp)
                 if knopf_: h = ((.30,-.62,K-.03),(.075,-.60,K+.0)); q = e(t,.15,.48); g = mix(*h,q); w = e(t,.60,.80); R.arme[1].setze(((.40,0,1.24),mix((.72,-.34,.95),(.60,-.06,1.0),w),mix(g,(.60,-.16,.74),w)))

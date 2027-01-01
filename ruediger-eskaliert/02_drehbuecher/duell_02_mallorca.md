@@ -1,4 +1,4 @@
-# Duell 2: Der letzte Platz nach Mallorca (Entwurf, wartet auf Freigabe)
+# Duell 2: Der letzte Platz nach Mallorca (freigegeben)
 
 Ein Ziel: Beide wollen den letzten Platz. Gebucht wird nur vor Ort. Auftritt: **Sultan**, durch das Loch aus Duell 1. R = „Das ham wa gleich.“
 

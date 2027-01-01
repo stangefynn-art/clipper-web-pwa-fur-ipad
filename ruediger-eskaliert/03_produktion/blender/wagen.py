@@ -84,9 +84,9 @@ def turbine(e=None, ort=(0,0,0), s=1):
 def ham_innen(satz_, kulisse):
     """Rüdigers Satz am Steuer: Kamera auf dem Armaturenbrett, drei harte Rucke aufs Gesicht. kulisse() baut die Umgebung und gibt (Corsa, Bewegung(t)) zurück."""
     def f():
-        c,be = kulisse(); a = satz_(); K = c.F.K; M = kugel((0,-.462,-.215),1,mat('mund_auf',(.045,.006,.008),.6),K); k = Kam(19,None)
+        c,be = kulisse(); a = satz_(); K = c.F.K; M = c.F.mund; k = Kam(19,None)
         def u(t):
-            be(t); sp = (a < t < a+.95)*abs(sin((t-a)*13.5))**.7*(1-.4*e(t,a+.5,a+.95)); M.scale = (.050+.018*sp,.022,.004+.056*sp) if sp > .12 else (.001,)*3; q = e(t,a-.32,a-.08); K.rotation_euler = (0,.02*sin(t*2),.55*(1-q)-.50*q); K.scale = (1,1,1+.020*sp); st = sum(.33*raus(t,a+d,a+d+.09) for d in (0,.30,.62)); p,z = c.innen(True,mix((-.60,-1.05,-.30),(-.40,-.80,-.42),st),mix((-.10,0,-.56),(-.02,0,-.50),st)); k(p,z,19+3*st,.03+.02*st,.008*math.exp(-((t-a)%.31)*14)*(t > a),t)
+            be(t); sp = sprich_ham(t,a); M(*sp); sp = sp[0]; q = e(t,a-.32,a-.08); K.rotation_euler = (0,.02*sin(t*2),.55*(1-q)-.50*q); K.scale = (1,1,1+.020*sp); st = sum(.33*raus(t,a+d,a+d+.09) for d in (0,.30,.62)); p,z = c.innen(True,mix((-.60,-1.05,-.30),(-.40,-.80,-.42),st),mix((-.10,0,-.56),(-.02,0,-.50),st)); k(p,z,19+3*st,.03+.02*st,.008*math.exp(-((t-a)%.31)*14)*(t > a),t)
         return u
     return f
 if __name__ == '__main__':   # python wagen.py <aus.png> [hinten|corsa|bmw]

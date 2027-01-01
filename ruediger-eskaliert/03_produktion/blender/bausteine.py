@@ -140,6 +140,35 @@ def flicken(z0, z1, breite, abstand, m, e, n=40, k=14):
         for j in range(k): q = i*(k+1)+j; f.append((q, q+1, q+k+2, q+k+1))
     return netz(v, f, m, e)
 KNOPF_Z = [.69+.108*i for i in range(7)]
+class Mund:
+    """Mund mit Lippen, Zähnen und Zunge auf der Kopfrundung. mund(auf, laechel, schief, rund): alles 0..1, laechel auch negativ."""
+    def __init__(s, K, form, zc, w, lippe, dick=.017, grund=0, offset=.004):
+        A,B,C,cy,cz = form; n = 36; k = 8; m = 16
+        fl = lambda x, z: cy-B*math.sqrt(max(.04, 1-(x/A)**2-((z-cz)/C)**2))
+        def punkte(ho, hu, l, r, br):
+            W = w*br; v = []; kr = lambda x: (l if x < 0 else r)*min(1.2, abs(x)/W)**2
+            for i in range(n):
+                a = 2*math.pi*i/n; c,q = math.cos(a),math.sin(a); d = dick*(.42+.58*abs(q)**.6)*(1.0 if q > 0 else 1.18); x = (W+d*.4)*c; z = zc+((ho if q > 0 else hu)*abs(q)**.75+d*.85*min(1,abs(q)*3))*(1 if q > 0 else -1)+kr(x)
+                for j in range(k): b = 2*math.pi*j/k; xx = x+d*math.cos(b)*c*.6; zz = z+d*math.cos(b)*(1 if q > 0 else -1)*min(1,abs(q)*2+.25); v.append((xx, fl(xx,zz)-offset-d*(.35+.65*math.sin(b)), zz))
+            for (o0,o1,br_,vor) in ((1,-1,1,.003),(1,.25,.86,.008),(-.25,-1,.62,.007)):   # Mundhöhle, obere Zähne, Zunge
+                for i in range(m+1):
+                    c = -1+2*i/m; x = W*br_*c; q = math.sqrt(max(0,1-(c*br_)**2))**.75; zo,zu = ho*q,-hu*q; mi,ha = (zo+zu)/2,(zo-zu)/2
+                    for o in (o0,o1): z = zc+mi+ha*o+kr(x); v.append((x, fl(x,z)-offset-vor, z))
+            return v
+        f = [(i*k+j,((i+1)%n)*k+j,((i+1)%n)*k+(j+1)%k,i*k+(j+1)%k) for i in range(n) for j in range(k)]; mi = [0]*len(f); b0 = n*k
+        for q in range(3): f += [(b0+2*i,b0+2*i+1,b0+2*i+3,b0+2*i+2) for i in range(m)]; mi += [q+1]*m; b0 += 2*(m+1)
+        G = (.0015,.0015,grund,grund,1); o = netz(punkte(*G), f, lippe, K); s.o = o; [o.data.materials.append(x) for x in (mat('mundhoehle',(.035,.006,.008),.7),mat('zaehne',(.88,.85,.78),.25),mat('zunge',(.62,.13,.12),.45))]
+        for p,x in zip(o.data.polygons, mi): p.material_index = x; p.use_smooth = x == 0
+        o.shape_key_add(name='Basis'); s.k = {}
+        for name,P_ in {'auf':(.022,.088,grund,grund,1),'laechel':(.0015,.0015,grund+.050,grund+.050,1.14),'schief':(.0015,.0015,grund-.004,grund+.060,1.08),'rund':(.0015,.0015,grund,grund,.58)}.items():
+            q = o.shape_key_add(name=name); [setattr(q.data[i],'co',c) for i,c in enumerate(punkte(*P_))]; q.slider_min = -1.5; q.slider_max = 1.5; q.value = 0; s.k[name] = q
+    def __call__(s, auf=0, laechel=0, schief=0, rund=0):
+        for n,v in (('auf',auf),('laechel',laechel),('schief',schief),('rund',rund)): s.k[n].value = v
+def sprich_ham(t, a):
+    """Lippen für „Das ham wa gleich.“ ab Sekunde a. Gibt (auf, laechel, schief, rund) zurück."""
+    t -= a; P_ = ((-.06,0,0),(.07,.62,.1),(.17,.10,.25),(.27,.85,.05),(.37,.0,0),(.43,.12,.5),(.52,.62,.1),(.60,.15,.2),(.72,.95,.0),(.84,.35,.45),(.95,.10,.2),(1.06,0,0))
+    if not P_[0][0] < t < P_[-1][0]: return 0,0,0,0
+    i = next(i for i in range(len(P_)-1) if P_[i+1][0] >= t); q = (t-P_[i][0])/(P_[i+1][0]-P_[i][0]); q = q*q*(3-2*q); auf,br = (P_[i][j]+(P_[i+1][j]-P_[i][j])*q for j in (1,2)); return auf,br*.5,0,.35 if .40 < t < .50 else 0
 def ruediger(knoepfe=1, antenne=.2, arm_l=((-.40,0,1.24),(-.60,-.06,1.0),(-.60,-.16,.74)), arm_r=((.40,0,1.24),(.60,-.06,1.0),(.60,-.16,.74)), blick=(0,0), brauen=0, kopf_dreh=0):
     """knoepfe 0-6 = geschlossene Knöpfe von unten, antenne 0-1 = Aufrichtung der Strähne."""
     w = bpy.data.objects.new('Ruediger', None); bpy.context.scene.collection.objects.link(w)
@@ -196,7 +225,7 @@ def ruediger(knoepfe=1, antenne=.2, arm_l=((-.40,0,1.24),(-.60,-.06,1.0),(-.60,-
         # Haarkranz
         for i in range(9):
             t = i/8; a = .12+t*1.42; kugel((s*.475*math.cos(a), .455*math.sin(a)+.03, .06+.05*math.sin(t*3)), (.10,.10,.135), haar, K)
-    schlauch([(-.105,-.455,-.215),(0,-.475,-.205),(.105,-.455,-.222)], .0115, mat('mund',(.20,.03,.03),.5), K)
+    MU = Mund(K, (.50,.48,.49,0,0), -.235, .118, mat('mund_r',(.58,.20,.15),.45), .017, -.012)
     # Lesebrille auf der Stirn
     ge = mat('gestell', (.10,.018,.09), .2)
     for s in (-1, 1):
@@ -207,7 +236,7 @@ def ruediger(knoepfe=1, antenne=.2, arm_l=((-.40,0,1.24),(-.60,-.06,1.0),(-.60,-
     for i in range(6):
         t = i/5; lieg = Vector((-.42*t,-.02*t,.05*math.sin(t*2.6)-.10*t*t)); steh = Vector((.05*math.sin(t*5),0,.46*t)); pts.append(P0+lieg*(1-q)+steh*q)
     strähne = schlauch(pts, [.030,.027,.023,.018,.013,.006], haar, K)
-    return Figur(w, K, beine, arme, strähne)
+    F_ = Figur(w, K, beine, arme, strähne); F_.mund = MU; return F_
 
 # --- Requisiten -------------------------------------------------------------
 def tonne(ort=(0,0,0), farbe=(.018,.018,.024)):

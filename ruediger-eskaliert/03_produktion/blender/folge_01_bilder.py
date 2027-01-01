@@ -354,12 +354,12 @@ def russland():
     strandkorb((-3.0,3.7,.02),.45,'rot',.95); K_ = strandkorb((2.15,3.1,.02),-.30,'blau',1.12); BA_ = baer((2.12,2.92,.72),-.30,.86); [quader((x,y,z),(1.62*g,.95*g,.16),sn,None,.07,(0,0,a)) for x,y,z,g,a in ((-3.0,3.62,1.86,.92,.45),(2.15,3.02,2.17,1.08,-.30))]; KU = boot((-3.6,17,.45),(0,0,.9),1.3); MO = moewe((-.6,6,4.6),.6,.8); SF = netzkopien([(rnd.uniform(-7,7),rnd.uniform(-2.5,14),rnd.uniform(.2,9),*(rnd.uniform(.012,.03),)*3) for _ in range(900)],mat('flocke',(.95,.97,1),.8),(6,4))
     [setattr(q,'location',(0,300,-50)) for q in T]; luftdunst(420,(.66,.78,.94),1.0,40); k = Kam(28); k((-.05,-4.6,2.45),(.22,5,1.95),26,-.02)
     return dict(locals())
-def gegenueber(seed=3):
+def gegenueber(seed=3, luecke=None):
     """Die andere Straßenseite der Vorstadt, damit die Straße nirgends im Leeren endet."""
     rnd = random.Random(seed); N = Netze(); N.q((0,-12.1,.0),(240,2.3,.10),'gehweg'); N.q((0,-10.9,.0),(240,.18,.12),'bord'); N.q((90,-2.35,.0),(60,2.3,.10),'gehweg'); N.q((90,-3.55,.0),(60,.18,.12),'bord'); quader((90,-7.2,-.07),(60,7.2,.1),bpy.data.materials['m_asphalt'],None,0); quader((0,-60,-.06),(260,94,.1),bpy.data.materials['m_wiese'],None,0); quader((130,40,-.07),(100,82,.1),bpy.data.materials['m_wiese'],None,0); N.fertig(); B = [baum(21),baum(22)]
-    for i in range(-2,9): landhaus(i*11,-21+(i%2)*1.1,'putz%d'%((i*3)%7),pi); [(setattr(c,'location',(i*11+o,-15.2-rnd.random()*2,0)),setattr(c,'scale',(q,)*3)) for o,q in ((4.6,rnd.uniform(.8,1.1)),) for c,_ in (kopie(B[i%2]),)]
+    for i in [q for q in range(-2,9) if q != luecke]: landhaus(i*11,-21+(i%2)*1.1,'putz%d'%((i*3)%7),pi); [(setattr(c,'location',(i*11+o,-15.2-rnd.random()*2,0)),setattr(c,'scale',(q,)*3)) for o,q in ((4.6,rnd.uniform(.8,1.1)),) for c,_ in (kopie(B[i%2]),)]
     for i in range(4): landhaus(35+i*11,10.6+(i%2)*1.2,'putz%d'%((i*2+1)%7),0); c,_ = kopie(B[i%2]); c.location = (40+i*11,6,0); c.scale = (1.2,)*3
-    latten(6.6,60,-1.1); latten(-20,70,-13.4)
+    latten(6.6,60,-1.1); latten(-20,70,-13.4,None if luecke is None else (luecke*11-4,luecke*11+4))
     for i in range(7): c,_ = kopie(B[i%2]); c.location = (72+rnd.random()*8,-14+i*4.0,0); c.scale = (2,)*3
     for q in B: q.location = (0,300,-50)
 def welle_():

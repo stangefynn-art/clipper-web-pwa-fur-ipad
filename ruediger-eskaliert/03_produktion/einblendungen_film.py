@@ -19,8 +19,8 @@ if DREI:
     ORT = [('flur','flur','FLUR','19:56'),('leiter','knopf','VORGARTEN','19:57'),('turm','turm','FLUR','19:57'),('dach','fern','DACH','19:58'),('tragen','tragen','INNENSTADT','19:58'),('dreh','dreh','VORGARTEN','19:59'),('ham2','ham2','FLUR','19:59'),('dunkel','dunkel','DEUTSCHLAND','19:59'),('schiff','schiff','VORGARTEN','19:59'),('schwester','schwester','FLUR','20:00'),('pointe','pointe','HAUSWAND','20:00')]
 D1 = 'maeher' in L; D2 = 'packen' in L; DUELL = D1 or D2
 if D1:
-    NAME, STAND, WEG_ = 'BREMST NUR FÜR SELFIES', '1 : 0', {}
-    ORT = [('test','knopf','INNENSTADT','09:58'),('maeher','maeher','WIESE','10:04'),('dose','dose','INNENSTADT','10:07'),('turbine','ham2','FLUGHAFEN','10:15'),('los','bremsen','INNENSTADT','10:20'),('pointe','pointe','INNENSTADT','10:21')]
+    NAME, STAND, WEG_, NEXT = 'BREMST NUR FÜR SELFIES', '1 : 0', {}, 'NUR EINER FLIEGT NACH MALLORCA'
+    ORT = [('fenster','knopf','RÜDIGERS FENSTER','16:58'),('test','vier','INNENSTADT','17:10'),('maeher','maeher','RÜDIGERS GARAGE','17:15'),('dose','dose','INNENSTADT','17:20'),('turbine','turbine','RÜDIGERS GARAGE','17:25'),('los','vorne','INNENSTADT','17:30'),('kurve','pointe','RÜDIGERS HAUS','17:31')]
 if D2:
     NAME, STAND, ZIEL = 'HAT ALLES DABEI', '1 : 0', 'BIS MALLORCA: '
     ORT = [('packen','auftritt','VORGARTEN','06:00'),('wette','wette','MALLORCA','06:01'),('knopf','knopf','VORGARTEN','06:02'),('stau','stau','AUTOBAHN','08:30'),('alpen','alpen','ALPEN','10:00'),('laster','laster','AUTOBAHN','11:30'),('hafen','ham2','HAFEN','14:00'),('meer','meer','MITTELMEER','14:05'),('insel','insel','MITTELMEER','14:10'),('liege','pointe','AM POOL','14:11')]
@@ -51,7 +51,7 @@ def tafel():
     return _k['tafel']
 def bild(t):
     im = Image.new('RGBA', (W,H_)); da = lambda n: L[n][0] <= t < L[n][1]
-    for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',0,.7),('tragen',0,.7),('gang2',0,.5),('gang3',0,.5),('gang4',0,.6),('gang6',0,.7),('gang7',0,.9),('los',1.0,.9),('laster',0,.3)):
+    for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',0,.7),('tragen',0,.7),('gang2',1.6,.5),('gang3',1.6,.5),('gang4',1.6,.6),('gang5',1.6,.6),('vorne',.95,.8),('los',2.4,.8),('laster',0,.3)):
         if n in L and da(n) and t-L[n][0] >= x: linien(im,t,y*min(1,(t-L[n][0]-x)/.5))
     if t > HAM[-1][1]+.25: linien(im,t,1)
     for v,n,ort,uhr in ORT:
@@ -65,18 +65,14 @@ def bild(t):
         if n in L and da(n):
             q = min(1,(t-L[n][0])/((L[n][1]-L[n][0])*(.85 if n == 'lauf' else .35))); v = int(v0+(v1-v0)*q); s_ = 1+.05*math.sin(t*50)*q; f = F(120*s_); d = ImageDraw.Draw(im); txt(d,(540+3*math.sin(t*70)*q,1660),f'{v} km/h',f,fa if v > 60 else CR,14)
     if D1:
-        tk = satz('los')-.12; ku = [(L['test'][0],L['test'][1],0,9,CR),(tk,L['los'][1],100,120,OR),(L['blick'][0],L['blick'][1],120,140,OR)]+[(L[f'gang{i}'][0],L[f'gang{i}'][1],v0,v1,OR if i%2 else LI) for i,v0,v1 in ((2,140,190),(3,190,250),(4,250,330),(5,330,420),(6,420,560),(7,560,999))]+[(L['bremsen'][0],satz('bremsen')+1.1,999,999,OR),(satz('bremsen')+1.1,L['bremsen'][1]-.35,999,0,OR)]
+        tk = satz('los')+1.97; ku = [(L['test'][0],L['vier'][1],0,9,CR),(tk,L['los'][1],0,90,OR)]+[(satz(f'gang{i}')+1.36,L[f'gang{i}'][1],v0,v1,OR if i%2 == 0 else LI) for i,v0,v1 in ((2,90,130),(3,130,180),(4,180,230),(5,230,280))]+[(L['vorne'][0]+.95,satz('kurve',1)+.62,280,400,OR)]
         for a,b,v0,v1,fa in ku:
-            if a <= t < b: q = (t-a)/(b-a); v = int(v0+(v1-v0)*q); gr = max(v0,v1) > 9; f = F((96 if not gr else 124*(1+.05*math.sin(t*50)*q))); txt(ImageDraw.Draw(im),(540+(3*math.sin(t*70)*q if gr else 0),1660),f'{v} km/h',f,fa,14)
-        for i in range(2,8):   # Gangwechsel: großes Schild mit der Gangzahl
-            a = satz(f'gang{i}')+{2:1.15,3:1.05,4:.85,5:1.30,6:.90,7:1.25}[i]; q = t-a
-            if 0 <= q < 1.1: lege(im, schild(f'{i}. GANG','GIBT ES NICHT' if i == 7 else 'SULTAN' if i%2 == 0 else 'RÜDIGER',LI if i%2 == 0 else OR), 540, 560, .85+.5*max(0,1-q/.14), -3, min(1,q/.05+.2,(1.1-q)/.12))
-        im = blitz(im,t,L['pointe'][0]+.12,.20,1)
+            if a <= t < b: q = (t-a)/(b-a); v = int(v0+(v1-v0)*q); gr = v1 > 9; f = F((96 if not gr else 120*(1+.05*math.sin(t*50)*q))); txt(ImageDraw.Draw(im),(540+(3*math.sin(t*70)*q if gr else 0),1660),f'{v} km/h',f,fa,14)
     if D2 and satz('wette')+.5 <= t < L['wette'][1]: q = t-satz('wette')-.5; lege(im, schild('NOCH 1 LIEGE','WER ZUERST KOMMT, LIEGT ZUERST',OR), 540, 1690, .9+.5*max(0,1-q/.14), -2, min(1,q/.05+.2))
     if tb <= t < L.get('blitz',(0,0))[1]:
         im = blitz(im,t,tb,.22,1)
         if t >= tb+.16: q = min(1,(t-tb-.16)/.12); lege(im, FO, 555, 830, .7+.3*q, 7-4*q)
-    a = (satz('pointe',1)+1.7 if D1 else satz('pointe')+2.0) if DUELL else satz('pointe',1)+1.9 if DREI else satz('pointe',1)+1.5 if ZWEI else satz('alt',1)+1.25
+    a = (satz('pointe')+1.55 if D1 else satz('pointe')+2.0) if DUELL else satz('pointe',1)+1.9 if DREI else satz('pointe',1)+1.5 if ZWEI else satz('alt',1)+1.25
     if a <= t < L['pointe' if ZWEI or DREI or DUELL else 'alt'][1]: q = t-a; lege(im, tafel(), 540, 1705, 1+.8*max(0,1-q/.14), -2, min(1,q/.05+.2))
     if 'ende' in L and t >= L['ende'][0]:
         k = min(1,(t-L['ende'][0])/.25); k = 1-(1-k)**3; d = ImageDraw.Draw(im); o = int(190*k); d.rectangle((0,0,W,o),fill=AU); d.rectangle((0,1920-int(330*k),W,1920),fill=AU); d.rectangle((0,o,W,o+10),fill=OR); d.rectangle((0,1920-int(330*k)-10,W,1920-int(330*k)),fill=OR); lege(im, schild('NÄCHSTE FOLGE',NEXT,OR), 540, 1720+400*(1-k), .92, 0)

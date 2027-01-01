@@ -36,7 +36,7 @@ class M4(Auto):
         zeichen('bwm',(0,-2.700,.868),(0,-.6,.8),.050,A); zeichen('bwm',(0,2.690,1.168),(0,.98,-.19),.056,A); zeichen('bwm',(.443,-.376,1.10),(0,.93,.37),.030,A); schrift('M4EVER',(-.50,2.648,1.162),.060,st['Metal'],A,(pi/2-.15,0,pi),.004)
         s.WS = D['Glass'][0]; s.WS.visible_shadow = False; V = [v.co for v in D['Paint'][0].data.vertices]; s.zr = max(v[2] for v in V); s.zb = s.zr*.70; s.fx,s.fy = .42,.18
         s.IM = [abtrennen(o,(-.24,-1.0,s.zr-.42),(.24,-.15,s.zr-.07)) for n in ('Plastic','Leather','Carbon','Metal') for o in D.get(n,[])]
-        y0 = min(v[1] for v in V); y1 = max(v[1] for v in V); s.K1 = kennz_(kennz,A,y0-.03,.60); s.K2 = kennz_(kennz,A,y1-.02,1.02,True); s.glut_ = quader((0,0,.15),(1.5,3.9,.01),leucht('unterboden_m',(.40,.04,1),9),s.g,0); s.glut_.visible_camera = False
+        y0 = min(v[1] for v in V); y1 = max(v[1] for v in V); s.K1 = kennz_(kennz,A,y0-.03,.60); s.K2 = kennz_(kennz,A,y1-.02,1.02,True); s.glut_ = quader((0,0,.15),(1.5,3.9,.01),leucht('unterboden_m',(.40,.04,1),9),s.g,0); s.glut_.visible_camera = s.glut_.visible_glossy = False
         L = bpy.data.lights.new('Innen','POINT'); L.energy = 26; L.shadow_soft_size = .3; L.color = (1,.95,.88); o = bpy.data.objects.new('Innen',L); bpy.context.scene.collection.objects.link(o); o.parent = A; o.location = (-s.fx*.6,s.fy-.35,s.zr-.16); s.IL = L; s.F = None
         if fahrer: s.F = sultan(1.0); s.F.w.parent = A; s.F.w.location = (s.fx,s.fy,.12); s.F.w.scale = (.60,)*3; [setattr(b,'scale',(.001,)*3) for b in s.F.beine]; s.haltung()
     def innen(s, an=True, *a, **k): [setattr(o,'hide_render',an) for o in s.IM]; return Auto.innen(s,an,*a,**k)

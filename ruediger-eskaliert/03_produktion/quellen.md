@@ -66,6 +66,32 @@
 | Geräusch 402465: Door Open Close Heavy Wooden Hard Loud Creak Seal Theatre | freesound.org, Nutzer LampEight, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
 | Geräusch 249931: pressing a light toggle switch | freesound.org, Nutzer hintringer, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
 | Geräusch 245410: breaking glass.wav | freesound.org, Nutzer Spankous, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Folge 3 |
+| Geräusch 339703: Audi V8 Acceleration Sound | freesound.org, Nutzer FFKoenigsegg20012017, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 385935: S012_Engine_Backfire_Mono.wav | freesound.org, Nutzer Pól, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 426021: Car Accident with Squeal and Crash | freesound.org, Nutzer HoBoTrails, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 383593: bicycle-bell_04.wav | freesound.org, Nutzer newagesoup, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 393342: timber-chuckling.aiff | freesound.org, Nutzer jhx4mp, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 187708: F-15 Launch.flac | freesound.org, Nutzer qubodup, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 113184: Aston low rev growl.aif | freesound.org, Nutzer victormalloy, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 404100: timbre de bicicleta.wav | freesound.org, Nutzer davilcol, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 339136: V8 Supercar fly-by | freesound.org, Nutzer FFKoenigsegg20012017, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 222808: pull-start-idleup.wav | freesound.org, Nutzer gthall, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 431478: Mower_Close_Startup_Idle_Shutoff | freesound.org, Nutzer KieranKeegan, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 97596: Rotary_Lawnmower_Short.wav | freesound.org, Nutzer MegMc, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 135712: hugues_virlogeux03.wav | freesound.org, Nutzer univ_lyon3, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 123003: beerpour.wav | freesound.org, Nutzer j1987, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 386379: Torch - Ignite flame on | freesound.org, Nutzer ldezem, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 387924: Fire -massive no cracking.wav | freesound.org, Nutzer Aegersum, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 132929: Explosion and Rubble/Debris | freesound.org, Nutzer CkSned, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 127980: Big Block V8 Rev.mp3 | freesound.org, Nutzer Henaway, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 112076: lambo rev.mp3 | freesound.org, Nutzer cheesepuff, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 339137: V8 Supercar Acceleration | freesound.org, Nutzer FFKoenigsegg20012017, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 267910: bike_gear_shift.wav | freesound.org, Nutzer ChemiCatz, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 386204: Ratchet - Vlc - Tighten 1 short | freesound.org, Nutzer ldezem, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 321143: Concrete and Glass breaking in dumpster | freesound.org, Nutzer rodincoil, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 182821: Metal Hammer on Metal | freesound.org, Nutzer qubodup, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| Geräusch 276938: breaking_glass_mirror_Rode_NTG3.wav | freesound.org, Nutzer gladkiy, über FSD50K (huggingface.co/datasets/Fhrozen/FSD50k) | CC0 | Duell 1 |
+| 3D-Modell „RED BULL ENERGY DRINK CAN“ | martin_dalm, Sketchfab, über Objaverse | CC BY 4.0, Namensnennung in der Videobeschreibung | Duell 1 |
 | 3D-Modell „BMW M4 Competition“ | samsidparty, sketchfab.com/3d-models/1b9a4e0b06b546449a32c0b33d52b4ff, über Objaverse (huggingface.co/datasets/allenai/objaverse) | CC BY 4.0, **Namensnennung nötig** (in die Videobeschreibung) | Duelle; umlackiert, Markenzeichen abgewandelt |
 | 3D-Modell „Opel Corsa E 2014-2019“ | Merc_TV (szymonpasterczyk), sketchfab.com/3d-models/opel-corsa-e-2014-2019-edd5c524d2404267bd28dac41a3cd08a | dort als CC BY 4.0 angegeben, **Namensnennung nötig** (in die Videobeschreibung); Herkunft des Modells dort nicht beschrieben | Duelle; umlackiert, Markenzeichen abgewandelt |
 | Schrift Baloo 2 | github.com/google/fonts, ofl/baloo2 | SIL OFL | Untertitel, Anzeigen |
