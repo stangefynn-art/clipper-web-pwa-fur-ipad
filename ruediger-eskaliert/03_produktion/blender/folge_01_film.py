@@ -18,7 +18,7 @@ def tonne_b(x, y, dreh=0): T = tonne((x,y,.05),BLAU); T.rotation_euler[2] = dreh
 def tonne_r(ort=(0,0,0), e=None): T = tonne(ort); quader((0,-.352,.80),(.54,.012,.17),farbe('weiss'),T,.01); schrift('RESTMÜLL',(0,-.362,.80),.115,mat('dunkel',DUNKEL,.15),T); T.parent = e; return T
 def gasse(blau=True):
     """Vorstadt mit beiden Straßenseiten, Rüdigers aufgemaltem Platz und den blauen Tonnen der Nachbarn."""
-    siedlung(); gegenueber(); w = farbe('strich'); x,y = PL
+    siedlung(); gegenueber(); w = farbe('strich'); x,y = PL if blau else (PL[0],400)   # ohne Tonnen auch kein aufgemalter Platz
     for a,b,c,d in ((0,-.52,1.16,.07),(0,.52,1.16,.07),(-.55,0,.07,1.1),(.55,0,.07,1.1)): quader((x+a,y+b,.053),(c,d,.006),w,None,0)
     schrift('RÜDIGER',(x,y,.058),.27,w,None,(0,0,0),.001)
     if blau: [tonne_b(q,-2.5,.1*sin(q*3)) for q in (-13.5,-8.2,7.4,13.2,20,27)]

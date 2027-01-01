@@ -219,7 +219,15 @@ def umland(y0=95, stadt_=True, seed=5, innen=0):
         for s in (-1,1):
             for e in range(int(h//2.7)):
                 for u in range(int(b//2.3)): N.q(P_(-b/2+1.3+u*2.3,s*(t/2+.02),1.6+e*2.7),(1.0,.06,1.35),'zimmer',w); N.q(P_(-b/2+1.3+u*2.3,s*(t/2+.05),.86+e*2.7),(1.25,.16,.10),'creme',w)
-    def ok(x, y): return abs(x) > innen or y > y0+8
+    def ok(x, y): return (abs(x) > innen or y > y0+8) and not (innen and -30 < y < 19)   # Die Straße vor dem Haus bleibt auf ganzer Länge frei
+    if innen:   # Vorstadtstraße läuft nach beiden Seiten bis zum Horizont weiter, mit Häusern links und rechts
+        as_ = bpy.data.materials['m_asphalt']
+        for sx,x0 in ((-1,60),(1,120)):
+            quader((sx*(x0+520)/2,-7.2,-.07),(520-x0,7.2,.1),as_,None,0); [N.q((sx*(x0+520)/2,y,0),(520-x0,b_,h_),f) for y,b_,h_,f in ((-2.35,2.3,.10,'gehweg'),(-3.55,.18,.12,'bord'),(-12.1,2.3,.10,'gehweg'),(-10.9,.18,.12,'bord'))]
+        for i in range(34):
+            for x,y in ((-34-12*i,10.8),(-34-12*i,-21.5),(80+12*i,10.8),(100+12*i,-21.5)):
+                haus(x+rnd.uniform(-1,1),y+rnd.uniform(-.8,.8),-.05,rnd.uniform(7.5,9.5),7,5.4,0,'putz%d'%rnd.randrange(7),rnd.choice(('ziegel','ziegel','schiefer')))
+                if rnd.random() < .7: pflanz(x+6,y-5.2 if y > 0 else y+5.2,0,rnd.uniform(.7,1.0))
     if stadt_:
         for yy in range(-24,int(y0)+95,15):   # Häuserblöcke neben und hinter der Hauptstraße
             for q in range(-10,11):
@@ -360,7 +368,7 @@ def gegenueber(seed=3, luecke=None):
     for i in [q for q in range(-2,9) if q != luecke]: landhaus(i*11,-21+(i%2)*1.1,'putz%d'%((i*3)%7),pi); [(setattr(c,'location',(i*11+o,-15.2-rnd.random()*2,0)),setattr(c,'scale',(q,)*3)) for o,q in ((4.6,rnd.uniform(.8,1.1)),) for c,_ in (kopie(B[i%2]),)]
     for i in range(4): landhaus(35+i*11,10.6+(i%2)*1.2,'putz%d'%((i*2+1)%7),0); c,_ = kopie(B[i%2]); c.location = (40+i*11,6,0); c.scale = (1.2,)*3
     latten(6.6,60,-1.1); latten(-20,70,-13.4,None if luecke is None else (luecke*11-4,luecke*11+4))
-    for i in range(7): c,_ = kopie(B[i%2]); c.location = (72+rnd.random()*8,-14+i*4.0,0); c.scale = (2,)*3
+    for i in range(7): c,_ = kopie(B[i%2]); c.location = (60+i*4,17+rnd.random()*3,0); c.scale = (1.8,)*3
     for q in B: q.location = (0,300,-50)
 def welle_():
     """Zeile 12: Rüdiger surft auf der Tonne nach Hause."""

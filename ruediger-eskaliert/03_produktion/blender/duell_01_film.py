@@ -81,6 +81,11 @@ def auspuff(b):
 def lacht(F, t, an=1, tief=-.16):
     """Arrogantes Lachen: Kopf im Nacken, Schultern wippen."""
     h = abs(sin(t*9.5)); F.mund((.30+.65*h)*an,.95*an,.25*(1-an)+.5*(1-an)); F.K.rotation_euler[0] = tief*an+.05*h*an; F.K.location.z = 2.02+.025*h*an
+def knie_steh(R):
+    """Gerade stehen mit den Knie-Beinen (nach knie_an)."""
+    for g,x,rohr in R.rohre:
+        g.location = (x,0,.50); g.rotation_euler = (0,0,0)
+        for b,c in zip(rohr.data.splines[0].bezier_points,((x*.95,0,.56),(x,0,.36),(x,.0,.17))): b.co = c; b.handle_left_type = b.handle_right_type = 'AUTO'
 class Ding:
     """Kurzer Lichtstern auf Sultans Brille."""
     def __init__(s): s.o = [quader((0,0,0),(.03,.02,.5),leucht('blinkstern',(1,.93,.7),25),None,0) for _ in (0,1)]
@@ -98,16 +103,16 @@ def erker():
 def strasse_b(rz=pi/2): return rz
 def fenster():
     """Ruhiger Anfang: Haus, Corsa, dann ran ans Fenster."""
-    tags(lambda: gasse(False)); R,ro = erker(); D = DA['fenster']; s1 = satz('fenster',1); c = Corsa(fahrer=False); c(3.6,-5.1,0,0,pi/2); V = taube((FX+.72,FY-.86,3.38),-.3); k = Kam(28); F = flaeche((FX-1.6,FY-5,5.2),(FX,FY-.4,4.3),170,1.8,(1,.90,.80))
+    tags(lambda: gasse(False)); R,ro = erker(); D = DA['fenster']; s1 = satz('fenster')+.7; c = Corsa(fahrer=False); c(3.6,-5.1,0,0,pi/2); V = taube((FX+.72,FY-.86,3.38),-.3); k = Kam(28); F = flaeche((FX-1.6,FY-5,5.2),(FX,FY-.4,4.3),170,1.8,(1,.90,.80))
     def u(t):
         ro.hide_render = True; z = e(t,.75,1.35); R.K.rotation_euler = (.16+.03*sin(t*1.3),0,.28*(e(t,1.5,1.8)-e(t,2.3,2.6))); V.rotation_euler[2] = -.3+.7*(t > s1+.35)-.5*(t > s1+.8); k(mix(mix((-2.6,-10.3,1.9),(-2.2,-9.6,1.9),t),(FX-.35,FY-4.5+.35*e(t,1.3,D),4.20),z), mix((1.5,0,2.0),(FX+.02,FY-.5,4.10),z), 25+15*z, 0, .003, t)
     return u
 def auftritt():
     """Der BMW driftet vors Haus. Standbild, Strahlen, Name, Ding. Dann Fahrt um den Wagen, dann das Lachen nach oben."""
-    tags(lambda: gasse(False)); D = DA['sultan']; s0,s1,s2 = (satz('sultan',i) for i in range(3)); tf = s0-.10; z1 = s1-.08; z2 = s2-.08; b = Bmw(); co = Corsa(fahrer=False); co(6.6,-5.1,0,0,pi/2); R,ro = erker(); AU = auspuff(b); ST = ueberstrahl(None,9.5); sp = Spur((.66,.62,.70),(.45,.10,1.0),44,24,2.2); F = flaeche((0,0,0),(0,1,0),0,1.6,(1,.95,.9)); F.visible_glossy = False; di = Ding(); k = Kam(30); xb = lambda t: -2.6-34*(1-raus(t,.15,tf)); dr_ = lambda t: .85*sin(pi*min(1,raus(t,.15,tf)**2.2))
+    tags(lambda: gasse(False)); D = DA['sultan']; s0,s1,s2 = (satz('sultan',i) for i in range(3)); tf = s0-.10; tf = s1-.08; z1 = s2-.08; z2 = z1; b = Bmw(); co = Corsa(fahrer=False); co(6.6,-5.1,0,0,pi/2); R,ro = erker(); AU = auspuff(b); ST = ueberstrahl(None,9.5); sp = Spur((.66,.62,.70),(.45,.10,1.0),44,24,2.2); F = flaeche((0,0,0),(0,1,0),0,1.6,(1,.95,.9)); F.visible_glossy = False; di = Ding(); k = Kam(30); xb = lambda t: -2.6-95*(1-min(1,max(0,(t+.1)/(tf+.1))))**1.8; dr_ = lambda t: .85*sin(pi*min(1,raus(t,tf-.95,tf)**1.6))
     def u(t):
-        n = schnitt_(t,z1,z2); T_ = min(t,tf); q = raus(T_,.15,tf); b(xb(T_),-5.5-.9*dr_(T_),T_,26*(1-q),pi/2+dr_(T_),0,-.06*sin(q*pi)); AU(t,.0); F_ = b.F
-        for o,p,d_,s_ in sp.D: r = max(0,min(1,(T_-.1-p*1.1)/.8)); o.location = (xb(.1+p*1.1)-2.0,-5.9+.7*d_,.15+.8*r*s_*3); o.scale = (max(.001,s_*(.6+2.4*r)*(1-r)**.5*1.5) if 0 < r < 1 else .001,)*3
+        n = schnitt_(t,z1,z2); T_ = min(t,tf); q = raus(T_,tf-1.0,tf); b(xb(T_),-5.5-.9*dr_(T_),T_,26*(1-q),pi/2+dr_(T_),0,-.06*sin(q*pi)); AU(t,.0); F_ = b.F
+        for o,p,d_,s_ in sp.D: r = max(0,min(1,(T_-tf+1.1-p*1.1)/.8)); o.location = (xb(tf-1.1+p*1.1)-2.0,-5.9+.7*d_,.15+.8*r*s_*3); o.scale = (max(.001,s_*(.6+2.4*r)*(1-r)**.5*1.5) if 0 < r < 1 else .001,)*3
         [setattr(o,'scale',(.001,)*3) for o,*_ in sp.F]; [setattr(o,'scale',(.001,)*3) for L in sp.G for o in L]
         b.WS.hide_render = t > tf-.4; b.haltung(e(t,tf-.15,tf+.12)); la = e(t,s2-.05,s2+.2); F_.K.rotation_euler = (-.10*e(t,tf,tf+.2),0,.3+.95*e(T_,tf-.3,tf)); lacht(F_,t,la,-.30); R.K.rotation_euler = (.30,0,-.35)
         p = raus(t,tf,tf+.16); a = 1-e(t,z1-.18,z1-.02); ST.location = (-2.6,-7.4,1.7); ST.rotation_euler = (0,.35*t,0); ST.scale = (max(.001,p*a),)*3; di(F_,t,tf+.62 if n == 0 else s2+1.05,0,1); bpy.context.view_layer.update(); kw = b.F.K.matrix_world.translation; licht_an(F,(kw.x-.8,kw.y+2.4,kw.z+.9),kw,110*(p*a if n == 0 else .7)); z = raus(t,tf,tf+.14)
@@ -117,11 +122,11 @@ def auftritt():
     return u
 def plan_():
     """Rüdiger schaut vom BMW zum Corsa, verzieht keine Miene und lässt den Rollladen runter."""
-    tags(lambda: gasse(False)); R,ro = erker(); b = Bmw(); b(-2.6,-5.5,0,0,pi/2); b.WS.hide_render = True; b.haltung(1); auspuff(b)(0,0); c = Corsa(fahrer=False); c(3.6,-5.1,0,0,pi/2); D = DA['plan']; s0 = satz('plan'); z1 = s0+.75; z2 = s0+2.15; tr = D-.42; k = Kam(40); F = flaeche((FX-1.6,FY-5,5.2),(FX,FY-.4,4.3),170,1.8,(1,.90,.80)); b.F.K.rotation_euler = (-.2,0,1.2)
+    tags(lambda: gasse(False)); R,ro = erker(); b = Bmw(); b(-2.6,-5.5,0,0,pi/2); b.WS.hide_render = True; b.haltung(1); auspuff(b)(0,0); c = Corsa(fahrer=False); c(3.6,-5.1,0,0,pi/2); D = DA['plan']; s0 = satz('plan'); z1 = s0+.55; z2 = satz('plan',1)-.10; tr = D-.24; ARMF = [[tuple(b.co) for b in a.rohr.data.splines[0].bezier_points] for a in R.arme]; k = Kam(40); F = flaeche((FX-1.6,FY-5,5.2),(FX,FY-.4,4.3),170,1.8,(1,.90,.80)); b.F.K.rotation_euler = (-.2,0,1.2)
     def u(t):
-        n = schnitt_(t,z1,z2); lacht(b.F,t,1,-.3); R.K.rotation_euler = (.24,0,-.45*(1-e(t,z2+.1,z2+.4))+.40*e(t,z2+.1,z2+.4)*(1-e(t,tr-.3,tr-.1))); r = rein(t,tr,tr+.16); ro.scale = (1,1,max(.001,r)); [setattr(o,'hide_render',r <= 0) for o in ro.children]
+        n = schnitt_(t,z1,z2); lacht(b.F,t,1,-.3); R.K.rotation_euler = (.24,0,-.45*(1-e(t,z2+.1,z2+.4))+.40*e(t,z2+.1,z2+.4)*(1-e(t,tr-.3,tr-.1))); [a.setze(armmix(f_,((a.s*.40,0,1.24),(a.s*.52,-.06,1.02),(a.s*.40,-.22,1.00)),e(t,tr-.72,tr-.46))) for a,f_ in zip(R.arme,ARMF)]; R.ort(FX,FY-.43+.06*e(t,tr-.5,tr-.3),2.78-1.9*rein(t,tr-.46,tr-.06),0); r = rein(t,tr,tr+.13); ro.scale = (1,1,max(.001,r)); [setattr(o,'hide_render',r <= 0) for o in ro.children]
         if n == 1: q = e(t,z1+.55,z1+1.0); k((FX,FY-1.55,5.0), mix((-2.0,-5.3,.6),(2.9,-5.1,.6),q), 27, 0, .004, t)
-        else: k((FX-.25,FY-3.9+.5*e(t,0,D),4.15), (FX,FY-.5,4.13), 42, 0, .002+stoss(t,tr+.15,.05), t)
+        else: k((FX-.25,FY-3.9+.5*e(t,0,D),4.15), (FX,FY-.5,4.13), 42, 0, .002+stoss(t,tr+.12,.05), t)
     return u
 def test():
     """Corsa kriecht durch die Stadt. Innen: höchst konzentriert, draußen überholt Gisela mit dem Rollator."""
@@ -136,9 +141,9 @@ def test():
     return u
 def vier():
     """Der BMW schießt zwischen Corsa und Gisela durch."""
-    P = stadt_(((-1,-32,6),)); D = DA['vier']; c = Corsa(); G = gisela(True); rollator(G.w); b = Bmw(); AU = auspuff(b); sp = Spur((.66,.62,.70),(.45,.10,1.0)); k = Kam(25); s0 = satz('vier'); tv = s0+.30; yb = lambda t: -58*(t-tv); y = lambda t: -14-.9*t
+    P = stadt_(((-1,-32,6),)); D = DA['vier']; c = Corsa(); G = gisela(True); rollator(G.w); b = Bmw(); AU = auspuff(b); sp = Spur((.66,.62,.70),(.45,.10,1.0)); k = Kam(25); s0 = satz('vier'); tv = satz('vier',1)-.05; yb = lambda t: -58*(t-tv); y = lambda t: -14-.9*t
     def u(t):
-        Y = y(t); d = t-tv; P(t,Y); w = math.exp(-max(0,d)*3.2)*(d > 0); c(-2.35,Y,t,2,0,0,.16*w*sin(d*19)); G.ort(2.55,Y-1.0,0,.9*w*sin(d*13)); geh(G,t,2.1); [a.setze(((a.s*.42,0,1.16),(a.s*.52,-.14,1.05),(a.s*.34,-.36,1.14))) for a in G.arme]; G.K.rotation_euler = (-.15*w,0,0); YB = Y-58*d; b(-.05,max(-150,YB),t,58); AU(t,.0); sp(t,lambda q: max(-150,y(q)-58*(q-tv)),-.05,58,1.2); c.F.K.rotation_euler = (.03,0,.15+.25*e(d,.25,.5)); c.F.strähne.rotation_euler = (.3+1.1*w,0,0); b.F.K.rotation_euler = (-.14,0,0)
+        Y = y(t); d = t-tv; P(t,Y); w = math.exp(-max(0,d)*3.2)*(d > 0); c(-2.35,Y,t,2,0,0,.16*w*sin(d*19)); G.ort(2.55,Y-1.0,0,.9*w*sin(d*13)); geh(G,t,2.1); [a.setze(((a.s*.42,0,1.16),(a.s*.52,-.14,1.05),(a.s*.34,-.36,1.14))) for a in G.arme]; G.K.rotation_euler = (-.15*w,0,0); YB = Y-58*d; b(-.05,max(-150,YB) if YB < 34 else -400,t,58); AU(t,.0); sp(t,lambda q: max(-150,y(q)-58*(q-tv)),-.05,58,1.2); c.F.K.rotation_euler = (.03,0,.15+.25*e(d,.25,.5)); c.F.strähne.rotation_euler = (.3+1.1*w,0,0); b.F.K.rotation_euler = (-.14,0,0)
         k((1.42,Y-6.2,.55), (.05,Y,1.05), 21, .05*w, .004+.10*w, t)
     return u
 def garage(nacht=False):
@@ -237,13 +242,13 @@ class Hebel:
 def los():
     """Rote Ampel. Blickduell. Grün, und beide sind weg."""
     from folge_02_film import ampelmast
-    P = stadt_(((1,-30,14),(-1,-30,14))); D = DA['los']; s0 = satz('los'); z1 = s0-.10; z2 = z1+.85; z3 = z2+.80; tk = z3+.42; c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw(); AU = auspuff(b); k = Kam(27); A = ampelmast(0,-7.2,pi); gr = [kugel((0,-.27,2.72),(.18,.07,.18),leucht('ampelgruen',(.05,1,.22),9),a) for a in (A,)]; rt_ = [o for a in (A,) for o in a.children if o.data.materials and o.data.materials[0].name.startswith('ampelrot')]; [quader((0,-4.0,.022),(7.2,.35,.012),farbe('strich'),None,0)]; di = Ding(); y = lambda t: 0 if t < tk else -9*(t-tk)-60*(t-tk)**2; s1_,s2_ = Spur(),Spur((.66,.62,.70),(.45,.10,1.0)); GS = [(quader((0,0,0),(.30,1,.02),glut('strasse_gl' if i < 2 else 'strasse_li',(1,.25,.03) if i < 2 else (.45,.10,1),5),None,0),x) for i,x in enumerate((.70,2.50,-2.50,-.70))]; FL = flaeche((0,0,-50),(0,1,-50),0,1.6,(1,.82,.66))
+    P = stadt_(((1,-30,14),(-1,-30,14))); D = DA['los']; s0 = satz('los'); z1 = satz('los',1)-.08; z2 = z1+.95; z3 = z2+.70; tk = z3+.42; c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw(); AU = auspuff(b); k = Kam(27); A = ampelmast(0,-7.2,pi); gr = [kugel((0,-.27,2.72),(.18,.07,.18),leucht('ampelgruen',(.05,1,.22),9),a) for a in (A,)]; rt_ = [o for a in (A,) for o in a.children if o.data.materials and o.data.materials[0].name.startswith('ampelrot')]; [quader((0,-4.0,.022),(7.2,.35,.012),farbe('strich'),None,0)]; di = Ding(); y = lambda t: 0 if t < tk else -9*(t-tk)-60*(t-tk)**2; s1_,s2_ = Spur(),Spur((.66,.62,.70),(.45,.10,1.0)); GS = [(quader((0,0,0),(.30,1,.02),glut('strasse_gl' if i < 2 else 'strasse_li',(1,.25,.03) if i < 2 else (.45,.10,1),5),None,0),x) for i,x in enumerate((.70,2.50,-2.50,-.70))]; FL = flaeche((0,0,-50),(0,1,-50),0,1.6,(1,.82,.66))
     def u(t):
-        n = schnitt_(t,z1,z2,z3); Y = y(t); d = t-tk; go = d > 0; P(min(t,tk),0); an = e(t,z3-.1,tk); c(1.6,Y,t,60*go,0,.05*an if not go else -.05); b(-1.6,Y*1.03,t,60*go,0,.04*an if not go else -.05); c.A.location.z += .012*sin(t*80)*(.4+an)*(not go); b.A.location.z += .008*sin(t*70)*(.4+an)*(not go); F.rotation_euler = (0,8*t*t,0); fl(t,.22+.3*an if not go else 1.2,1.4 if not go else 4.5); AU(t,(.25+.3*an) if not go else 1.2,1.0 if not go else 2.6); [setattr(o,'hide_render',not t > tk-.10) for o in gr]; [setattr(o,'hide_render',t > tk-.10) for o in rt_]
+        n = schnitt_(t,z1,z2,z3); Y = y(t); d = t-tk; go = d > 0; P(min(t,tk),0); an = e(t,z3-.1,tk); ro_ = 11*(1-raus(t,-.2,1.15)); c(1.6,Y+ro_,t,60*go+9*(ro_ > .1),0,.05*an+.03*sin(min(pi,max(0,t-.9)*6)) if not go else -.05); b(-1.6,Y*1.03,t,60*go,0,.04*an if not go else -.05); c.A.location.z += .012*sin(t*80)*(.4+an)*(not go); b.A.location.z += .008*sin(t*70)*(.4+an)*(not go); F.rotation_euler = (0,8*t*t,0); fl(t,.22+.3*an if not go else 1.2,1.4 if not go else 4.5); AU(t,(.25+.3*an) if not go else 1.2,1.0 if not go else 2.6); [setattr(o,'hide_render',not t > tk-.10) for o in gr]; [setattr(o,'hide_render',t > tk-.10) for o in rt_]
         b.haltung(1-e(t,z3-.1,z3+.1)); b.F.mund(0,0,1); b.F.K.rotation_euler = (-.16,0,(.05-1.0*0)+1.0*e(t,z1+.05,z1+.45)*(1-e(t,z3-.1,z3+.1))); c.haltung(0); c.F.K.rotation_euler = (.02,0,-.95*e(t,z2+.05,z2+.35)*(1-e(t,z3-.1,z3+.1))); c.innen(n == 2); b.innen(n == 1); di(b.F,t,z1+.62 if n == 1 else -9,0,.45); licht_an(FL,(.3,Y-5.5,4.2),(0,Y,.9),170)
         for s_,x in ((s1_,1.6),(s2_,-1.6)): s_(t,lambda q: y(q) if q > tk-.5 else 300,x,40,1.2 if 0 < d < 1.5 else 0)
         L = min(140,max(.01,-Y)); [(setattr(o,'location',(x,1.5-L/2,.03)),setattr(o,'scale',(1 if go else .001,L,1))) for o,x in GS]
-        if n == 0: k(mix((-.1,8.4,.95),(.0,7.8,1.0),e(t,0,z1)), (.0,-4,1.95), 27, 0, .005, t)
+        if n == 0: k(mix((3.7,-7.6,.85),(3.3,-7.0,.95),e(t,0,z1)), (1.95,-1.0,1.30), 30, .02, .005, t)
         elif n == 1: p,z = b.innen(True,(-.55,-.98,-.35),(-.02,0,-.50)); k(mix(p,z,.10*e(t,z1,z2)),z,20,.02,.004,t)
         elif n == 2: p,z = c.innen(True,(-.50,-.96,-.35),(-.02,0,-.50)); k(mix(p,z,.10*e(t,z2,z3)),z,20,-.02,.006,t)
         else: q = e(t,tk,tk+.5); k((.05,-14.5,.50), (.0,mix((-3,0,0),(8,0,0),e(t,tk+.30,tk+.5))[0],1.15), 24, .05*q, .008+stoss(t,tk+.05,.12), t)
@@ -264,32 +269,52 @@ def a4(f,k,t,Y,q,di): k((.25*sin(t*2),min(f.yc,f.yb)-5.4,.50),(.15,Y+.5,1.25),20
 def a5(f,k,t,Y,q,di): b = f.b; b.haltung(.0); b.F.K.rotation_euler = (-.1,0,.75); lacht(b.F,t,1,-.2); di(b.F,t,k.z1+.55,0,.7); f.aufheller((-.2,f.yb-4.5,2.6),(-1.0,f.yb,1.0),170); k((.55,f.yb-4.1-.9*q,.95),(-.75,f.yb+.9,1.10),25,-.05,.018+stoss(t,k.z1,.05),t)
 V_,H_V,H_H = None,-.030,.024   # Hebel nach vorn und nach hinten
 gang2 = schalten('gang2',False,1,2,((.05,H_V,0),(.05,H_H,0)),30,34,lambda q,z,D: .8-3.6*e(q,z-.1,D),lambda q,z,D: -.6,a2)
-gang3 = schalten('gang3',True,2,3,((.05,H_H,0),(0,H_V,0)),34,8,lambda q,z,D: -2.2,lambda q,z,D: .8-5.6*e(q,z-.1,D),a3)
-gang4 = schalten('gang4',False,3,4,((0,H_V,0),(0,H_H,0)),36,-14,lambda q,z,D: 1.8-4.6*e(q,z-.1,D),lambda q,z,D: -2.4,a4)
-gang5 = schalten('gang5',True,4,5,((0,H_H,0),(-.05,H_V,0)),36,-36,lambda q,z,D: 1.2+2.0*e(q,z,D),lambda q,z,D: 1.4-5.0*e(q,z-.1,D),a5)
+def gang3():
+    """Sultan schaltet mit dem Ellenbogen, in der Hand die Dose. Danach zieht er außen vorbei."""
+    f = Fahrt(34,8); b = f.b; D = DA['gang3']; tg = satz('gang3',1)+.30; z1 = tg+.42; H = Hebel(b,True); schaltbild(b); k = Kam(24); k.z1,k.D = z1,D; di = Ding(); dz = rbdose(); a0,a1 = (.05,H_H,0),(0,H_V,0); F = b.F.w; fs = F.scale[0]; FL = flaeche((-.20,.10,1.50),(.05,-.30,1.0),9,.35,(1,.85,.72)); FL.parent = b.A; FL.visible_glossy = False
+    lk = ((-.36,0,1.46),(-.56,-.38,1.30),(-.10,-.72,1.56))
+    def u(t):
+        g = e(t,tg-.08,tg+.04); d = mix(a0,a1,g); n = schnitt_(t,z1); Y = f(t,lambda q: -2.2,lambda q: .8-5.6*e(q,z1-.1,D)); f.AU(t,.6+.9*(t > z1),1.2+1.2*(t > z1)); H(0,d); b.haltung(0); b.F.K.rotation_euler = (-.16,0,.10); b.F.mund(0,0,1); b.innen(n == 0)
+        kn = tuple((H.p[i]+d[i]-F.location[i])/fs for i in range(3)); tr_ = e(t,.05,.45)*(1-e(t,tg+.12,tg+.3)); ho = .16*(1-e(t,tg-.30,tg-.08)); pose = ((-.36,-.02,1.46),(kn[0]*.97,kn[1]+.06,kn[2]+.06+ho),(-.34-.05*tr_,-.66-.06*tr_,1.84+ho*.5+.10*tr_)); arm = b.F.arme[0]; arm.setze(pose); bpy.context.view_layer.update(); M = F.matrix_world; dz.location = M@(arm.ende+Vector((0,-.10,.06))); dz.rotation_euler = (0,-.35*tr_,0); dz.scale = (.62,)*3
+        if n == 0: M = b.A.matrix_world; p_ = Vector((-.58,.10,1.33)); q_ = Vector((.17,-.28,1.10)); p_ = p_+(q_-p_)*.10*e(t,0,tg); k(tuple(M@p_),tuple(M@q_),21,.02*sin(t*3),.003+stoss(t,tg,.02),t)
+        else: a3(f,k,t,Y,e(t,z1,D),di)
+    return u
+def blitzkasten():
+    g = gelenk('Blitzer'); zylinder((0,0,.7),.08,1.5,mat('mast',(.05,.055,.07),.4),g); K = gelenk('BK',g,(0,0,1.85)); quader((0,0,0),(.70,.62,1.05),mat('blitzkasten',(.95,.30,.04),.35),K,.07); [kugel((0,-.31,o),(.17,.06,.17),mat('linse',(.02,.05,.08),.05) if o < 0 else leucht('blitzlicht',(1,.97,.9),30),K) for o in (.24,-.20)]; quader((0,0,-.02),(.9,.9,.16),farbe('gehweg'),g,.03); schrift('BLITZER',(0,.318,.28),.155,mat('dunkel',DUNKEL,.15),K,(pi/2,0,pi)); [zylinder((0,y,-.16),q_,.02,farbe(f),K,(pi/2,0,0)) for y,q_,f in ((.32,.25,'rot'),(.334,.195,'weiss'))]; schrift('30',(0,.348,-.165),.22,mat('dunkel',DUNKEL,.15),K,(pi/2,0,pi)); return g,K
+def gang4():
+    """Es blitzt, und der Fahrtwind reißt den Blitzer samt Sockel aus dem Boden. Danach Sultan: unbeeindruckt."""
+    D = DA['gang4']; tb = satz('gang4',1)-.38; z1 = satz('gang4',1)+.55; BY = -18; f = Fahrt(42,BY+42*tb+.5); G,KA = blitzkasten(); G.rotation_euler[2] = pi; G.location = (-3.15,BY-2,.03); k = Kam(25); di = Ding(); rn = random.Random(3); BR = [(quader((0,0,0),(rn.uniform(.08,.26),rn.uniform(.08,.22),.08),farbe('gehweg'),None,.01),rn.uniform(-1,1),rn.uniform(.3,1),rn.uniform(.3,1.3)) for _ in range(26)]
+    def u(t):
+        n = schnitt_(t,z1); Y = f(t,lambda q: .9,lambda q: -1.2); r = max(0,t-tb-.06); G.location = (-3.15+1.5*min(r,.9),BY-2-33*r-10*r*r,.03+4.2*r-3.6*r*r if r < 1.1 else .5); G.rotation_euler = (-7*r,2.5*r,pi+1.5*r); G.scale = (1 if t < z1 else .001,)*3
+        for o,a,b_,h in BR: o.location = (-3.15+a*(.3+1.6*r),BY-2-(5+14*b_)*r,.08+3.2*h*r-4.6*r*r); o.rotation_euler = (9*r,8*r*a,0); o.scale = (1 if 0 < r < .75 and o.location.z > .02 else .001,)*3
+        f.b.innen(n == 1); f.b.haltung(0); la = e(t,z1+.15,z1+.4); f.b.F.K.rotation_euler = (-.17,0,.05+.30*la-.30*e(t,D-.75,D-.5)); f.b.F.mund(0,0,1); di(f.b.F,t,z1+.62,0,.45)
+        if n == 0: k((-1.25,BY-10.5,1.05),mix((-1.7,BY+6,1.7),(-1.5,BY-3,1.9),e(t,tb-.1,tb+.25)),25,.03*sin(t*3),.012+stoss(t,tb,.14),t)
+        else: p_,z_ = f.b.innen(True,(-.50,-.96,-.36),(-.03,0,-.48)); k(mix(p_,z_,.16*e(t,z1,D)),z_,20,.02,.004,t)
+    return u
 def gang6():
     """Die Hand schwebt über dem Hebel. Dann ganz nah auf die Tafel: 1 bis 5, mehr gibt es nicht."""
-    f = Fahrt(34,20); D = DA['gang6']; s0,s1 = satz('gang6'),satz('gang6',1); z1 = s0+1.55; H = Hebel(f.c,False); SB = schaltbild(f.c,sechs=False); k = Kam(28)
+    f = Fahrt(34,20); D = DA['gang6']; s0,s1 = satz('gang6'),satz('gang6',1); z1 = s1+.25; H = Hebel(f.c,False); SB = schaltbild(f.c,sechs=False); k = Kam(28)
     def u(t):
-        Y = f(t,lambda q: 2.0,lambda q: -2.6); n = schnitt_(t,z1); f.c.innen(True); su = e(t,s0+.55,s0+.8)*(1-e(t,z1+.1,z1+.3)); H(e(t,s0,s0+.5)*(1-e(t,z1-.25,z1+.05)),(-.02*su*sin(t*9),H_H+.02*su*cos(t*11),0)); M = f.c.A.matrix_world; bpy.context.view_layer.update(); g = SB.matrix_world
+        Y = f(t,lambda q: 2.0,lambda q: -2.6); n = schnitt_(t,z1); f.c.innen(True); su = e(t,s0+.55,s0+.8)*(1-e(t,z1+.1,z1+.3)); g5 = e(t,s0+.10,s0+.24); g6 = e(t,s0+.24,s0+.36); H(1,(-.05*g5,H_H*(1-g5)+H_V*g6,0)); M = f.c.A.matrix_world; bpy.context.view_layer.update(); g = SB.matrix_world
         if n == 0: kulblick(k,f.c,t,.10*e(t,0,z1))
-        else: kulblick(k,f.c,t,.22+.12*e(t,z1,D),.0015)
+        else: kulblick(k,f.c,t,.30+.10*e(t,z1,D),.0015)
     return u
 def wucht():
     """Er drückt den Hebel durch das Plastik dahin, wo kein Gang ist. Funken, Risse, daneben glüht eine 6."""
     f = Fahrt(34,20); D = DA['wucht']; H = Hebel(f.c,False); SB = schaltbild(f.c,False); k = Kam(28); A = f.c.A; rn = random.Random(7); tb = .62; KN = (-.108,-.262,.802); FU = [(quader((0,0,0),(.006,.030,.006),leucht('funke',(1,.55,.12),14),A,0),rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(.3,1)) for _ in range(60)]; PS = [(quader((0,0,0),(rn.uniform(.01,.035),rn.uniform(.01,.04),.006),mat('klavierlack',(.008,.008,.010),.10),A,0),rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(.3,1)) for _ in range(30)]; RI = [schlauch([(KN[0]+.02,KN[1],KN[2]),(KN[0]-.05*cos(a),KN[1]-.05*sin(a),KN[2]),(KN[0]-.10*cos(a+.3),KN[1]-.10*sin(a+.3),KN[2])],.003,leucht('gang_an',(1,.42,.03),9),A) for a in (-.9,-.3,.3,.9)]
     def u(t):
-        Y = f(t,lambda q: 2.0,lambda q: -2.6); Kam.nr = 0; f.c.innen(True); dr = e(t,.05,.35); br = raus(t,tb,tb+.10); zi = .007*sin(t*85)*dr*(1-br); H(1,(-.052*dr-.066*br+zi,H_H*(1-dr)+H_V*br,-.006*dr+zi)); [setattr(o,'hide_render',t < tb) for o in RI]
+        Y = f(t,lambda q: 2.0,lambda q: -2.6); Kam.nr = 0; f.c.innen(True); dr = e(t,.05,.35); br = raus(t,tb,tb+.10); zi = .007*sin(t*85)*dr*(1-br); H(1,(-.05-.068*br+zi,H_V*(1-dr)+H_V*br,-.006*dr+zi)); [setattr(o,'hide_render',t < tb) for o in RI]
         for o,a,b,h in FU: p = (abs(a)*7)%1; r = t-tb-.5*p; s_ = t-.12-p*.5; r = r if r > 0 else s_*.6 if 0 < s_ < tb-.1 else 0; o.location = (KN[0]+a*.55*r,KN[1]+b*.45*r+.1*r,KN[2]+.03+.9*h*r-1.9*r*r); o.rotation_euler = (a*3+9*r,0,b*3); o.scale = (1 if 0 < r < .55 else .001,)*3
         for o,a,b,h in PS: r = max(0,t-tb); o.location = (KN[0]+a*.45*r,KN[1]+b*.4*r,KN[2]+.02+.8*h*r-1.8*r*r); o.rotation_euler = (9*r,7*r*a,b*4); o.scale = (1 if 0 < r < .6 else .001,)*3
         kulblick(k,f.c,t,.10+.14*e(t,tb+.1,D),.0015+.004*dr*(1-br)+stoss(t,tb,.02),(-.05,-.27,.835))
     return u
 def vorne():
     """Der Corsa zieht als Feuerstreif vorbei."""
-    f = Fahrt(30,30); z = TEIL['vorne']; k = Kam(22); DR = [welle_ring() for _ in range(3)]; tz = .95; dc = lambda q: 3.0-4*e(q,0,tz)-26*max(0,q-tz)**2; GS = [quader((0,0,0),(.34,1,.02),glut('strasse_gl',(1,.25,.03),5),None,0) for _ in range(2)]
+    f = Fahrt(30,30); z = TEIL['vorne']; k = Kam(22); DR = [welle_ring() for _ in range(3)]; tz = .95; s1 = satz('vorne',1)-.05; dc = lambda q: 3.0-4*e(q,0,tz)-26*min(.9,max(0,q-tz))**2-12*max(0,q-tz-.9); GS = [quader((0,0,0),(.34,1,.02),glut('strasse_gl',(1,.25,.03),5),None,0) for _ in range(2)]
     def u(t):
-        Y = f(t,dc,lambda q: -2.2,3.4+4*e(t,tz-.1,tz+.1)); f.b.F.K.rotation_euler = (-.1,0,.95*e(t,tz+.05,tz+.3)); f.b.F.mund(.5*e(t,tz+.1,tz+.3),-.8*e(t,tz+.1,tz+.3),1-e(t,tz+.1,tz+.3)); L = min(110,max(.01,dc(tz)-dc(t))); [(setattr(o,'location',(f.xc+x*.93,f.yc+1.4+L/2,.03)),setattr(o,'scale',(1 if L > .1 else .001,L,1))) for o,x in zip(GS,(-1,1))]; [druck(o,t,tz+.07*i,(f.xc,f.yc+1.5*i,1.3),4.0,.45,(pi/2,0,0)) for i,o in enumerate(DR)]
-        k((.2,Y-9.2,.70),(.15,Y+.5,1.35),24,.05*sin(t*3),.02+stoss(t,tz,.13),t)
+        Y = f(t,dc,lambda q: -2.2,3.4+4*e(t,tz-.1,tz+.1)); f.b.F.K.rotation_euler = (-.1,0,.95*e(t,tz+.05,tz+.3)); f.b.F.mund(.5*e(t,tz+.1,tz+.3),-.8*e(t,tz+.1,tz+.3),1-e(t,tz+.1,tz+.3)); L = min(110,max(.01,dc(tz)-dc(t))); [(setattr(o,'location',(f.xc+x*.93,f.yc+1.4+L/2,.03)),setattr(o,'scale',(1 if L > .1 else .001,L,1))) for o,x in zip(GS,(-1,1))]; [druck(o,t,tz+.07*i,(f.xc,f.yc+1.5*i,1.3),4.0,.45,(pi/2,0,0)) for i,o in enumerate(DR)]; n = schnitt_(t,s1); f.c.innen(n == 1)
+        if n == 1: f.c.F.K.rotation_euler = (.03+.05*sin(max(0,t-s1)*7)*e(t,s1+.2,s1+.4),0,.30*e(t,s1+.45,s1+.7)); p_,z_ = f.c.innen(True,(-.46,-.92,-.36),(0,0,-.50)); k(mix(p_,z_,.12*e(t,s1,z)),z_,20,.02,.006,t)
+        else: k((.2,Y-9.2,.70),(.15,Y+.5,1.35),24,.05*sin(t*3),.02+stoss(t,tz,.13),t)
     return u
 def kreuz():
     """Vorstadt mit Seitenstraße, die genau auf Rüdigers Haus zuläuft."""
@@ -302,7 +327,7 @@ def kreuz():
     umland(48,True,7,30); luftdunst()
 def vorne2():
     """Hinter dem Corsa her, geradeaus auf das Haus zu."""
-    kreuz(); z0 = TEIL['vorne']; D = DA['vorne']; s1 = satz('vorne',1)-z0; L = D-z0; c = Corsa(); tg,F,fl = dachturbine(c); sp = Spur(); k = Kam(22); z1 = L-.95; v = 24; y = lambda t: -20-v*(L-t)
+    kreuz(); z0 = TEIL['vorne']; D = DA['vorne']; L = D-z0; c = Corsa(); tg,F,fl = dachturbine(c); sp = Spur(); k = Kam(22); z1 = L-.80; v = 24; y = lambda t: -20-v*(L-t)
     def u(t):
         Y = y(t); n = schnitt_(t,z1); c(-1.3+.15*sin(t*4)*(1-e(t,z1-.5,z1)),Y,t,v,pi); c.A.rotation_euler = (-.012,.010*sin(t*9),0); F.rotation_euler = (0,t*60,0); fl(t,1,2.2); sp(t,lambda q: -y(q)*0+y(q)-4.4,-1.3,v,.6); [setattr(o,'scale',(.001,)*3) for G in sp.G for o in G]; c.haltung(0); c.F.K.rotation_euler = (.04,0,.1*sin(t*2)); c.innen(n == 1)
         if n == 0: q = e(t,0,z1); k(mix((.9,Y-9.2,2.5),(.5,Y-8.2,3.0),q),(-.5,Y+9,1.7),23,.04*sin(t*3),.02,t)
@@ -338,7 +363,7 @@ def wohnzimmer(rz_=2.15):
     N = Netze(); N.q((0,-1.0,.012),(4.6,4.0,.025),'rot'); [N.q((s*2.2,-1.0,.015),(.12,4.0,.028),'gelb') for s in (-1,1)]; wi = foto('m_wiese','leafy_grass',5.0,(.75,1.15,.40),.8,1.1,.4); quader((0,24,-.12),(90,42.4,.2),wi,None,0); quader((0,11.5,-.05),(90,7,.1),foto('m_asphalt','asphalt_02',4.0),None,0); N.q((0,7.4,.0),(90,1.4,.10),'gehweg'); N.q((0,15.6,.0),(90,1.4,.10),'gehweg'); N.fertig(None,.005); [landhaus(x,25+(i%2),'putz%d'%i,0) for i,x in enumerate((-22,-11,0,11,22))]; umland(60,False,8); luftdunst(); [flaeche((x,-3.2,3.9),(x*.4,0,.8),170,1.4,(1,.84,.62)) for x in (-2.2,2.2)]
 def pointe():
     """Im eigenen Wohnzimmer. Draußen hält Sultan an und lacht."""
-    wohnzimmer(); D = DA['pointe']; s0 = satz('pointe'); z1 = s0+1.28; c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw(); AU = auspuff(b); di = Ding(); k = Kam(24); SO = gelenk('Sofa',None,(-2.75,-2.1,0)); SO.rotation_euler[2] = pi/2; sofa_(SO); LA = gelenk('Stehlampe',None,(2.75,-2.3,0)); zylinder((0,0,.9),.03,1.8,farbe('metall'),LA); zylinder((0,0,.03),.24,.06,farbe('metall'),LA); zylinder((0,0,1.85),.34,.42,mat('schirm',(1,.55,.20),.9),LA,bevel=.04); BI = gelenk('Bild',None,(-3.93,-.2,2.6)); quader((0,0,0),(.06,1.1,.8),farbe('holz'),BI,.02); quader((.035,0,0),(.02,.92,.62),farbe('tuerkis'),BI,0); rn = random.Random(3); ST = [(kugel((0,0,0),1,dunst('staub_h',(.74,.66,.56),.12)),rn.uniform(-1,1),rn.random(),rn.random()) for _ in range(16)]; FL = flaeche((0,0,-50),(0,1,-50),0,1.5,(1,.93,.86)); xb = lambda t: 13*(1-raus(t,.1,z1-.1))-1.2
+    wohnzimmer(); D = DA['pointe']; s0 = satz('pointe'); z1 = satz('pointe',1)-.06; c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw(); AU = auspuff(b); di = Ding(); k = Kam(24); SO = gelenk('Sofa',None,(-2.75,-2.1,0)); SO.rotation_euler[2] = pi/2; sofa_(SO); LA = gelenk('Stehlampe',None,(2.75,-2.3,0)); zylinder((0,0,.9),.03,1.8,farbe('metall'),LA); zylinder((0,0,.03),.24,.06,farbe('metall'),LA); zylinder((0,0,1.85),.34,.42,mat('schirm',(1,.55,.20),.9),LA,bevel=.04); BI = gelenk('Bild',None,(-3.93,-.2,2.6)); quader((0,0,0),(.06,1.1,.8),farbe('holz'),BI,.02); quader((.035,0,0),(.02,.92,.62),farbe('tuerkis'),BI,0); rn = random.Random(3); ST = [(kugel((0,0,0),1,dunst('staub_h',(.74,.66,.56),.12)),rn.uniform(-1,1),rn.random(),rn.random()) for _ in range(16)]; FL = flaeche((0,0,-50),(0,1,-50),0,1.5,(1,.93,.86)); xb = lambda t: 13*(1-raus(t,.1,z1-.1))-1.2
     def u(t):
         n = schnitt_(t,z1); c(.0,.55,t,0,0,.03); c.A.rotation_euler[1] = .03; fl(t,0); F.rotation_euler = (0,2.5*raus(t,0,1.6),0); c.haltung(0); c.F.K.rotation_euler = (.03,0,.65*(e(t,.35,.55)-e(t,.85,1.05))-.70*(e(t,1.05,1.25)-e(t,z1,z1+.3))); b(xb(t),10.2,t,13*(1-raus(t,.1,z1-.1)),-pi/2); AU(t,0); b.WS.hide_render = n == 1; b.haltung(1); b.F.K.rotation_euler = (0,0,1.25); lacht(b.F,t,1,-.28); r = max(0,t-.5); LA.rotation_euler = (0,-1.25*rein(t,.45,.85)+.05*sin(t*20)*(t > .85)*math.exp(-max(0,t-.85)*6),0); BI.rotation_euler = (.35*math.sin(min(2.6,r*7))*math.exp(-r*1.2),0,0); BI.rotation_euler[0] = .22+.25*math.exp(-t*2)*sin(t*9)
         for o,a,q,h in ST: w = (t*.35+h)%1; o.location = (3*a,.4+2.2*q,3.4*(1-w)); o.scale = (.18+.25*w if t < 1.6 else .15,)*3
@@ -351,16 +376,69 @@ def fernseher(e_):
     g = gelenk('TV',e_); quader((0,.10,0),(3.1,.22,2.0),mat('tvrahmen',(.012,.012,.015),.25),g,.05); s = lambda n,f,k=1.3: leucht('tv_'+n,f,k); p = lambda x,y,b,h,m,t=0: quader((x,-.02-.004*t,y),(b,.004,h),m,g,0); p(0,.40,2.9,1.0,s('himmel',(.10,.52,.95))); p(0,-.22,2.9,.34,s('meer',(.01,.24,.55)),1); p(0,-.62,2.9,.56,s('sand',(.95,.66,.26)),1); zylinder((-1.0,-.03,.52),.20,.004,s('sonne',(1,.80,.10),3),g,(pi/2,0,0)); gr = s('palme',(.02,.30,.06)); br = s('stamm',(.28,.12,.03)); schlauch([(1.05,-.035,-.60),(1.12,-.035,-.10),(1.02,-.035,.32)],.035,br,g)
     for a in (-2.7,-2.1,-1.0,-.45,.4,2.7): netz([(1.02,-.045,.32),(1.02+.28*cos(a)+.06*sin(a),-.045,.42+.20*sin(a)),(1.02+.52*cos(a),-.045,.28+.22*sin(a)),(1.02+.26*cos(a)-.05*sin(a),-.045,.30+.16*sin(a))],[(0,1,2,3)],gr,g)
     w = s('weiss',(1,1,1),2.0); schrift('MALLORCA',(0,-.05,.60),.40,w,g); q = s('rot',(.85,.03,.03),1.4); A = gelenk('Angebot',g,(-.12,-.06,.02)); quader((0,0,0),(1.95,.01,.40),q,A,.0); schrift('NOCH 1 PLATZ',(0,-.012,-.005),.27,w,A); U = gelenk('Ort',g,(0,-.06,-.72)); quader((0,0,0),(2.9,.01,.30),s('blau',(.02,.08,.30),1.0),U,0); schrift('BUCHUNG NUR VOR ORT',(0,-.012,-.005),.19,s('gelb',(1,.80,.10),2),U); return g,A
-def ende():
-    """Vorschau: Werbung im Fernseher. Rüdiger sitzt auf dem Sofa, Sultan schaut durch das Loch in der Wand mit."""
-    wohnzimmer(); quader((0,-5.6,2.1),(8.4,.1,4.2),mat('w_tapete',(.50,.34,.12),.85),None,0); [quader((-3.9+.6*i,-5.54,2.1),(.26,.012,4.2),mat('w_streif',(.62,.45,.18),.85),None,0) for i in range(14)]; quader((0,-5.15,.25),(2.9,.62,.50),farbe('holz'),None,.03); [quader((x,-4.83,.25),(1.1,.02,.36),mat('schub',(.40,.20,.07),.6),None,.01) for x in (-.65,.65)]; D = DA['ende']; s1 = satz('ende',1); z1 = s1-.95; z2 = s1+.15; z3 = D-.95; TV = gelenk('TVO',None,(0,-4.9,1.55)); TV.rotation_euler[2] = pi; g,A = fernseher(TV); SO = gelenk('Sofa',None,(-.35,.2,0)); SO.scale = (1.15,)*3; sofa_(SO); R = ruediger(4,.3); R.w.scale = (.86,)*3; S = sultan(.98); k = Kam(28); L = flaeche((0,-4.4,1.8),(0,1,1.4),120,2.2,(.55,.78,1)); di = Ding()
+def rasenmaeher():
+    """Rasenmäher des Nachbarn: derselbe rote Motor, der später auf dem Corsa sitzt. Griff 1,5 hinter dem Messerkasten, Fahrtrichtung -y, Ursprung am Griff."""
+    g = gelenk('Maeher'); r = farbe('rot'); m = mat('chrom',(.5,.5,.52),.2); zylinder((0,-1.05,.24),.46,.20,r,g,bevel=.05); quader((0,-1.05,.46),(.50,.44,.24),r,g,.06); [quader((0,-1.05,.61+.035*i),(.36,.33,.016),m,g,0) for i in range(4)]; zylinder((0,-1.05,.80),.17,.07,r,g,bevel=.02); kugel((.13,-1.05,.80),(.05,.04,.04),farbe('orange'),g)
+    [zylinder((a*.47,-1.05+b*.34,.14),.14,.08,mat('reifen',(.02,.02,.024),.8),g,(0,pi/2,0),.02) for a in (-1,1) for b in (-1,1)]; [schlauch([(a*.30,-.75,.30),(a*.30,-.35,.72),(a*.27,0,1.0)],.022,m,g) for a in (-1,1)]; zylinder((0,0,1.0),.030,.62,mat('griffgummi',(.9,.32,.04),.8),g,(0,pi/2,0)); return g
+def klau():
+    """Der Nachbar mäht. Hinter der Hecke schaut Rüdiger zu. Dann ist der Mäher weg, und der Nachbar schiebt noch weiter."""
+    tags(lambda: gasse(False)); D = DA['klau']; s1,s2 = satz('klau',1),satz('klau',2); z1 = s2-.30; tg = s2+.08; NA = statist((.10,.30,.50),(.35,.22,.10),dick=1.15); NA2 = NA; RM = rasenmaeher(); R = ruediger(1,.3); R.knie_an(); k = Kam(26); YL,YR = 3.2,2.15; rn = random.Random(2); gr = farbe('laub1'); GR = [(quader((0,0,0),(.02,.09,.008),gr,None,0),rn.random(),rn.uniform(-1,1),rn.uniform(.4,1)) for _ in range(40)]
+    xn = lambda t: 8.3+1.05*min(t,tg)+.55*(1-math.exp(-2.2*max(0,t-tg)))
     def u(t):
-        n = schnitt_(t,z1,z2,z3); A.scale = (1+.06*sin(t*9),)*3; R.ort(-.35,.02,.02,0); sitzen(R); [a.setze(((a.s*.40,0,1.24),(a.s*.62,-.26,1.0),(a.s*.34,-.60,.86))) for a in R.arme]; S.ort(1.45,2.05,.0,-.10); verschraenkt(S); bl = e(t,z3+.05,z3+.3); R.K.rotation_euler = (0,0,.95*bl); S.K.rotation_euler = (-.05*(1-bl),0,-.75*bl); S.mund(0,0,1); di(S,t,z3+.55,0,.8); L.data.energy = 120*(1+.15*sin(t*13))
-        if n in (0,2): q = e(t,0,z1) if n == 0 else e(t,z2,z3); k((.05,-.55-.35*q-(.4 if n == 2 else 0),1.55),(0,-4.9,1.20),27,0,.002,t)
-        else: q = e(t,z1,z2) if n == 1 else e(t,z3,D); k((.62,-4.15+.3*q,1.60),(.47,1.0,1.38),27 if n == 1 else 30,0,.003,t)
+        n = schnitt_(t,z1); x = xn(t); g = e(t,tg-.02,tg+.12); w = max(0,t-tg); NA.ort(x,YL,0,pi/2); geh(NA,t if t < tg+.75 else tg+.75,1.5); st = e(t,tg+.85,tg+1.1); NA.K.rotation_euler = (.34*st,0,.05*sin(t*2)*(1-st)); [a.setze(((a.s*.41,0,1.16),(a.s*.56,-.30,1.02),(a.s*.25,-.62+.02*sin(t*9)*(w > 0),1.02+.05*st))) for a in NA.arme]
+        xr = x-7.5*max(0,tg-t) if t < tg else x+.0+2.5*w+9*w*w; R.ort(xr if n else 4.75,YR if n else 3.2,0 if n else .0,pi/2)
+        if n: R.renn(t,3.6,.20,griff=(-.62,1.02) if t > tg-.18 else None)
+        else: R.ort(4.95,3.1,-.55+.50*e(t,s1-.35,s1+.15),pi/2+.15); R.K.rotation_euler = (.10,0,-.10+.20*e(t,s1+.2,s1+1.4))
+        RM.location = mix((x+.62,YL,0),(xr+.62,YR,0),g) if n else (x+.62,YL,0); RM.rotation_euler = (.02*sin(t*60)+.05*g*sin(w*25),0,pi/2); RM.location.z = .010*abs(sin(t*50))+.10*abs(sin(w*16))*(w > 0)
+        for o,p,a,h in GR: q = (t/.45+p)%1; o.location = (RM.location.x+1.05+.3*a,RM.location.y-.5-1.5*q*h,.16+1.1*h*q-1.3*q*q); o.rotation_euler = (9*q,7*q*a,p*6); o.scale = (1 if o.location.z > .02 else .001,)*3
+        if n == 0: k(mix((14.6,1.35,1.55),(13.9,1.5,1.5),e(t,0,z1)),mix((9.0,3.15,1.10),(7.4,3.15,1.25),e(t,s1-.4,s1+.3)),mix((29,0,0),(36,0,0),e(t,s1-.4,s1+.4))[0],0,.003,t)
+        else: k((x+.55,-.72,1.35),(x+.45+.5*e(t,tg,tg+.3)*(1-e(t,tg+.4,tg+.8)),YL-.2,1.02),24,.02,.004+stoss(t,tg,.05),t)
     return u
-BAU = {'fenster':fenster,'sultan':auftritt,'plan':plan_,'knopf':nahe('knopf',(-1.72,-.35,.03),.10,0,lambda: tags(lambda: gasse(False))),'test':test,'vier':vier,'maeher':maeher,'dose':dose,'turbine':turbine_,'los':los,'gang2':gang2,'gang3':gang3,'gang4':gang4,'gang5':gang5,'gang6':gang6,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'wucht':wucht,'vorne':vorne,'kurve':kurve,'pointe':pointe,'ende':ende,'ham3':nahe('ham3',(-1.75,-2.6,.05),.10,4,lambda: tags(lambda: gasse(False)),True)}
-TEIL = {'vorne':round((satz('vorne',1)-.10)*12)/12}   # diese Einstellung wechselt mittendrin den Schauplatz
+def flughafen():
+    """Rüdiger schraubt das Triebwerk ab und fährt damit los. Hinter ihm kippt das Flugzeug auf die andere Seite."""
+    stadt.licht(); D = DA['flughafen']; z1 = satz('flughafen',1)-.06; ZF = 3.70; quader((0,0,-.06),(700,700,.1),foto('m_vorfeld','asphalt_02',6.0,(.80,.80,.84),.3,1.0,.35),None,0); umland(330,False,8); luftdunst(); KI = gelenk('Kipp',None,(0,0,0)); P_ = flieger(KI); P_.location = (0,0,ZF); weg_ = [o for o in P_.children if 5.3 < o.location.x < 5.9 and o.location.z < -1.2]; [bpy.data.objects.remove(o) for o in weg_]; w = farbe('weiss'); m = farbe('metall'); rf = mat('reifen',(.02,.02,.024),.8)
+    for x,y in ((0,-12.5),(-2.3,2.2),(2.3,2.2)): zylinder((x,y,1.1),.10,2.0,m,KI); [zylinder((x+a*.26,y,.42),.42,.22,rf,KI,(0,pi/2,0),.05) for a in (-1,1)]
+    N = Netze(); N.q((0,62,5),(120,12,10),'putz5'); N.q((0,62,10.3),(124,15,.6),'schiefer'); [N.q((-54+4.5*i,55.9,z),(3.6,.1,2.6),'zimmer') for i in range(25) for z in (2.6,7.0)]; N.z((38,66,12),2.2,24,'putz0',20); N.z((38,66,25.5),4.0,3.4,'zimmer',20,4.8); N.z((38,66,27.8),4.6,.8,'rot',20); [N.q((x,y,-.005),(.35,7,.012),'gelb') for x in (-22,0,22) for y in range(-60,50,10)]; N.fertig(None,.01); [quader((-54+4.5*i,55.8,z),(3.2,.02,2.2),leucht('halle',(1,.72,.38),2.2),None,0) for i in range(25) for z in (2.6,7.0) if (i*7+int(z))%3]
+    TG,F,fl = turbine(None,(5.6,-1.5,ZF-1.55),1.0); SK = gelenk('Karre'); ro = farbe('rot'); [schlauch([(a*.36,0,1.25),(a*.36,-.55,.62),(a*.36,-.95,.12)],.035,ro,SK) for a in (-1,1)]; quader((0,-1.35,.13),(.84,.90,.05),ro,SK,.01); [zylinder((a*.50,-.95,.22),.22,.10,rf,SK,(0,pi/2,0),.02) for a in (-1,1)]
+    R = ruediger(1,.35); R.knie_an(); SL = gelenk('Schluessel'); chr_ = farbe('orange'); schlauch([(0,0,0),(0,0,.85)],.045,chr_,SL); ring((0,0,.98),.12,.045,chr_,SL,(pi/2,0,0)); k = Kam(27); FL = flaeche((0,0,-50),(0,1,-50),0,2.0,(1,.90,.80)); ST = [(kugel((0,0,0),1,dunst('staub_f',(.72,.64,.56),.16)),i/14,random.Random(i).uniform(-1,1)) for i in range(14)]; tk = z1+.95
+    def u(t):
+        n = schnitt_(t,z1); q = max(0,t-z1); ki = rein(t,z1+.30,tk); r = max(0,t-tk); KI.rotation_euler = (0,-.187*ki+.020*math.exp(-r*4)*sin(r*16)*(r > 0),0); F.rotation_euler = (0,.6*t,0); fl(t,0)
+        if n == 0:
+            dr = sin(t*9); R.w.rotation_euler[0] = R.w.rotation_euler[1] = 0; knie_steh(R); R.ort(7.15,-2.3,.0,-pi/2-.15); R.arme[0].setze(((-.40,0,1.24),(-.62,-.38,1.42),(-.20,-.62,1.56+.07*dr))); R.arme[1].setze(((.40,0,1.24),(.62,-.38,1.36),(.16,-.60,1.38+.07*dr))); R.K.rotation_euler = (-.34,0,.10*sin(t*3)); SL.location = (6.47,-2.28,1.32+.07*dr); SL.rotation_euler = (0,-.30+.16*dr,0); TG.location = (5.6,-1.5,ZF-1.55+.012*sin(t*40)*(dr > .6)); SK.location = (8.7,.9,0); SK.rotation_euler = (0,0,-.6); SL.scale = (1.25,)*3
+        else:
+            y = -5.2-3.4*q-1.1*q*q; R.ort(5.9,y,0,0); R.renn(t,3.5,.24,griff=(.46,.98)); b_ = .03*abs(sin(t*19)); SK.location = (5.9,y+.46,b_); SK.rotation_euler = (0,0,pi); TG.location = (5.9,y+2.10,1.04+b_); TG.rotation_euler = (0,.03*sin(t*17),0); SL.scale = (.001,)*3
+        for o,p,a in ST: v = r/1.0-p*.25; o.location = (-5.6+a*(1.0+2.2*max(0,v)),-1.5+1.6*a,.3+.8*max(0,v)); o.scale = (max(.001,(.4+1.2*v)*(1-v)**.6) if 0 < v < 1 else .001,)*3
+        if n == 0: licht_an(FL,(9.0,-6.5,4.0),(6.3,-1.8,2.0),190); k(mix((10.1,-8.4,1.15),(9.3,-7.4,1.25),e(t,0,z1)),(6.25,-1.9,1.95),27,-.02,.003,t)
+        else: y = R.w.location.y; licht_an(FL,(8.5,y-6.5,4.2),(5.9,y,1.4),230); k((8.9-.3*q,y-9.3+.5*q,1.05),(3.6,y+3.0,2.75),23,-.03,.006+stoss(t,tk,.14),t)
+    return u
+def gardine(y, x0, x1, z0, z1_, m, e_=None): return quader(((x0+x1)/2,y,(z0+z1_)/2),(x1-x0,.05,z1_-z0),m,e_,0)
+def flickwerk():
+    """Das Loch zur Straße ist mit Folie, Brettern und Klebeband zu. Gibt das lockere Brett zurück."""
+    fo = mat('folie',(.42,.56,.66),.22); hz = foto('f_brett','oak_wood_planks',1.2,(1,.80,.55),.6,1.0,.3); kb = mat('klebeb',(.62,.62,.66),.25); na = farbe('metall'); rn = random.Random(4); quader((0,2.44,1.9),(6.0,.03,3.9),fo,None,0)
+    for i,(z,w,x,l) in enumerate(((.55,.06,-.1,5.4),(1.25,-.10,.15,5.2),(1.95,.08,-.2,5.5),(3.35,.10,.2,5.0))): quader((x,2.36-.02*i,z),(l,.06,.30),hz,None,.008,(0,w,0)); [kugel((x+a*(l/2-.25),2.31-.02*i,z-a*w*(l/2-.25)),(.03,.02,.03),na) for a in (-1,1)]
+    [quader((x,2.28,z),(.95,.012,.13),kb,None,0,(0,w,0)) for x,z,w in ((-2.6,3.0,.8),(2.6,2.8,-.8),(-2.7,.9,-.6),(2.6,.9,.6),(-2.3,2.2,1.4),(1.2,3.75,.1))]; LB = gelenk('Locker',None,(2.15,2.26,2.62)); quader((-2.15,0,0),(4.9,.06,.30),hz,LB,.008); kugel((0,-.05,0),(.035,.02,.035),na,LB); return LB
+def hightech(z):
+    """Sultans Haus: dunkler Glanzboden, Lichtleisten, goldener Löwe, der BMW steht als Möbel im Wohnzimmer."""
+    dk = mat('ht_wand',(.030,.024,.055),.35); bo = mat('ht_boden',(.014,.012,.022),.08); li = leucht('ht_lila',(.50,.10,1),5); tk_ = leucht('ht_tuerk',(.05,.75,1),4); go = gold(); quader((0,1.0,z-.06),(8.4,6.6,.12),bo,None,0); quader((0,4.25,z+2.1),(8.4,.12,4.3),dk,None,0); [quader((s_*4.1,1.0,z+2.1),(.2,6.6,4.3),dk,None,0) for s_ in (-1,1)]; quader((0,1.0,z+4.25),(8.4,6.6,.12),dk,None,0)
+    [quader((0,4.14,z+h),(8.0,.04,.05),li,None,0) for h in (.12,3.95)]; [quader((s_*3.96,1.0,z+3.95),(.04,6.4,.05),li,None,0) for s_ in (-1,1)]
+    for i,(x,h,m) in enumerate(((-3.0,2.75,li),(-2.36,3.12,tk_),(-1.72,2.75,li),(-2.36,2.38,dk),(-1.08,3.12,tk_))): pts = [(x+.34*cos(pi/3*q),4.12,z+h+.34*sin(pi/3*q)) for q in range(7)]; schlauch(pts,.018,m if m is not dk else li); netz([(x+.31*cos(pi/3*q),4.15,z+h+.31*sin(pi/3*q)) for q in range(6)],[tuple(range(6))],mat('ht_hex',(.06,.03,.14),.3))
+    for i in range(18): h = .12+.42*abs(sin(i*1.7)); quader((.55+.16*i,4.13,z+2.95),(.09,.03,h*1.6),tk_ if i%2 else li,None,0)
+    SO = gelenk('SofaS',None,(-1.25,.1,z)); le = mat('ht_leder',(.020,.018,.026),.30); quader((0,.05,.26),(2.9,.95,.36),le,SO,.10); quader((0,.50,.62),(2.9,.28,.72),le,SO,.12); [quader((s_*1.38,.05,.48),(.30,.95,.50),le,SO,.12) for s_ in (-1,1)]; quader((0,-.44,.10),(2.8,.02,.04),li,SO,0); TI = gelenk('Tisch',None,(-1.25,-1.15,z)); quader((0,0,.34),(1.5,.62,.05),mat('ht_glas',(.05,.06,.09),.04),TI,.02); [quader((a*.6,0,.16),(.06,.5,.32),go,TI,.01) for a in (-1,1)]
+    SC = gelenk('Schale',TI,(.38,0,.37)); zylinder((0,0,.05),.19,.10,go,SC,bevel=.03); nu = mat('nuss',(.62,.36,.13),.6); rn = random.Random(1); [kugel((.14*rn.uniform(-1,1),.14*rn.uniform(-1,1),.11+.05*rn.random()),(.035,.05,.03),nu,SC) for _ in range(40)]; return SO,nu,li
+def ende():
+    """Vorschau als geteiltes Bild: oben Sultan im High-Tech-Haus mit Erdnüssen und Dose, unten Rüdiger vor dem geflickten Loch. Beide sehen dieselbe Werbung."""
+    wohnzimmer(); LB = flickwerk(); ZO = 4.62; SO2,nu,li = hightech(ZO); D = DA['ende']; s0,s1,s2 = (satz('ende',i) for i in range(3)); z1 = s1-.06; z2 = s2+.72; SO = gelenk('Sofa',None,(-1.35,.1,0)); SO.scale = (1.15,)*3; sofa_(SO); c = Corsa(fahrer=False); c(2.25,-.1,0,0,0); c.A.rotation_euler = (.0,.03,0); b = Bmw(fahrer=False); b(1.75,2.55,0,0,pi/2+.18,0,0,ZO); R = ruediger(4,.3); R.w.scale = (.86,)*3; S = sultan(.94); dz = rbdose(); NU = kugel((0,0,0),(.045,.06,.040),nu); di = Ding(); k = Kam(60)
+    quader((0,-5.86,4.40),(30,.10,.20),leucht('trenner',(1,.96,.88),1.6),None,0); [quader((0,-2.5,z_),(30,.10,6),mat('rahmen_d',(.010,.008,.016),.9),None,0) for z_ in (ZO+4.15+3,-3.02)]; TV = gelenk('TVO',None,(0,-60,60)); g,A = fernseher(TV); quader((0,-59,60),(30,.1,30),mat('schwarz_w',(.004,.004,.006),1),None,0); L1 = flaeche((-1.0,-4.2,1.5),(-1.3,0,1.3),130,1.8,(.55,.78,1)); L2 = flaeche((-1.0,-4.2,ZO+1.7),(-1.25,0,ZO+1.4),130,1.8,(.55,.78,1)); L3 = flaeche((1.5,-1.5,ZO+3.9),(1.7,2.5,ZO+.8),200,2.0,(.80,.60,1)); L4 = flaeche((-1.2,-2.0,ZO+3.9),(-1.25,0,ZO+.8),110,1.5,(1,.84,.70)); tb = s0+.55; per = 1.15; hw = e
+    def u(t):
+        n = schnitt_(t,z1,z2); A.scale = (1+.06*sin(t*9),)*3; fl_ = 1+.18*sin(t*13)+.10*sin(t*29); L1.data.energy = 130*fl_; L2.data.energy = 130*fl_; bl = e(t,z2+.35,z2+.62); R.ort(-1.35,-.02,.02,0); sitzen(R); [a.setze(((a.s*.40,0,1.24),(a.s*.62,-.26,1.0),(a.s*.34,-.60,.86))) for a in R.arme]; R.K.rotation_euler = (.04-.42*bl,.0,.16*bl); S.ort(-1.25,.02,ZO-.02,0); sitzen(S,-1.35); S.w.rotation_euler[0] = -.10
+        ph = ((t+.35)%per)/per; auf = e(ph,0,.22)*(1-e(ph,.22,.40)); S.arme[1].setze(((.36,0,1.46),(.70,-.16,1.12),(.52,-.52,1.22+.26*auf))); S.arme[0].setze(((-.36,0,1.46),(-.70,-.10,1.20),(-.58,-.50,1.36))); S.K.rotation_euler = (-.16+.50*bl,0,0); S.mund(.55*(e(ph,.40,.55)-e(ph,.74,.80)),.1,.8); bpy.context.view_layer.update(); M = S.w.matrix_world; dz.location = M@(S.arme[0].ende+Vector((0,-.10,.07))); dz.rotation_euler = (.1,0,.3); dz.scale = (.95,)*3
+        h0 = M@(S.arme[1].ende+Vector((0,0,.10))); h1 = S.K.matrix_world@Vector((0,-.40,-.17)); f_ = min(1,max(0,(ph-.20)/.55)); NU.location = Vector(h0).lerp(h1,f_)+Vector((0,-.05,1.0*4*f_*(1-f_)*.55)); NU.rotation_euler = (9*ph,5*ph,0); NU.scale = ((.045,.06,.040) if ph < .76 else (.001,)*3); di(S,t,z2+.95,0,1.2)
+        fa = max(0,t-tb); LB.rotation_euler = (0,(-1.15*min(1,rein(fa,0,.38))-.10*math.exp(-max(0,fa-.38)*4)*sin(max(0,fa-.38)*13)) if fa else -.03,0)
+        if n == 1: q = e(t,s2-.15,s2+.55); k(mix((0,-64.6,60.1),(-.12,-62.6,60.02),q),mix((0,-60,60.05),(-.12,-60,60.02),q),40,0,.002,t)
+        else: k((0,-25.9,3.85),(0,0,3.85),60,0,.0,t)
+    return u
+BAU = {'fenster':fenster,'sultan':auftritt,'plan':plan_,'knopf':nahe('knopf',(-1.72,-.35,.03),.10,0,lambda: tags(lambda: gasse(False))),'test':test,'vier':vier,'maeher':maeher,'dose':dose,'turbine':turbine_,'los':los,'gang2':gang2,'gang3':gang3,'gang4':gang4,'klau':klau,'flughafen':flughafen,'gang6':gang6,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'wucht':wucht,'vorne':vorne,'kurve':kurve,'pointe':pointe,'ende':ende,'ham3':nahe('ham3',(-1.75,-2.6,.05),.10,4,lambda: tags(lambda: gasse(False)),True)}
+TEIL = {'vorne':round((satz('vorne',2)-.12)*12)/12}   # diese Einstellung wechselt mittendrin den Schauplatz
 SCHNITTE = []
 for n,a,b in PLAN['schnitt']: SCHNITTE += [(n,a,b,BAU[n])] if n not in TEIL else [(n,a,a+TEIL[n],BAU[n]),(n,a+TEIL[n],b,vorne2)]
 if __name__ == '__main__': werkzeug.haupt(SCHNITTE)
