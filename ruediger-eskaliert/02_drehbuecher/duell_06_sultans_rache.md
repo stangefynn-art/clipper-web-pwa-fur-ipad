@@ -1,26 +1,28 @@
-# Duell 6: Sultans Rache (zweite Handlung, wartet auf Freigabe)
+# Duell 6: Sultans Rache (dritte Handlung, wartet auf Freigabe)
 
-Ein Ziel: Rüdiger will sein Haus zurück. R = „Das ham wa gleich.“ S = „Juckt mich nicht, Bruder.“
-Herkunft: Abschleppseil = Duell 3, hing noch am BMW. Corsa und Turbine = stehen in der Garage im Haus. Sultans Villa = Duell 1, geteiltes Bild, er schleppt sie mit demselben Seil her.
+Ein Ziel: Rüdiger will seinen Corsa zurück. R = „Das ham wa gleich.“ S = „Juckt mich nicht, Bruder.“
+Auflösung: Sultan wollte nie das Auto, er wollte auf Rüdigers Namen geblitzt werden. **In jeder Szene mit dem Corsa blitzt es einmal, ohne dass es jemand erwähnt.**
+Herkunft: BMW = seit Duell 5 abgeschleppt. Rollator = Schwester aus Duell 1. Turbine und sechster Gang = Duell 1. Schiff = liegt im Hafen. Anker = vom Schiff. Maske = liegt auf dem Beifahrersitz, man sieht sie vorher kurz.
 
 | Nr | Was man sieht | Erzähler |
 |---|---|---|
-| 1 | Rüdiger sitzt mit Zeitung auf dem Klo, die Zeitung verdeckt alles | Rüdiger sitzt ganz entspannt auf dem Klo. |
-| 2 | Hinter ihm zieht im Fenster der Kirchturm vorbei, dann ein Bus, dann ein Elefant im Zoo | Doch warum fährt da draußen der Kirchturm vorbei? |
-| 3 | Schnitt nach außen: Das ganze Haus schlittert funkensprühend durch die Innenstadt, vorne zieht der BMW am Seil. Standbild, Ding | Wer zieht denn da sein Haus weg? Es ist Sultan. Er will Rache für den TÜV. |
-| 4 | Rüdiger blättert um | Rüdiger will sein Haus zurück. Er braucht nur noch eine Minute. |
-| 5 | Spülung, Knopf zu | R |
-| 6 | Sultan driftet, das Haus schwingt am Seil um die Kurve und räumt eine ganze Straßenseite ab | Sultan driftet. Das Haus driftet mit. |
-| 7 | Rüdiger steigt in der Garage in den Corsa und startet die Turbine, das Garagentor fliegt schon wieder weg | Doch Rüdigers Corsa steht ja noch in der Garage. Im Haus. |
-| 8 | Tauziehen: BMW nach vorn, Haus nach hinten, beide spucken Feuer, das Seil glüht | Beide geben Vollgas. Das Seil ist dafür eher nicht gemacht. |
-| 9 | Das Seil reißt, das Haus schießt rückwärts los und hebt ab | Das Haus ist frei. Und fliegt. |
-| 10 | Über den Wolken: Ein Flugzeug weicht aus, Fluggäste sehen Rüdiger im Fenster, er grüßt | Ein Flugzeug muss kurz warten. Rüdiger kommt von rechts. |
-| 11 | Gesicht ganz nah | R |
-| 12 | Rüdiger klappt die Fensterläden auf und zu, das Haus flattert wie ein Vogel und legt sich in die Kurve | Er lenkt jetzt mit den Fensterläden. |
-| 13 | Erde von oben, ein Feuerstreif zieht einmal herum. Unten sehen Pinguine hoch, ein Dachziegel fällt | Einmal um die Erde. Wenden ist mit einem Haus schwierig. |
-| 14 | Rückwärts auf das Grundstück, Blinker am Haus, sanfte Landung in der Staubwolke | Um Punkt acht landet er auf seinem Grundstück. Auf den Zentimeter genau. Eigentlich perfekt. |
-| 15 | Der Staub legt sich: Unter seinem Haus steht Sultans Villa mit Pool. Rüdigers Haus wackelt oben auf dem Dach | Doch da steht schon ein Haus. |
-| 16 | Rückblende, 2 Sekunden: Sultan zieht seine Villa mit dem Seil auf das leere Grundstück, auf der Luftmatratze im Pool liegend | Sultan hat nämlich auch ein Haus. Und ein Seil. |
-| 17 | Rüdiger schaut oben aus dem Fenster, Sultan liegt unten im Pool. Sultan 5 : 1 | S. Punkt für Sultan. |
-| 18 | NÄCHSTE FOLGE: Rüdiger steht im Bademantel vor der Klotür, sie ist abgeschlossen, von innen wummert Bass | In der nächsten Folge haben beide nur noch ein Klo. |
-| 19 | Rüdiger rennt in die Kamera | R |
+| 1 | Rüdiger poliert mit einer Zahnbürste die neue Plakette am Corsa | Rüdiger poliert seine neue TÜV-Plakette. Seit drei Stunden. |
+| 2 | Er dreht sich zum Eimer, dreht sich zurück und poliert ins Leere. Der Corsa ist weg | Er dreht sich nur kurz um. Jetzt poliert er Luft. |
+| 3 | Der Corsa driftet um die Ecke, Scheibe runter, Standbild, Ding | Doch wer fährt denn da mit seinem Corsa? Es ist Sultan. |
+| 4 | Sultan legt den Arm aus dem Fenster, es blitzt | Der BMW steht ja noch beim Abschleppdienst. Sultan findet das nicht so witzig. |
+| 5 | Knopf zu | Rüdiger will sein Auto zurück. R |
+| 6 | Gisela greift ins Leere, Rüdiger rast auf ihrem Rollator davon | Seine Schwester braucht ihren Rollator gerade nicht. Doch, eigentlich schon. |
+| 7 | Sultan fährt auf der Autobahn Kreise um ihn, es blitzt | Der Rollator schafft sechs Stundenkilometer. Sultan fährt so lange im Kreis. S |
+| 8 | Kaserne, Rüdiger sitzt im Panzer und dreht den Schlüssel, nur ein Husten | Also leiht er sich einen Panzer. Der ist von der Bundeswehr. Er springt nicht an. |
+| 9 | Hafen, ein riesiges Kreuzfahrtschiff, der Kapitän steht mit vollem Teller da | Im Hafen liegt noch ein Kreuzfahrtschiff. Der Kapitän ist am Buffet. |
+| 10 | Das Schiff fährt die Hafenrampe hoch in die Stadt, schiebt die Häuser auseinander, drinnen essen die Gäste weiter | Das Schiff passt nicht durch die Innenstadt. Jetzt schon. |
+| 11 | Gesicht ganz nah auf der Brücke, kleine Kapitänsmütze | R |
+| 12 | Der Anker fliegt und hakt sich am Corsa ein, beide hängen zusammen | Rüdiger wirft den Anker. Und er trifft. Eigentlich hat er gewonnen. |
+| 13 | Sultan legt den sechsten Gang ein, die Turbine zündet, es blitzt | Doch Sultan schaltet in den sechsten Gang. Den hat Rüdiger ja selbst eingebaut. |
+| 14 | Der Corsa zieht das ganze Schiff hinter sich her, über eine Kuppe, es hebt ab. Deutschland von oben, überall kleine Blitze | Der Corsa zieht jetzt ein Kreuzfahrtschiff. Einmal quer durch Deutschland. |
+| 15 | Vollbremsung vor Rüdigers Haus, das Schiff parkt ordentlich dahinter. Sultan steigt aus und wirft ihm den Schlüssel zu | Und dann gibt Sultan ihm das Auto einfach zurück. Warum macht er das? |
+| 16 | Ein Postlaster kippt einen Berg Briefe über Rüdiger aus | Weil er 312 Mal geblitzt wurde. Auf Rüdigers Namen. |
+| 17 | Blitzerfotos im Schnelldurchlauf: Sultan am Steuer, vor dem Gesicht eine Pappmaske von Rüdiger | (nur Ton, Klick, Klick, Klick) |
+| 18 | Nur Rüdigers Kopf schaut aus den Briefen. Sultan verschränkt die Arme, Ding. Sultan 5 : 1 | Der Führerschein ist weg. Bis 2094. Punkt für Sultan. |
+| 19 | NÄCHSTE FOLGE: Rüdiger steht an der Haltestelle, der Bus kommt quer angedriftet | In der nächsten Folge fährt Rüdiger Bus. Der Busfahrer ist Sultan. |
+| 20 | Rüdiger rennt in die Kamera | R |
