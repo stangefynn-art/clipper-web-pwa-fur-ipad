@@ -13,19 +13,20 @@ def schild_(text, e, y, z, hinten=False, x=0):
 def scheibe(tint=(.55,.68,.72), a=.13):
     n = 'scheibe%.2f%.2f'%(tint[0],a); m = mat(n,tint,.03); p = principled(m); p.inputs['Alpha'].default_value = a; return m
 class Wagen:
-    def kabine(s, zb, zr, y, wb, wr, lack, polster, himmel, fx, fy, tint=.09):
+    def kabine(s, zb, zr, y, wb, wr, lack, polster, himmel, fx, fy, tint=.05):
         """Geschlossenes Dach mit Scheiben, Sitzen, Lenkrad. y = Frontscheibe unten/oben, Heckscheibe oben/unten. Vordere Seitenfenster sind unten."""
         A = s.A; y0,y1,y2,y3 = y; sw = mat('leiste',(.045,.045,.05),.6); cy,hl = (y1+y2)/2,(y2-y1)/2; gl = scheibe((.55,.68,.72),tint); gd = scheibe((.03,.045,.055),.72); q = lambda P_,m: netz(P_,[(0,1,2,3)],m,A); s.zb,s.zr,s.fx,s.fy = zb,zr,fx,fy
         kuppel([(zr-.05,cy,wr+.03,hl+.05),(zr,cy,wr+.05,hl+.07),(zr+.05,cy,wr+.01,hl+.02),(zr+.085,cy,wr-.14,hl-.16)],lack,A,4); quader((0,cy,zr-.055),(2*wr,2*hl,.02),himmel,A,.01); s.WS = q([(-wb+.04,y0,zb),(wb-.04,y0,zb),(wr-.02,y1,zr-.03),(-wr+.02,y1,zr-.03)],gl); s.WS.visible_shadow = False; q([(-wb+.06,y3,zb),(wb-.06,y3,zb),(wr-.04,y2,zr-.03),(-wr+.04,y2,zr-.03)],gl).visible_shadow = False
         quader((0,(y0+y3)/2,zb-.01),(2*wb-.10,y3-y0-.06,.05),mat('innenraum',(.02,.02,.024),.9),A,.01); quader((0,y0+.20,zb+.03),(2*wb-.16,.34,.13),mat('armatur',(.05,.05,.056),.55),A,.05); bm = (y1+y2)/2+.10
         for k in (-1,1):
             schlauch([(k*wb,y0,zb-.02),(k*(wb+wr)/2*1.015,(y0+y1)/2,(zb+zr)/2+.02),(k*wr,y1,zr-.02)],.042,lack,A); schlauch([(k*wb,bm,zb-.02),(k*wr*1.01,bm,zr-.02)],.045,lack,A); schlauch([(k*(wb-.02),y3,zb-.02),(k*(wb+wr)/2,(y2+y3)/2+.02,(zb+zr)/2+.02),(k*wr,y2,zr-.02)],.075,lack,A); quader((k*wb,(y0+y3)/2,zb),(.07,y3-y0,.06),lack,A,.02); q([(k*wb,bm+.03,zb),(k*(wb-.01),y3-.06,zb),(k*wr,y2-.04,zr-.04),(k*wr,bm+.03,zr-.04)],gd)
-            quader((k*abs(fx),fy+.42,(zb+zr)/2-.16),(.56,.17,zr-zb-.18),polster,A,.07,(-.14,0,0)); quader((k*abs(fx),fy+.50,zr-.24),(.32,.12,.20),polster,A,.05,(-.14,0,0))
+            si = [quader((k*abs(fx),fy+.42,(zb+zr)/2-.16),(.56,.17,zr-zb-.18),polster,A,.07,(-.14,0,0)),quader((k*abs(fx),fy+.50,zr-.24),(.32,.12,.20),polster,A,.05,(-.14,0,0))]
+            if k < 0: s.BS = si
         quader((0,y3-.34,zb+.20),(2*wb-.34,.18,.42),polster,A,.07,(-.2,0,0)); s.LR = gelenk('Lenkrad',A,(fx,y0+.50,zb+.17)); ring((0,0,0),.19,.024,sw,s.LR,(1.15,0,0)); schlauch([(0,0,0),(0,-.20,-.08)],.03,sw,s.LR); [quader((d*.09,0,0),(.18,.02,.035),sw,s.LR,.005,(0,0,0)) for d in (-1,1)]
-        L = bpy.data.lights.new('Innen','POINT'); L.energy = 16; L.shadow_soft_size = .3; L.color = (1,.95,.88); o = bpy.data.objects.new('Innen',L); bpy.context.scene.collection.objects.link(o); o.parent = A; o.location = (-fx*.7,y0+.55,zr-.18); s.IL = L
+        L = bpy.data.lights.new('Innen','POINT'); L.energy = 16 if zr > 1.9 else 42; L.shadow_soft_size = .3; L.color = (1,.95,.88); o = bpy.data.objects.new('Innen',L); bpy.context.scene.collection.objects.link(o); o.parent = A; o.location = (-fx*.7,y0+.55,zr-.18); s.IL = L
     def innen(s, an=True, ort=(-.62,-1.02,-.30), ziel=(-.06,.0,-.58)):
         """Kamera auf dem Armaturenbrett, Blick auf den Fahrer. ort/ziel: Abstand vom Fahrerkopf (x, y) und vom Dach (z). Gibt Ort und Ziel in der Welt zurück."""
-        s.WS.hide_render = an; s.IL.energy = 20 if an else 16
+        s.WS.hide_render = an; s.IL.energy = 20 if an else 16 if s.zr > 1.9 else 42
         if not an: return None
         bpy.context.view_layer.update(); M = s.A.matrix_world; return tuple(M@Vector((s.fx+ort[0],s.fy+ort[1],s.zr+ort[2]))),tuple(M@Vector((s.fx+ziel[0],s.fy+ziel[1],s.zr+ziel[2])))
     """Aufbau A federt über den Rädern. wagen(x, y, t, v, rz, nick, roll, z): v = Tempo für die Räder."""

@@ -91,7 +91,7 @@ def turbine_():
     def u(t):
         q = raus(t,0,.75); c(-.6,7.5*(1-q),t,9*(1-q),.10); F.rotation_euler = (0,3*t*t*6,0); fl(t,.0 if t < s1 else .35*e(t,s1,s1+.5)); c.F.K.rotation_euler = (-.05,0,-.15+.75*(e(t,s1-.3,s1)-e(t,s1+1.1,s1+1.4))); c.F.strähne.rotation_euler = (-.3*min(1,t/2)+.15*sin(t*30),0,0); AU_.ort(7.3,23.8,0,-.15); AU_.K.rotation_euler = (-.45,0,.25*sin(t*3)); [a.setze(((a.s*.42,0,1.16),(a.s*.72,-.10,1.50),(a.s*.30,-.10,2.0))) for a in AU_.arme]
         for o,p,b in FU: r = (t*1.7+p)%1; o.location = (8.1+.6*b*r,25.5-.3*r,2.6-2.4*r*r); o.scale = (.05*(1-r),)*3
-        z = e(t,s1-.30,s1+.25); k(mix((-3.4,-9.4,1.7),(3.0,-3.0,1.9),z), mix((-.5,0,2.6),(6.9,24,3.6),z), 27+15*z, .0, .006, t)
+        z = e(t,s1-.30,s1+.25); k(mix((-3.4,-9.4,1.7),(3.0,-3.0,1.9),z), mix((-.5,0,2.6),(7.5,24.5,3.0),z), 27+33*z, .0, .006, t)
     return u
 def feuerkulisse():
     strasse(46,-165); A = autos(); parker(A,[(j,3.35,30-j*7.0,0) for j in range(7)]+[(j+2,-3.35,33-j*6.4,pi) for j in range(7)]); weg(A); c = Corsa(); g,F,fl = dachturbine(c); return c,lambda t: (c(-.2,-5.6,t,0),setattr(c.A,'rotation_euler',(.008*sin(t*71),.008*sin(t*83),0)),F.__setattr__('rotation_euler',(0,t*30,0)),fl(t,.5,2.4))
@@ -107,13 +107,13 @@ def los():
     return u
 def rennen():
     """Kopf an Kopf, hinter beiden rollt sich die Straße samt Mittelstreifen auf."""
-    P = stadt_(); c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw('RÜD 56'); D = DA['rennen']; v = 50; y = lambda t: 26-v*t; yb = lambda t: y(t)+1.0-2.2*e(t,.9,1.8)+2.6*e(t,2.4,3.2); s1,s2 = Spur(),Spur((.62,.45,.78),(.45,.10,1.0)); W = gelenk('Walze'); W.rotation_mode = 'XYZ'; as_ = foto('walze_as','worn_asphalt',3.0,(.9,.9,.95),.6,1.0,.3); R_ = 3.1; zylinder((0,0,0),R_,11.0,as_,W,(0,pi/2,0),.0); [quader((0,(R_+.02)*cos(a),(R_+.02)*sin(a)),(.18,.06,1.3),farbe('strich'),W,0,(a,0,0)) for a in [2*pi*i/6 for i in range(6)]]; sg = mat('dunkel',DUNKEL,.15)
+    P = stadt_(); c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw('RÜD 56'); D = DA['rennen']; v = 38; y = lambda t: 30-v*t; yb = lambda t: y(t)+1.0-2.2*e(t,.9,1.8)+2.6*e(t,2.4,3.2); s1,s2 = Spur(),Spur((.62,.45,.78),(.45,.10,1.0)); W = gelenk('Walze'); W.rotation_mode = 'XYZ'; as_ = foto('walze_as','worn_asphalt',3.0,(.9,.9,.95),.6,1.0,.3); R_ = 3.1; zylinder((0,0,0),R_,11.0,as_,W,(0,pi/2,0),.0); [quader((0,(R_+.02)*cos(a),(R_+.02)*sin(a)),(.18,.06,1.3),farbe('strich'),W,0,(a,0,0)) for a in [2*pi*i/6 for i in range(6)]]; sg = mat('dunkel',DUNKEL,.15)
     for s in (-1,1): [ring((s*5.52,0,0),r,.10,sg if i%2 else farbe('strich'),W,(0,pi/2,0)) for i,r in enumerate((.5,1.0,1.5,2.0,2.5,3.0))]
     er = quader((0,0,0),(11.0,160,.03),mat('erdreich',(.16,.08,.035),.95),None,0); rn = random.Random(6); BR_ = [(quader((0,0,0),(rn.uniform(.2,.6),rn.uniform(.2,.5),.12),as_,None,.01),rn.random(),rn.uniform(-1,1),rn.uniform(.5,1.2)) for _ in range(34)]; ST = Spur((.50,.38,.28),n=50,funken=0,hinten=0); k = Kam(25)
     def u(t):
         Y = y(t); P(t,Y); c(1.20,Y,t,v,.02*sin(t*5)); b(-1.20,yb(t),t,v,.02*sin(t*6+1)); F.rotation_euler = (0,t*60,0); fl(t,1,4.2); s1(t,y,1.2,v); s2(t,yb,-1.2,v); w = Y+14.5-2.5*e(t,0,D); W.location = (0,w,R_*.96); W.rotation_euler = (v*t/R_,0,0); er.location = (0,w+80,.03); ST(t,lambda q: y(q)+13.0,0,v,1,4.5); [setattr(o,'scale',(.001,)*3) for L in ST.G for o in L]
         for o,p,x,h in BR_: r = (t/.9+p)%1; o.location = (5.0*x,w-2.5+5*r,1.0+h*(9*r-8.5*r*r)); o.rotation_euler = (9*r+p*5,6*r,4*r)
-        c.F.K.rotation_euler = (.06,0,-.3); b.F.K.rotation_euler = (-.1,0,.45*(e(t,1.2,1.5)-e(t,2.2,2.5))); c.F.strähne.rotation_euler = (.4+.2*sin(t*47),0,0); ti = 1.75; z = c.innen(t < ti,(-.72,-1.05,-.26),(-.30,.75,-.50))
+        c.F.K.rotation_euler = (.06,0,-.3); b.F.K.rotation_euler = (-.1,0,.45*(e(t,1.2,1.5)-e(t,2.2,2.5))); c.F.strähne.rotation_euler = (.4+.2*sin(t*47),0,0); ti = 1.40; [setattr(o,'hide_render',t < ti) for o in c.BS]; z = c.innen(t < ti,(-.50,-1.05,-.30),(-.27,1.0,-.42))
         if t < ti: c.F.K.rotation_euler = (-.05,0,-.35-.25*e(t,.7,.9)); k(z[0],z[1],18,.03*sin(t*3),.016,t)
         else: k((.35*sin(t*1.7),Y-9.0,2.15), (.0,Y+3,2.25), 23, .05*sin(t*2.3), .022, t)
     return u
