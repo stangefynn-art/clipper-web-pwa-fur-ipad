@@ -18,3 +18,12 @@
 - Sultan: schaut nie hektisch, eine Hand am Lenkrad, langsamer Blick zur Seite, Zeitlupe beim Auftritt, Licht wandert über die Sonnenbrille.
 - Rüdiger: völlig unbewegt bei jedem Tempo, schaltet wie beim Einparken, blinkt auch bei 900 km/h.
 - Blickduell: beide Autos gleichauf, abwechselnd Gesicht gegen Gesicht.
+
+## Entscheidung: Der Kanal setzt voll auf die Duelle
+
+- Jede Folge ist ein Duell zwischen Rüdiger und Sultan um eine einzige, einfache Aufgabe. Die alten Folgen 1 bis 3 und der 30-Folgen-Plan ruhen.
+- Reihenfolge: „0 auf 100“, dann „Mallorca“ (Handlung freigegeben, `02_drehbuecher/duell_02_mallorca.md`), danach neue Duelle.
+- Gangzahlen und andere Anzeigen stehen ganz normal am Gegenstand, nie als Tafel in der Luft.
+- Ziel: ein gutes Video am Tag, am Anfang weniger. Nach 10 bis 15 Videos auswerten, erst dann Steuerzentrale und zweiter Kanal.
+- TikTok: Fassung ohne Musik hochladen, Song in der App hinzufügen. YouTube: nie die Fassung mit dem Song, denn Shorts über einer Minute mit beanspruchter Musik werden gesperrt.
+- Offen: Erzählerstimme behalten oder ElevenLabs, vor dem ersten Post festlegen.

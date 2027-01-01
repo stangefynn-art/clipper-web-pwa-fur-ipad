@@ -1,5 +1,7 @@
 # Rüdiger eskaliert
 
+**Aktueller Stand:** Der Kanal besteht aus Duellen zwischen Rüdiger und Sultan. Zuerst lesen: `01_serienbibel/duell_regeln.md`, `01_serienbibel/sultan.md`, `02_drehbuecher/duell_01_null_auf_hundert.md`, `02_drehbuecher/duell_02_mallorca.md`.
+
 Deutschsprachiger 3D-Kurzvideo-Kanal (9:16, 60-75 Sekunden). Dieser Ordner ist unabhängig von der Clipper-App im selben Repository.
 
 ## Stand
