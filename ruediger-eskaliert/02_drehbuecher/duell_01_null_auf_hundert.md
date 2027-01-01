@@ -13,8 +13,12 @@ Jeder rüstet nach, weil der andere schneller ist. R = „Das ham wa gleich.“
 | 6 | turbine | Turbine auf dem Corsadach, dahinter ein Flugzeug mit nur einer Turbine | Rüdiger hat jetzt eine Turbine vom Flughafen. Das Flugzeug braucht ja nur eine. |
 | 7 | ham2 | Gesicht ganz nah | R |
 | 8 | los | Start. Brille und Klorolle bleiben in der Luft stehen | Der Corsa ist sofort auf hundert. Die Brille kommt später nach. |
-| 9 | rennen | Beide nebeneinander, hinter ihnen rollt sich die Straße auf | Hinter ihnen rollt sich die Straße auf. |
-| 10 | erde | Zwei Feuerstreifen um die Erde, die Uhr läuft rückwärts | Beide sind jetzt so schnell, dass wieder gestern ist. |
-| 11 | gestern | Rüdiger steht neben dem Rüdiger von gestern | Da steht der Rüdiger von gestern. Der braucht noch neunzehn Sekunden. |
-| 12 | pointe | Der Blitzer spuckt einen meterlangen Strafzettel auf Rüdigers Dach. Kameraschwenk auf Sultans Kennzeichen: RÜD 56. Sultan 1 : 0 | Geblitzt werden sie trotzdem. Beide Autos haben Rüdigers Kennzeichen. |
-| 13 | ham3 | Rüdiger rennt in die Kamera | R |
+| 9 | blick | Gleichauf, Blickduell durch die offenen Fenster, Zeitlupe. Sultan schaut nur zu Rüdiger | Sultan schaut nicht auf die Straße. Die Straße schaut auf ihn. |
+| 10 | gang | Hand am Schalthebel, Rad dreht durch, BMW schießt vor | Sultan schaltet in den zweiten Gang. Bis jetzt war das der erste. |
+| 11 | ueberholt | Corsa zieht seitlich vorbei, Blinker in Großaufnahme | Rüdiger überholt ihn. Er blinkt dabei. |
+| 12 | rennen | Tief von vorn, hinter beiden rollt sich die Straße auf, Blick in den Rückspiegel | Hinter ihnen rollt sich die Straße auf. |
+| 13 | bremsen | Fuß sucht das Pedal. Der Corsa bremst mit Hausschuh, der BMW driftet quer | Nur ans Bremsen hat keiner gedacht. |
+| 14 | pointe | Der Blitzer spuckt einen meterlangen Strafzettel auf Rüdigers Dach. Schwenk auf Sultans Kennzeichen: RÜD 56. Sultan 1 : 0 | Geblitzt werden sie trotzdem. Beide Autos haben Rüdigers Kennzeichen. |
+| 15 | ham3 | Rüdiger rennt in die Kamera | R |
+
+Fassung 2 (Entwurf): länger als 60 Sekunden, ohne „wieder gestern“, Schnitt etwa alle 2 Sekunden.
