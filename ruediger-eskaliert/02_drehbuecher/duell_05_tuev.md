@@ -1,4 +1,4 @@
-# Duell 5: Der TÜV (Entwurf, wartet auf Freigabe)
+# Duell 5: Der TÜV (freigegeben)
 
 Ein Ziel: Beide brauchen heute eine neue Plakette. **Rüdiger gewinnt zum ersten Mal, 4 : 1.** R = „Das ham wa gleich.“
 Herkunft: Mäher und Turbine = aus Duell 1. Ordner = man sieht, wie er sie einlädt, dazu Rückblende. Flammen und Red Bull = aus Duell 1.
