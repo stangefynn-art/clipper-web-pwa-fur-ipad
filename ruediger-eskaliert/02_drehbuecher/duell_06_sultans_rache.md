@@ -1,4 +1,4 @@
-# Duell 6: Sultans Rache (fünfte Handlung, wartet auf Freigabe)
+# Duell 6: Sultans Rache (freigegeben)
 
 Ein Ziel: Rüdiger will seinen Corsa vor der Schrottpresse retten. R = „Das ham wa gleich.“ S = „Juckt mich nicht, Bruder.“
 Herkunft: Kran = Laster mit Aufschrift SCHROTTPLATZ, steht ab Bild 1 hinten in der Straße. Turbine und sechster Gang = Duell 1. BMW = seit Duell 5 beim Abschleppdienst. Stecker = Kabel des Magneten, ab Bild 3 groß zu sehen. Bus = Vorgabe.
@@ -24,3 +24,7 @@ Verworfen: Zwerg, Haus weggeschleppt, Corsa geklaut, Blitzerfoto. Die Rache muss
 | 16 | Der BMW fällt vom Himmel und landet sauber auf vier Reifen neben Sultan. Der steigt ein, ohne hinzusehen, Ding. Sultan 5 : 1 | Und was fällt da noch vom Himmel? Sultans BMW. Frisch vom Abschleppdienst. Das war der Plan. Punkt für Sultan. |
 | 17 | NÄCHSTE FOLGE: Rüdiger mit dem Würfel unterm Arm an der Haltestelle, der Bus driftet quer heran, Tür auf, Ding | In der nächsten Folge fährt Rüdiger Bus. Der Busfahrer ist Sultan. |
 | 18 | Rüdiger rennt in die Kamera | R |
+
+## Wie der Corsa zurückkommt (Vorgabe: Rüdiger bekommt ihn wieder)
+
+Vorschlag für das Ende der Bus-Folge: Rüdiger trägt den Würfel die ganze Fahrt auf dem Schoß, angeschnallt. Sultan driftet den Bus so hart, dass der Würfel hinausfliegt, den Berg hinunterspringt und sich bei jedem Aufprall ein Stück weiter entfaltet. Unten rollt ein fertiger, leicht verbeulter Corsa vor Rüdigers Haus. Erzähler: „Der Corsa ist wieder ganz. Fast. Und TÜV hat er immer noch. Punkt für Rüdiger.“ Stand danach 5 : 2.
