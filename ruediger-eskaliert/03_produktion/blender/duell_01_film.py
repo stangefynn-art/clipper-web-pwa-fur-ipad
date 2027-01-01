@@ -251,7 +251,7 @@ def schalten(name, bmw, n0, n1, dz, v, y0, dc, db, aussen, tk_=1.02):
         return u
     return f_
 def a2(f,k,t,Y,q,di): k((3.5,f.yc-3.2+2.0*q,.62),(.35,f.yc+.7,1.25),21,-.06,.022+stoss(t,k.z1,.06),t)
-def a3(f,k,t,Y,q,di): f.FL.visible_glossy = False; f.aufheller((-4.0,f.yb-2.5,3.0),(-1.25,f.yb,.8),170); k((-3.9,f.yb+4.4-1.2*q,.55),(-.9,f.yb+.6,.85),20,.06,.024+stoss(t,k.z1,.06),t)
+def a3(f,k,t,Y,q,di): f.FL.visible_glossy = False; f.aufheller((-4.0,f.yb-2.5,3.0),(-1.25,f.yb,.8),55); k((-3.9,f.yb+4.4-1.2*q,.55),(-.9,f.yb+.6,.85),20,.06,.024+stoss(t,k.z1,.06),t)
 def a4(f,k,t,Y,q,di): k((.25*sin(t*2),min(f.yc,f.yb)-5.4,.50),(.15,Y+.5,1.25),20,.06*sin(t*3),.022+stoss(t,k.z1,.06),t)
 def a5(f,k,t,Y,q,di): b = f.b; b.haltung(.0); b.F.K.rotation_euler = (-.1,0,.75); lacht(b.F,t,1,-.2); di(b.F,t,k.z1+.55,0,.7); f.aufheller((-.2,f.yb-4.5,2.6),(-1.0,f.yb,1.0),170); k((.55,f.yb-4.1-.9*q,.95),(-.75,f.yb+.9,1.10),25,-.05,.018+stoss(t,k.z1,.05),t)
 V_,H_V,H_H = None,-.045,.055   # Hebel nach vorn und nach hinten
@@ -348,7 +348,7 @@ def ende():
     wohnzimmer(); quader((0,-5.6,2.1),(8.4,.1,4.2),mat('w_tapete',(.50,.34,.12),.85),None,0); [quader((-3.9+.6*i,-5.54,2.1),(.26,.012,4.2),mat('w_streif',(.62,.45,.18),.85),None,0) for i in range(14)]; quader((0,-5.15,.25),(2.9,.62,.50),farbe('holz'),None,.03); [quader((x,-4.83,.25),(1.1,.02,.36),mat('schub',(.40,.20,.07),.6),None,.01) for x in (-.65,.65)]; D = DA['ende']; s1 = satz('ende',1); z1 = s1-.95; z2 = s1+.15; z3 = D-.95; TV = gelenk('TVO',None,(0,-4.9,1.55)); TV.rotation_euler[2] = pi; g,A = fernseher(TV); SO = gelenk('Sofa',None,(-.35,.2,0)); SO.scale = (1.15,)*3; sofa_(SO); R = ruediger(4,.3); R.w.scale = (.86,)*3; S = sultan(.98); k = Kam(28); L = flaeche((0,-4.4,1.8),(0,1,1.4),120,2.2,(.55,.78,1)); di = Ding()
     def u(t):
         n = schnitt_(t,z1,z2,z3); A.scale = (1+.06*sin(t*9),)*3; R.ort(-.35,.02,.02,0); sitzen(R); [a.setze(((a.s*.40,0,1.24),(a.s*.62,-.26,1.0),(a.s*.34,-.60,.86))) for a in R.arme]; S.ort(1.45,2.05,.0,-.10); verschraenkt(S); bl = e(t,z3+.05,z3+.3); R.K.rotation_euler = (0,0,.95*bl); S.K.rotation_euler = (-.05*(1-bl),0,-.75*bl); S.mund(0,0,1); di(S,t,z3+.55,0,.8); L.data.energy = 120*(1+.15*sin(t*13))
-        if n in (0,2): q = e(t,0,z1) if n == 0 else e(t,z2,z3); k((.05,-1.7-.35*q-(.5 if n == 2 else 0),1.62),(0,-4.9,1.55),26,0,.002,t)
+        if n in (0,2): q = e(t,0,z1) if n == 0 else e(t,z2,z3); k((.05,-.55-.35*q-(.4 if n == 2 else 0),1.55),(0,-4.9,1.20),27,0,.002,t)
         else: q = e(t,z1,z2) if n == 1 else e(t,z3,D); k((.62,-4.15+.3*q,1.60),(.47,1.0,1.38),27 if n == 1 else 30,0,.003,t)
     return u
 BAU = {'fenster':fenster,'sultan':auftritt,'plan':plan_,'knopf':nahe('knopf',(-1.72,-.35,.03),.10,0,lambda: tags(lambda: gasse(False))),'test':test,'vier':vier,'maeher':maeher,'dose':dose,'turbine':turbine_,'los':los,'gang2':gang2,'gang3':gang3,'gang4':gang4,'gang5':gang5,'gang6':gang6,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'wucht':wucht,'vorne':vorne,'kurve':kurve,'pointe':pointe,'ende':ende,'ham3':nahe('ham3',(-1.75,-2.6,.05),.10,4,lambda: tags(lambda: gasse(False)),True)}

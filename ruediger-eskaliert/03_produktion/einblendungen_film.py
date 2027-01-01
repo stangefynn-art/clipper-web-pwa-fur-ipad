@@ -78,7 +78,7 @@ def bild(t):
         k = min(1,(t-L['ende'][0])/.25); k = 1-(1-k)**3; d = ImageDraw.Draw(im); o = int(190*k); d.rectangle((0,0,W,o),fill=AU); d.rectangle((0,1920-int(330*k),W,1920),fill=AU); d.rectangle((0,o,W,o+10),fill=OR); d.rectangle((0,1920-int(330*k)-10,W,1920-int(330*k)),fill=OR); lege(im, schild('NÄCHSTE FOLGE',NEXT,OR), 540, 1720+400*(1-k), .92, 0)
     for a,b,w in P['worte']:
         if a <= t < b:
-            ham = any(x-.05 <= t < y for x,y in HAM); v = ham or w in ENDE; q = min(1,(t-a)/.09); s = .72+.40*q-.12*max(0,min(1,(t-a-.09)/.08)); g = 210 if ham and w == 'gleich.' else 178 if ham else 164 if v else 142; g = min(g, 142*960/max(1,F(142).getlength(w))); x = 540+(8*math.sin(t*90) if ham and w == 'gleich.' and t-a < .5 else 0); txt(ImageDraw.Draw(im), (x,1465), w, F(g*s), OR if v else CR, 17); break
+            ham = any(x-.05 <= t < y for x,y in HAM); v = ham or w in ENDE; q = min(1,(t-a)/.09); s = .72+.40*q-.12*max(0,min(1,(t-a-.09)/.08)); g = 210 if ham and w == 'gleich.' else 178 if ham else 164 if v else 142; g = min(g, 142*900/max(1,F(142).getlength(w))); x = 540+(8*math.sin(t*90) if ham and w == 'gleich.' and t-a < .5 else 0); txt(ImageDraw.Draw(im), (x,1465), w, F(g*s), OR if v else CR, 17); break
     im = blitz(im,t,L['komet'][1]-.62 if 'komet' in L else 1e9,.16,.6,(255,246,228)); r = P['dauer']-t
     return Image.alpha_composite(im, Image.new('RGBA',(W,H_),(0,0,0,int(255*min(1,max(0,(.17-r)/.10)))))) if r < .17 else im
 if __name__ == '__main__':
