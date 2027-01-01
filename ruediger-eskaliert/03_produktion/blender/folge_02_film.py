@@ -86,7 +86,7 @@ def stuhl():
         Y = y(t); an = e(t,t0+.2,t0+1.0); ys = lambda q: y(q)+30-31.5*e(q,t0+.7,D-.1); p(t,y,ys,.75,-.95,v(t)); P(t,Y); h = e(t,.30,.62)
         if t < t0: p.R.w.location = (0,-.75*(1-h)-.02,.16-.16*(1-h)+.35*sin(pi*h)); [setattr(b,'rotation_euler',(-1.35*h,0,0)) for b in p.R.beine]; p.C.location.z = .02-.05*sin(pi*e(t,.6,.8)); p.R.strähne.rotation_euler = (.2*math.exp(-max(0,t-.7)*4)*sin(t*25),0,0); [o.__setattr__('scale',(.001,)*3) for o,*_ in p.D+p.F]; [o.__setattr__('scale',(.001,)*3) for L in p.G for o in L]
         else: p.R.w.location = (0,-.02,.16); sitzen(p.R,-1.35); ho = e(t,t0+.6,t0+.85); [a.setze(armmix(((a.s*.40,0,1.24),(a.s*.62,-.10,.98),(a.s*.44,-.40,.80)),((a.s*.40,0,1.24),(a.s*.70,.05,1.55),(a.s*.74+.05*sin(t*30),.10,2.0)),ho)) for a in p.R.arme]
-        q = e(t,t0,t0+.7); k(mix((-1.2,Y-5.4,1.35),(2.7,Y-4.4,.62),q), mix((.6,Y,1.25),(.25,Y+.4,1.25),q), 30-3*q, .28*e(t,t0-.35,t0+.15)+.03*sin(t*2.2)*q, .004+.020*an, t)
+        q = e(t,t0,t0+.7); k(mix((-1.2,Y-5.4,1.35),(1.85,Y-4.5,.72),q), mix((.6,Y,1.25),(.25,Y+.4,1.25),q), 30-3*q, .28*e(t,t0-.35,t0+.15)+.03*sin(t*2.2)*q, .004+.020*an, t)
     return u
 def _jagd_(n=26):
     strasse(46,-165); A = autos(); parker(A,[(j,3.35,30-j*7.0,0) for j in range(n)]+[(j+2,-3.35,33-j*6.4,pi) for j in range(n+2)]); weg(A); return passanten(leute(),GEHER)
