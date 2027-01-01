@@ -26,7 +26,7 @@ def meter(t):
             b = c if t < c else b
         if a <= t < b:
             u = min(1, max(0, (t-a-.1)/(min(1.3,b-a-.2) if v1 > v0 else (satz('ankunft')+1.0-a if n == 'ankunft' else b-a-.4)))); v = v1 if u >= 1 or v0 == v1 else math.exp(math.log(v0+1)+(math.log(v1+1)-math.log(v0+1))*(1-(1-u)**2))-1; return ZIEL+(f'{v/1e3:,.0f} km'.replace(',','.') if v >= 1000 else f'{v:.0f} m'), v < .5
-ENDE = {s.split()[-1] for *_,s in P['saetze']}; HAM = [(a,b+.25) for *_,a,b,s in P['saetze'] if s == 'R']; tb = L['blitz'][0]+.40 if 'blitz' in L else 1e9; tf = satz('sultan')-.10
+ENDE = {s.split()[-1] for *_,s in P['saetze']}; HAM = [(a,b+.25) for *_,a,b,s in P['saetze'] if s == 'R']; tb = L['blitz'][0]+.40 if 'blitz' in L else 1e9; tf = satz('sultan')-.10 if 'sultan' in L else 1e9
 def blitz(im, t, t0, d, st, f=(255,250,240)): return Image.alpha_composite(im, Image.new('RGBA', im.size, f+(int(255*st*(1-(t-t0)/d)),))) if t0 <= t < t0+d else im
 def linien(im, t, st):
     """Tempostriche vom Rand zur Mitte."""
@@ -51,7 +51,7 @@ def bild(t):
         if a <= t < b: q = t-a; s = stempel(ort,uhr,0); br = min(1,960/s.width); k = 1+.9*max(0,1-q/.13); lege(im, s, 40+s.width*br/2+4*math.sin(q*60)*math.exp(-q*14), 250, k*br, 2.5, min(1,q/.05+.2)); break
     q = meter(t)
     if q: f = F(46); w = int(f.getlength(q[0])); d = ImageDraw.Draw(im); d.rounded_rectangle((52,328,52+w+44,408), 20, fill=(20,125,95) if q[1] else OR, outline=AU, width=6); d.text((74+w/2,367), q[0], font=f, fill=CR, anchor='mm', stroke_width=3, stroke_fill=AU)
-    if tf <= t < L['sultan'][1]: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN',NAME,LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
+    if tf <= t < L.get('sultan',(0,0))[1]: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN',NAME,LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
     im = blitz(im,t,tf,.16,.85)
     for n,v0,v1,fa in (('lauf',12,247,OR),('ueber',247,260,LI)):
         if n in L and da(n):
