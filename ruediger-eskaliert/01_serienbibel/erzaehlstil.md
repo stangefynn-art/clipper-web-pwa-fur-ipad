@@ -56,3 +56,4 @@ Vorbild, wörtlich vom Kanalinhaber: „Er will rückwärts einparken. 10 Minute
 7. Schluss immer: „Punkt für Sultan.“ oder „Punkt für Rüdiger.“
 8. Ruhige, neutrale Stimme. Ein Ziel pro Duell, jede Übertreibung braucht einen Grund.
 9. **Alles muss irgendwoher kommen.** Kein Werkzeug taucht aus dem Nichts auf: Es war schon am Auto, lag sichtbar im Bild oder wird in einer kurzen Rückblende erklärt. Vor jedem Drehbuch für jeden Gegenstand prüfen.
+10. Sultan gewinnt durch Coolness und Frechheit, nicht durch Kleinkram wie Maut oder Gebühren.

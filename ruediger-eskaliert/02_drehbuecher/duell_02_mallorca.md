@@ -13,7 +13,7 @@ Ein Ziel: Beide wollen den letzten Platz. Gebucht wird nur vor Ort. Auftritt: **
 | 7 | Beide schauen auf den Zettel, dann sich an, dann qualmen die Reifen | Also fahren sie eben nach Mallorca. |
 | 8 | Stau. Rüdiger fährt ordentlich zur Seite, Sultan schießt durch die Gasse | Stau. Rüdiger bildet vorbildlich eine Rettungsgasse. Sultan findet das sehr nett von ihm. |
 | 9 | Der Rasenmäher aus Duell 1 sitzt noch vorne am Corsa. Rückblende, 1 Sekunde: Garage, Seil ziehen, Werkbank weg. Dann zieht er am Seil und fräst sich in den Berg | Jetzt kommen die Alpen. Außenrum würde Stunden dauern. Doch Rüdiger hat ja noch den Rasenmäher dran. |
-| 10 | Der Tunnel ist fertig. Sultan lehnt am Ausgang am BMW und hält nur die offene Hand hin, Autos stehen Schlange | Eine Stunde später ist der Tunnel fertig. Und Sultan kassiert schon die Maut. |
+| 10 | Rüdiger kommt staubig aus dem fertigen Tunnel. Oben driftet Sultan einhändig die verschneite Serpentine herunter, Brille macht Ding, seine Reifen lösen eine Lawine aus. Er rutscht lässig vor ihr her, sie begräbt den Tunnelausgang samt Corsa. Nur Rüdigers Kopf schaut heraus | Eine Stunde später ist der Tunnel fertig. Doch Sultan fährt einfach oben drüber. Quer. Der Tunnel ist jetzt eher zu. |
 | 11 | Hafen, die Fähre legt ab, das Meer liegt offen da | Die letzte Fähre ist weg. Eigentlich ist das Rennen hier vorbei. |
 | 12 | Gesicht ganz nah | R |
 | 13 | Rückblende, 1 Sekunde: die Turbine bläst das Garagentor weg. Dann Turbine an, der Corsa rast übers Wasser | Doch Rüdiger hat ja noch seine Geheimwaffe. |
