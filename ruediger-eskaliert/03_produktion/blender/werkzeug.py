@@ -10,6 +10,7 @@ def raus(t, a, b): x = min(1, max(0, (t-a)/(b-a))); return 1-(1-x)**3           
 def rein(t, a, b): x = min(1, max(0, (t-a)/(b-a))); return x**3
 def mix(a, b, q): return tuple(x+(y-x)*q for x, y in zip(a, b))
 class Kam:
+    nr = 0   # Nummer der laufenden Kameraeinstellung; wechselt sie, verschmiert der Umschnitt nicht
     def __init__(s, brenn=35, blende=None): s.o = kamera((0,-5,1), (0,0,1), brenn, blende); s.c = s.o.data
     def __call__(s, ort, ziel, brenn=None, rolle=0, wackel=0, t=0, fokus=None):
         w = Vector((sin(t*71)+sin(t*113), sin(t*97), sin(t*83)+sin(t*131)))*wackel; s.o.location = Vector(ort)+w; r = (Vector(ziel)+w*.6-s.o.location).to_track_quat('-Z','Y').to_matrix().to_euler(); s.o.rotation_euler = r
@@ -372,12 +373,14 @@ def haupt(SCHNITTE):
         obs = list(s.objects)
         for i in soll:   # Pose bei i und i+-1 als Schlüsselbilder: ergibt echte Bewegungsunschärfe
             t = i/FPS-a; posen = []
+            nrn = []
             for j in (-1, 0, 1):
-                u(max(0, t+j/FPS)); posen.append([(o.location.copy(), o.rotation_euler.copy(), o.scale.copy()) if o.rotation_mode != 'QUATERNION' else None for o in obs])
+                u(max(0, t+j/FPS)); nrn.append(Kam.nr); posen.append([(o.location.copy(), o.rotation_euler.copy(), o.scale.copy()) if o.rotation_mode != 'QUATERNION' else None for o in obs])
             u(t)
             for o in obs: o.animation_data_clear() if o.animation_data else None
             for o, p0, p1, p2 in zip(obs, *posen):
                 if p1 is None: continue
+                if o.type == 'CAMERA': p0,p2 = (p0 if nrn[0] == nrn[1] else p1),(p2 if nrn[2] == nrn[1] else p1)
                 for k_, pfad in enumerate(('location','rotation_euler','scale')):
                     if any(abs(x-y) > 1e-5 for x, y in zip(p0[k_], p1[k_])) or any(abs(x-y) > 1e-5 for x, y in zip(p2[k_], p1[k_])):
                         if (Vector(p2[k_])-Vector(p1[k_])).length > 6 and pfad == 'location' and o.parent: continue
