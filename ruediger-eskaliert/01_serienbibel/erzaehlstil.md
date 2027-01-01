@@ -42,3 +42,16 @@ Fester Schluss: "Rüdiger muss [nächste Aufgabe]. [Ort] zittert." Danach Rüdig
 - **Look:** Fotomaterialien, volle Umgebung, echtes Tageslicht. Maßstab sind die Bilder aus `03_produktion/blender/umgebung.py`.
 - **Ablauf:** erst Standbilder zeigen, dann bewegen.
 - **Rüdigers Satz ist fertig:** `03_produktion/ton/aufnahmen/das_ham_wa_gleich.wav`, in allen Folgen gleich. Flott, fast auf einer Tonhöhe, am Ende sanft fallend. Nicht dehnen, nicht zusätzlich betonen.
+
+## GILT AB JETZT: Kommentator-Stil (Vorgabe des Kanalinhabers, ersetzt „Erzähler, ein Beamter“)
+
+Vorbild, wörtlich vom Kanalinhaber: „Er will rückwärts einparken. 10 Minuten später ... Wer kommt denn da? Es ist Sultan. Rüdiger war vielleicht zuerst da, doch Sultan ist nun mal Sultan. Rüdiger ist verärgert und versucht, Sultan abzuschleppen. Sultan zieht die Handbremse. Doch Rüdiger hat noch seine Geheimwaffe. Die Handbremse ist fest, der Parkplatz eher weniger. Er stoppt vor seinem Haus, eigentlich optimal, doch Sultan steht schon in der Lücke. Punkt für Sultan.“
+
+1. Der Erzähler kommentiert live, was gerade passiert, und führt von Szene zu Szene. Bindewörter: doch, also, eigentlich, vielleicht, eher weniger.
+2. Zeitsprünge als Gag: „10 Minuten später ...“, während man sieht, warum es dauert.
+3. Auftritt immer mit Frage und Antwort: „Wer kommt denn da? Es ist Sultan.“
+4. Untertreiben: „eher weniger“, „eigentlich optimal“.
+5. Die Gefühle der beiden kurz benennen: „Rüdiger ist verärgert.“
+6. Rückblenden von ein bis zwei Sekunden, wenn etwas aus dem Nichts kommt (Turbine: wie er sie geklaut hat).
+7. Schluss immer: „Punkt für Sultan.“ oder „Punkt für Rüdiger.“
+8. Ruhige, neutrale Stimme. Ein Ziel pro Duell, jede Übertreibung braucht einen Grund.
