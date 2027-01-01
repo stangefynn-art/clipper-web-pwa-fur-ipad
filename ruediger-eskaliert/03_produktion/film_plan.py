@@ -22,6 +22,13 @@ FILM3 = [('flur',1.05,.20,'Rüdiger muss die Glühbirne im Flur wechseln.|In vie
  ('tragen',.35,.55,'Rüdiger trägt den Leuchtturm nach Hause.|Sultan fährt ohne Licht.|Er hat ja jetzt welches.'),('dreh',.35,.95,'Der Leuchtturm passt nicht ganz.|Rüdiger dreht ihn trotzdem rein.'),('ham2',.38,.10,'R'),
  ('dunkel',.35,.80,'In ganz Deutschland geht das Licht aus.|Nur in seinem Flur nicht.'),('schiff',.60,.60,'Ein Schiff hält sich an den Leuchtturm.|Es kommt jetzt auch.'),('schwester',.40,.60,'Um Punkt acht ist es im Flur hell.|Seine Schwester braucht eine Sonnenbrille.|Sultan verkauft welche.'),
  ('pointe',.50,1.05,'Die alte Glühbirne war gar nicht kaputt.|Sultan lädt mit Rüdigers Strom seinen Roller.'),('ende',.35,.15,'In der nächsten Folge muss Rüdiger den Rasen mähen.'),('ham3',.35,.72,'R')]
+DUELL1 = [('test',.60,.35,'Rüdiger testet, wie schnell sein Opel Corsa auf hundert ist.|Er braucht neunzehn Sekunden.|Das ist sein Rekord.'),('sultan',1.75,.65,'Das ist Sultan.|Sein BMW braucht vier.'),('knopf',.85,.15,'R'),
+ ('maeher',.35,.55,'Rüdiger baut den Motor vom Rasenmäher ein.|Jetzt mäht der Corsa auch.'),('dose',.35,.75,'Sultan kippt Energydrink in den Tank.|Der BMW hat jetzt Herzrasen.'),('turbine',.35,.70,'Rüdiger hat jetzt eine Turbine vom Flughafen.|Das Flugzeug braucht ja nur eine.'),('ham2',.38,.10,'R'),
+ ('los',1.0,.80,'Der Corsa ist sofort auf hundert.|Die Brille kommt später nach.'),('rennen',.35,.95,'Hinter ihnen rollt sich die Straße auf.'),('erde',.35,.80,'Beide sind jetzt so schnell, dass wieder gestern ist.'),('gestern',.70,.55,'Da steht der Rüdiger von gestern.|Der braucht noch neunzehn Sekunden.'),
+ ('pointe',.60,1.15,'Geblitzt werden sie trotzdem.|Beide Autos haben Rüdigers Kennzeichen.'),('ham3',.35,.72,'R')]
+DUELL2 = [('packen',.50,.35,'Sultan fährt in den Urlaub nach Mallorca.|Er hat eine Badehose dabei.'),('auftritt',1.75,.75,'Das ist Rüdiger.|Er hat alles andere dabei.'),('wette',.40,.55,'Am Pool ist nur noch eine Liege frei.'),('knopf',.85,.15,'R'),
+ ('stau',.35,.60,'Auf der Autobahn ist Stau.|Rüdiger bildet eine Rettungsgasse.|Sultan sagt danke.'),('alpen',.35,.60,'Rüdiger fährt über die Alpen.|Nicht über den Pass.|Über die Alpen.'),('laster',.35,.50,'Sultan parkt auf einem Lastwagen.|Das spart Sprit.'),('hafen',.45,.55,'Im Hafen legt gerade die letzte Fähre ab.|Sultan hat Rüdigers Ticket.'),('ham2',.38,.10,'R'),
+ ('meer',.35,.60,'Rüdiger fährt einfach weiter.|Der Corsa hat ja Winterreifen.'),('insel',.35,1.0,'Nur die Bremsen sind jetzt nass.|Mallorca liegt seitdem vor Afrika.'),('liege',.45,.35,'Rüdiger ist als Erster am Pool.|Er reserviert die Liege mit seinem Handtuch.'),('pointe',.55,1.2,'Unter dem Handtuch liegt schon Sultan.'),('ham3',.35,.72,'R')]
 def laut(a): return a*(.11/max(1e-6, np.sqrt((a[abs(a) > .02]**2).mean())))
 def lies(p, rate=SR):
     w = wave.open(str(p)); a = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, w.getnchannels()).mean(1)/32768; q = w.getframerate(); return np.interp(np.arange(0,len(a),q/rate), np.arange(len(a)), a)
@@ -51,7 +58,7 @@ def zeiten(woerter, W, n):
         else: i += 1
     return Z
 if __name__ == '__main__':
-    ein, aus = map(pathlib.Path, sys.argv[1:3]); FILM = {'2':FILM2,'3':FILM3}.get((sys.argv[3:]+['1'])[0],FILM); aus.mkdir(parents=True, exist_ok=True); R = lade(); t = 0; T = []; S = []; U = []; SA = []; info = []
+    ein, aus = map(pathlib.Path, sys.argv[1:3]); FILM = {'2':FILM2,'3':FILM3,'d1':DUELL1,'d2':DUELL2}.get((sys.argv[3:]+['1'])[0],FILM); aus.mkdir(parents=True, exist_ok=True); R = lade(); t = 0; T = []; S = []; U = []; SA = []; info = []
     for n,vor,nach,text in FILM:
         a0 = t; t += vor; saetze = text.split('|'); woerter = [w for s in saetze for w in s.split()]
         if not text: t = round((t+nach)*24)/24; S.append((n,round(a0,4),round(t,4))); continue

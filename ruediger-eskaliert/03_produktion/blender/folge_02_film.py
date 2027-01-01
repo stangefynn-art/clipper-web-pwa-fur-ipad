@@ -233,5 +233,5 @@ def pointe():
     return u
 ende2 = lambda: ende('GLÜHBIRNE','NOCH 4 MINUTEN',True)
 BAU2 = {'tor':tor,'sultan':auftritt,'ampel':ampel,'knopf':nahe('knopf',(1.35,-10.9,0),.05,0,lambda: (strasse(),ampelmast(3.4,-10.6))),'moebel':moebel,'stuhl':stuhl,'wasch':wasch,'baecker':baecker,'ham2':ham2,'erde':erde_,'wueste':wueste,'mauer':mauer,'dschungel':dschungel,'eis':eis,'meer':meer_,'stopp':stopp,'pointe':pointe,'ende':ende2,'ham3':ham3}
-SCHNITTE = [(n,a,b,BAU2[n]) for n,a,b in PLAN['schnitt']]
+SCHNITTE = [(n,a,b,BAU2[n]) for n,a,b in PLAN['schnitt'] if n in BAU2]
 if __name__ == '__main__': werkzeug.haupt(SCHNITTE)
