@@ -9,7 +9,7 @@ Musik: selbst gemacht. Sultan = wummernder Bass. Rüdigers Deutschrap = Bass und
 | 1 | Schlafzimmer, 22:00 Uhr, Schlafmütze, Rüdiger macht das Licht aus | Es ist zehn Uhr abends. Rüdiger möchte einfach nur schlafen. |
 | 2 | Gleiches Bild, 22:10 Uhr, Augen offen, Bett und Gebiss im Wasserglas hüpfen im Takt | Zehn Minuten später ... möchte er immer noch schlafen. |
 | 3 | Rollladen hoch: Der BMW steht vor der Tür, Kofferraum voller Boxen, lila Licht, Standbild, Ding | Wer macht denn da so einen Krach? Es ist Sultan. |
-| 4 | Rüdiger im Bademantel am Fenster schimpft und zeigt auf die Uhr, man hört nur Bass. Sultan nickt im Takt, sein Kopf bleibt cool | Rüdiger beschwert sich. Doch Sultan hört ihn nicht. Er hört nur den Bass. |
+| 4 | Rüdiger im Bademantel am Fenster schimpft und zeigt auf die Uhr, man hört nur Bass. Sultan nickt im Takt, sein Kopf bleibt cool | Rüdiger beschwert sich. Doch Sultan hört ihn nicht. Er hört nur den Bass. **Sultan: „Juckt mich nicht, Bruder.“** |
 | 5 | Knopf zu | R |
 | 6 | Rüdiger stellt seine alte Stereoanlage ins Fenster, drückt Play und nickt völlig ernst mit. Sultan schiebt kurz die Brille hoch | Rüdiger ist verärgert. Er antwortet mit Deutschrap. |
 | 7 | Sultan dreht mit einem Finger auf, die Fensterscheiben zittern | Sultan dreht auf. |

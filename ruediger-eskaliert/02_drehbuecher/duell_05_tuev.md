@@ -12,7 +12,7 @@ Herkunft: Mäher und Turbine = aus Duell 1. Ordner = man sieht, wie er sie einl�
 | 5 | Knopf zu | R |
 | 6 | Sultan rast mit Flammen durch die Stadt, Rüdiger fährt 30, die Ordner sind angeschnallt | Sultan fährt zum TÜV. Rüdiger fährt vorsichtig zum TÜV. |
 | 7 | Prüfhalle, Sultan driftet auf die Hebebühne | Sultan ist zuerst da. Natürlich. |
-| 8 | Prüfer stempelt: lila Licht, Flammen, Red Bull im Tank. Jeder Stempel lässt die Halle beben | Das Licht ist nicht eingetragen. Die Flammen sind nicht eingetragen. |
+| 8 | Prüfer stempelt: lila Licht, Flammen, Red Bull im Tank. Jeder Stempel lässt die Halle beben | Das Licht ist nicht eingetragen. Die Flammen sind nicht eingetragen. **Sultan: „Juckt mich nicht, Bruder.“** |
 | 9 | Sultan nimmt die Arme hoch, Brille macht Ding, der Prüfer stempelt ihm auf die Brille | Sultan versucht es mit Aura. Die ist auch nicht eingetragen. |
 | 10 | Der Corsa rollt herein, Mäher vorne, Turbine oben, Prüfer lässt den Stempel fallen | Jetzt kommt Rüdiger. Mit Rasenmäher und Flugzeugturbine. Eigentlich hoffnungslos. |
 | 11 | Gesicht ganz nah | R |
@@ -23,4 +23,4 @@ Herkunft: Mäher und Turbine = aus Duell 1. Ordner = man sieht, wie er sie einl�
 | 16 | Plakette drauf, Konfetti aus dem Locher. Rüdiger verzieht keine Miene. Sultan 4 : 1 | Punkt für Rüdiger. Sein erster. |
 | 17 | Der BMW wird hinter Sultan abgeschleppt. Sultan steht reglos da, sein halbes Grinsen verschwindet langsam | Sultan hat verloren. Das kennt er noch gar nicht. |
 | 18 | Rüdiger fährt mit 30 an ihm vorbei | R |
-| 19 | Sultan dreht langsam den Kopf in die Kamera, Brille macht Ding, hart auf Schwarz, riesige Schrift: **SULTAN WILL RACHE** | (nur ein tiefer Schlag) |
+| 19 | Sultan dreht langsam den Kopf in die Kamera, Brille macht Ding, hart auf Schwarz, riesige Schrift: **SULTAN WILL RACHE**, tiefer Schlag | **Sultan, leise: „Das juckt mich, Bruder.“** |

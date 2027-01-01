@@ -7,7 +7,7 @@ Ein Ziel: Rüdiger will seine Lücke zurück. R = „Das ham wa gleich.“
 | 1 | Alle Straßen voll, eine Lücke, Rüdiger blinkt | In der ganzen Stadt ist nur noch ein Parkplatz frei. Und Rüdiger hat ihn gefunden. |
 | 2 | Er stellt Sitz, Spiegel und Lenkrad ein | Er will rückwärts einparken. Zehn Minuten später ... will er immer noch rückwärts einparken. |
 | 3 | Motorsound, Driften, quer in die Lücke, Standbild, Ding | Doch wer kommt denn da? Es ist Sultan. |
-| 4 | Sultan verschränkt die Arme, halbes Grinsen | Rüdiger war vielleicht zuerst da. Doch Sultan ist nun mal Sultan. |
+| 4 | Sultan verschränkt die Arme, halbes Grinsen | Rüdiger war vielleicht zuerst da. Doch Sultan ist nun mal Sultan. **Sultan: „Juckt mich nicht, Bruder.“** |
 | 5 | Rüdiger öffnet den Kofferraum: Warndreieck, Verbandskasten und Abschleppseil, alles ordentlich sortiert. Er knotet das Seil an den BMW | Rüdiger ist verärgert. Er versucht, Sultan abzuschleppen. |
 | 6 | Knopf zu | R |
 | 7 | Sultan zieht mit einem Finger die Handbremse. Der Corsa zieht, die Reifen qualmen | Sultan zieht die Handbremse. |
