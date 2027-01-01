@@ -6,11 +6,21 @@ from wagen import *
 from szenen import gisela
 from corsa_e import CorsaE, M4, abtrennen
 Corsa,Bmw = CorsaE,M4
+def abendhimmel(st=1.15):
+    """Sonnenuntergang aus Farbverläufen: Glut am Horizont hinter den Wagen (+y), oben violett, dazu leuchtende Wolkenstreifen."""
+    w = bpy.data.worlds.new('Abend'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; N,V = nt.nodes,nt.links.new; bg = next(n for n in N if n.type == 'BACKGROUND'); bg.inputs[1].default_value = st; co = N.new('ShaderNodeTexCoord'); sp = N.new('ShaderNodeSeparateXYZ'); V(co.outputs['Generated'],sp.inputs[0])
+    def ramp(st_):
+        n = N.new('ShaderNodeValToRGB'); c = n.color_ramp
+        while len(c.elements) < len(st_): c.elements.new(.5)
+        for el,(q,f) in zip(c.elements,st_): el.position = q; el.color = (*f,1)
+        V(sp.outputs[2],n.inputs[0]); return n
+    a = ramp(((0,(1.0,.46,.14)),(.10,(1.0,.34,.13)),(.26,(.72,.24,.24)),(.50,(.27,.16,.34)),(1,(.07,.08,.24)))); b = ramp(((0,(.66,.40,.36)),(.12,(.50,.32,.38)),(.35,(.25,.22,.42)),(.65,(.12,.13,.32)),(1,(.06,.08,.24))))
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -.6; mr.inputs['From Max'].default_value = .7; V(sp.outputs[1],mr.inputs[0]); mi = N.new('ShaderNodeMixRGB'); V(mr.outputs[0],mi.inputs[0]); V(b.outputs[0],mi.inputs[1]); V(a.outputs[0],mi.inputs[2])
+    ma = N.new('ShaderNodeMapping'); ma.inputs['Scale'].default_value = (1.3,1.3,9); V(co.outputs['Generated'],ma.inputs[0]); no = N.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 2.2; no.inputs['Detail'].default_value = 6; V(ma.outputs[0],no.inputs['Vector']); wr = N.new('ShaderNodeMapRange'); wr.inputs['From Min'].default_value = .52; wr.inputs['From Max'].default_value = .70; wr.inputs['To Max'].default_value = .75; V(no.outputs[0],wr.inputs[0]); wo = N.new('ShaderNodeMixRGB'); V(wr.outputs[0],wo.inputs[0]); V(mi.outputs[0],wo.inputs[1]); wo.inputs[2].default_value = (1.0,.52,.34,1); V(wo.outputs[0],bg.inputs[0])
 def abend(nacht=False):
     """Tiefe Abendsonne die Straße entlang, nasser Asphalt mit Pfützen."""
-    himmel('himmel_abend.jpg',HIMMEL_A,1.25); LI = sonne((0,0,0),8.5,(1,.62,.32),.02); LI.rotation_euler = Vector((.05,.90,-.34)).to_track_quat('-Z','Y').to_euler()
+    abendhimmel(); LI = sonne((0,0,0),8.5,(1,.62,.32),.02); LI.rotation_euler = Vector((.05,.90,-.34)).to_track_quat('-Z','Y').to_euler()
     m = foto('m_asphalt','asphalt_02',4.0,(.62,.62,.66),.30,1.0,.45,0,False,1.0); nt = m.node_tree; N,V = nt.nodes,nt.links.new; ro = principled(m).inputs['Roughness']; alt = ro.links[0].from_socket; co = N.new('ShaderNodeTexCoord'); n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .38; n.inputs['Detail'].default_value = 4; V(co.outputs['Object'],n.inputs['Vector']); k = N.new('ShaderNodeMapRange'); k.inputs['From Min'].default_value = .42; k.inputs['From Max'].default_value = .62; k.inputs['To Min'].default_value = .10; k.inputs['To Max'].default_value = .62; V(n.outputs[0],k.inputs[0]); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; V(alt,mu.inputs[0]); V(k.outputs[0],mu.inputs[1]); V(mu.outputs[0],ro)
-HIMMEL_A = 2.2
 stadt.licht = abend
 def stadt_(frei=()):
     """Innenstadt zum Fahren, Richtung -y. frei: (Seite, von, bis) ohne geparkte Autos."""
@@ -105,7 +115,7 @@ def feuerkulisse():
     strasse(46,-165); A = autos(); parker(A,[(j,3.35,30-j*7.0,0) for j in range(7)]+[(j+2,-3.35,33-j*6.4,pi) for j in range(7)]); weg(A); c = Corsa(); g,F,fl = dachturbine(c); return c,lambda t: (c(-.2,-5.6,t,0),setattr(c.A,'rotation_euler',(.008*sin(t*71),.008*sin(t*83),0)),F.__setattr__('rotation_euler',(0,t*30,0)),fl(t,.5,2.4))
 def los():
     """Start. Brille und Klorolle bleiben in der Luft stehen und kommen später nach."""
-    P = stadt_(((1,-13,2),)); linie(); c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw('RÜD 56'); D = DA['los']; s0,s1 = satz('los'),satz('los',1); tk = s0-.12; tz = s1+1.0; BR = brille_(); KR = gelenk('Rolle2'); zylinder((0,0,0),.13,.20,mat('haekel',(1,.35,.55),.9),KR); kugel((0,0,.12),(.12,.12,.10),mat('haekel',(1,.35,.55),.9),KR); GS = [quader((0,0,0),(.34,1,.02),glut('strasse_gl',(1,.25,.03),5),None,0) for _ in range(2)]; DR = [welle_ring() for _ in range(2)]; sp = Spur(n=60,hinten=2.0); rn = random.Random(2); PA = [(quader((0,0,0),(.22,.30,.008),mat('papier',(.90,.88,.82),.9),None,0),rn.uniform(-3,3),rn.uniform(-3,5),rn.uniform(.5,1.5)) for _ in range(18)]; k = Kam(27); yc = lambda t: 0 if t < tk else -60*(t-tk)-260*(t-tk)**2
+    P = stadt_(((1,-13,2),)); linie(); c = Corsa(); tg,F,fl = dachturbine(c); b = Bmw('RÜD 56'); D = DA['los']; s0,s1 = satz('los'),satz('los',1); tk = s0-.12; tz = s1+.62; BR = brille_(); KR = gelenk('Rolle2'); zylinder((0,0,0),.13,.20,mat('haekel',(1,.35,.55),.9),KR); kugel((0,0,.12),(.12,.12,.10),mat('haekel',(1,.35,.55),.9),KR); GS = [quader((0,0,0),(.34,1,.02),glut('strasse_gl',(1,.25,.03),5),None,0) for _ in range(2)]; DR = [welle_ring() for _ in range(2)]; sp = Spur(n=60,hinten=2.0); rn = random.Random(2); PA = [(quader((0,0,0),(.22,.30,.008),mat('papier',(.90,.88,.82),.9),None,0),rn.uniform(-3,3),rn.uniform(-3,5),rn.uniform(.5,1.5)) for _ in range(18)]; k = Kam(27); yc = lambda t: 0 if t < tk else -60*(t-tk)-260*(t-tk)**2
     def u(t):
         Y = max(-400,yc(t)); P(min(t,tk),0); d = t-tk; an = e(t,.1,tk); c(1.15,Y,t,0 if d < 0 else 60); c.A.location.z += .02*an*sin(t*80)*(d < 0); c.A.rotation_euler = (.05*an if d < 0 else -.06,.012*sin(t*70)*an,0); F.rotation_euler = (0,9*t*t,0); fl(t,.15+.5*an if d < 0 else 1.6,2.4 if d < 0 else 5); c.F.K.rotation_euler = (0,0,-.35*(1-e(t,tk-.5,tk-.2))); b(-1.15,0,t,0); b.F.K.rotation_euler = (-.10,0,.30-.75*e(t,tk+.10,tk+.30)+.6*e(t,tz,tz+.2))
         sp(t,lambda q: max(-60,yc(q)) if q > tk-.9 else 300,1.15,40,1 if 0 < d < 1.1 else .0); L = min(160,max(.01,-yc(t))) if d > 0 else .01; [(setattr(o,'location',(1.15+x*.93,1.4-L/2,.03)),setattr(o,'scale',(max(.001,1-.55*e(d,.6,1.8)) if d > 0 else .001,L,1))) for o,x in zip(GS,(-1,1))]; [druck(o,t,tk+.05*i,(1.15,.5-1.0*i,1.4),3.6,.4,(pi/2,0,0)) for i,o in enumerate(DR)]
@@ -119,7 +129,7 @@ class Fahrt:
         s.v,s.y0,s.xc,s.xb = v,y0,xc,xb; s.P = stadt_(((1,-200,60),(-1,-200,60))); s.c = Corsa(); s.tg,s.TF,s.fl = dachturbine(s.c); s.b = Bmw('RÜD 56'); s.s1,s.s2 = Spur(),Spur((.62,.45,.78),(.45,.10,1.0)); s.FL = flaeche((0,0,-50),(0,1,-50),0,1.6,(1,.82,.66))
     def Y(s, t): return s.y0-s.v*t
     def __call__(s, t, dc=lambda t: 0, db=lambda t: 0, flamme=3.4, an=1):
-        Y = s.Y(t); s.yc,s.yb = Y+dc(t),Y+db(t); s.P(t,Y); s.c(s.xc,s.yc,t,s.v,.012*sin(t*5)); s.b(s.xb,s.yb,t,s.v,.012*sin(t*6+1)); s.c.A.rotation_euler = (-.012,.010*sin(t*9),0); s.b.A.rotation_euler = (-.010,.008*sin(t*8+2),0); s.TF.rotation_euler = (0,t*60,0); s.fl(t,1,flamme); s.s1(t,lambda q: s.Y(q)+dc(q),s.xc,s.v,an); s.s2(t,lambda q: s.Y(q)+db(q),s.xb,s.v,an); s.c.F.strähne.rotation_euler = (.4+.2*sin(t*47),0,0); return Y
+        Y = s.Y(t); s.yc,s.yb = Y+dc(t),Y+db(t); s.P(t,Y); s.c(s.xc,s.yc,t,s.v,.012*sin(t*5)); s.b(s.xb,s.yb,t,s.v,.012*sin(t*6+1)); s.c.A.rotation_euler = (-.012,.010*sin(t*9),0); s.b.A.rotation_euler = (-.010,.008*sin(t*8+2),0); s.TF.rotation_euler = (0,t*60,0); s.fl(t,1,flamme); s.s1(t,lambda q: s.Y(q)+dc(q),s.xc,s.v,an); s.s2(t,lambda q: s.Y(q)+db(q),s.xb,s.v,an); s.c.F.strähne.rotation_euler = (.4+.2*sin(t*47),0,0); s.aufheller((.3,Y-6.5,4.6),(0,Y,.9),190); return Y
     def aufheller(s, ort, ziel, energie=240):
         """Weiches Licht, das mit der Kamera mitfährt, damit der schwarze Wagen Form bekommt."""
         s.FL.location = ort; s.FL.rotation_euler = (Vector(ziel)-Vector(ort)).to_track_quat('-Z','Y').to_euler(); s.FL.data.energy = energie
@@ -131,7 +141,7 @@ def greif(W, q, punkt, zz=None):
     """Rechte Hand vom Lenkrad zum Punkt im Wagen. q = 0..1"""
     F = W.F.w; f = F.scale[0]; punkt = (punkt[0],punkt[1]+.075,punkt[2]-.015); h = tuple((punkt[i]-F.location[i])/f for i in range(3)); a = W.F.arme[0]; lk = ((-.38,-.02,1.26),(-.62,-.40,1.12),(-.27,-.80,1.40)); a.setze(armmix(lk,((-.38,-.02,1.26),(-.66,-.34,1.06),h),q))
 def hebelblick(k, W, t, w=.010, zoom=0, dx=0):
-    if not hasattr(W,'LH'): W.LH = flaeche((.45,.15,1.42),(.02,-.30,.80),11,.35,(1,.80,.62)); W.LH.parent = W.A
+    if not hasattr(W,'LH'): W.LH = flaeche((.45,.15,1.42),(.02,-.30,.80),32,.35,(1,.80,.62)); W.LH.parent = W.A
     p,z = W.blick('hebel'); k(mix(p,z,.10+zoom),z,20,.03*sin(t*3)+dx,w,t)
 def rad_nah(k, x, y, seite, t, vorn=True, dist=1.75, w=.02):
     """Ganz tief neben dem Rad, Fahrbahn rast durch."""
@@ -153,7 +163,7 @@ def gang2():
     def u(t):
         Y = f(t,lambda q: 0,db); n = schnitt_(t,z1,z2); g = e(t,tg-.07,tg+.03); H.location = (0,-.07*g,-.02*g); f.b.haltung(0); greif(f.b,e(t,s0+.35,s0+.95),(.05,-.335-.07*g,.935-.01*g)); f.b.F.K.rotation_euler = (-.16,0,.1); f.b.innen(n == 0); ST(t,lambda q: f.Y(q)+db(q),f.xb,40,1.1*(n > 0),.9); [setattr(o,'scale',(.001,)*3) for L in ST.G for o in L]
         if n == 0: hebelblick(k,f.b,t,.006+stoss(t,tg,.03),.12*e(t,0,tg))
-        elif n == 1: (rad_nah(k,f.xb,f.yb,-1,t,False,2.3,.03),f.aufheller((f.xb-2.6,f.yb+.6,1.9),(f.xb-1,f.yb+1.5,.6),260))
+        elif n == 1: (rad_nah(k,f.xb,f.yb,-1,t,False,2.3,.03),f.aufheller((f.xb-2.6,f.yb+.6,1.9),(f.xb-1,f.yb+1.5,.9),70))
         else: k((.25+.3*sin(t),Y-11.6+1.2*e(t,z2,D),.60),(-.35,f.yb+1.0,1.10),29,.07*sin(t*2.2),.02+stoss(t,z2+.1,.06),t)
     return u
 def blinker(W, x):
@@ -211,7 +221,7 @@ def gang6():
     return u
 def gang7():
     """Der Hebel geht dahin, wo nur noch ein Klebezettel ist. Danach ist der Corsa ein Feuerstreif."""
-    f = Fahrt(42,40); D = DA['gang7']; s0,s1 = satz('gang7'),satz('gang7',1); tg = s0+1.25; z1 = s1+.10; z2 = s1+1.55; k = Kam(28); Z = gelenk('Klebe',f.c.A,(-.17,-.43,.99)); Z.rotation_euler = (-.25,0,-.25); quader((0,0,0),(.15,.004,.15),mat('klebe_g',(1,.80,.12),.8),Z,.002); schrift('7',(0,.005,.0),.14,mat('dunkel',DUNKEL,.15),Z,(pi/2,0,pi),.001); DR = [welle_ring() for _ in range(3)]; GS = [quader((0,0,0),(.34,1,.02),glut('strasse_gl',(1,.25,.03),5),None,0) for _ in range(2)]; dc = lambda q: 1.2-3*max(0,q-z1)-46*max(0,q-z1-.25)**2; FU = [(kugel((0,0,0),.010,leucht('funke',(1,.55,.12),14),f.c.A),random.Random(i).uniform(-1,1),random.Random(i+50).uniform(.2,1)) for i in range(14)]
+    f = Fahrt(25,40); D = DA['gang7']; s0,s1 = satz('gang7'),satz('gang7',1); tg = s0+1.25; z1 = s1+.10; z2 = s1+1.55; k = Kam(28); Z = gelenk('Klebe',f.c.A,(-.07,-.40,.985)); Z.rotation_euler = (-.25,0,-.25); quader((0,0,0),(.15,.004,.15),mat('klebe_g',(1,.80,.12),.8),Z,.002); schrift('7',(0,.005,.0),.14,mat('dunkel',DUNKEL,.15),Z,(pi/2,0,pi),.001); DR = [welle_ring() for _ in range(3)]; GS = [quader((0,0,0),(.34,1,.02),glut('strasse_gl',(1,.25,.03),5),None,0) for _ in range(2)]; dc = lambda q: 1.2-3*max(0,q-z1)-17*max(0,q-z1-.25)**2; FU = [(kugel((0,0,0),.010,leucht('funke',(1,.55,.12),14),f.c.A),random.Random(i).uniform(-1,1),random.Random(i+50).uniform(.2,1)) for i in range(14)]
     def u(t):
         Y = f(t,lambda q: max(-130+f.v*q-f.y0,dc(q)),lambda q: -.6,3.4+5*e(t,z1,z1+.3)); n = schnitt_(t,z1,z2); g = e(t,tg-.35,tg-.05); g2 = raus(t,tg,tg+.10); d = (-.13*g-.05*g2,-.05*g-.04*g2,.02*g); [setattr(o,'location',d) for o in f.c.SHO if 'material.006' not in o.name]; f.c.haltung(0); greif(f.c,e(t,s0+.20,s0+.75),(.01+d[0],-.235+d[1],.885+d[2])); f.c.F.K.rotation_euler = (.03,0,-.1); f.b.F.K.rotation_euler = (-.1,0,.9*(1-e(t,z1+.5,z1+.9))); f.c.innen(n == 0)
         for o,a,h in FU: r = max(0,t-tg); o.location = (-.13+a*.5*r,-.33+.35*h*r,.84+1.0*h*r-2.2*r*r); o.scale = (1 if 0 < r < .5 else .001,)*3

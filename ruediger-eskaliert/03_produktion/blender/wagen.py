@@ -73,7 +73,7 @@ class Spur:
         for o,p,b,c in s.D: k = math.floor(t/.8-p); t0 = (k+p)*.8; r = (t-t0)/.8; g = c*(.5+2.4*r)*(1-r)**.5*1.7*an; o.location = (x+b*(.9+.6*r)*breit,y(t0)+s.h,.14+.9*r*c*3); o.scale = (max(.001,g),)*3
         for o,p,b in s.F: r = (t/.28+p)%1; o.location = (x+(.8 if b > 0 else -.8)+.5*b*r,y(t)+s.h-.4+v*.07*r,.06+2.4*r*(1-r)*abs(b)); o.scale = (max(.001,.045*(1-r)*an),)*3
         for i,L in enumerate(s.G):
-            for j,o in enumerate(L): u = y(max(0,t-.012-.017*j)); k = max(.001,(1-j/9)*an); o.location = (x+(i-.5)*1.8,u+s.h-.3,.08+.03*sin(t*60+j)); o.scale = (.15*k,.5*k+.01,.10*k)
+            for j,o in enumerate(L): u = y(t)+.35+.62*j; k = max(.001,(1-j/9)*an); o.location = (x+(i-.5)*1.8,u+s.h-.3,.08+.03*sin(t*60+j)); o.scale = (.15*k,.75 if k > .01 else .001,.08*k)
 def turbine(e=None, ort=(0,0,0), s=1):
     """Flugzeugtriebwerk, Einlass bei -y. Gibt (Gelenk, Schaufelrad, Flamme) zurück."""
     g = gelenk('Turbine',e,ort); g.scale = (s,)*3; t = mat('fl_t',(.02,.20,.24),.3); karosse([(-1.35,.60,-.60,.60),(-1.30,.72,-.72,.72),(-.6,.80,-.80,.80),(.5,.74,-.74,.74),(1.1,.52,-.52,.52),(1.35,.44,-.44,.44)],t,g,2); ring((0,-1.34,0),.64,.07,mat('chrom',(.5,.5,.52),.2),g); zylinder((0,-1.37,0),.58,.02,mat('fl_schlund',(.02,.02,.025),.5),g,(pi/2,0,0)); F = gelenk('Schaufeln',g,(0,-1.42,0)); [quader((.31*cos(a),0,.31*sin(a)),(.46,.02,.10),mat('chrom',(.5,.5,.52),.2),F,0,(0,-a,0)) for a in [2*pi*i/12 for i in range(12)]]; kugel((0,-.03,0),(.14,.18,.14),farbe('orange'),F); ring((0,-.7,0),.80,.03,farbe('orange'),g)
