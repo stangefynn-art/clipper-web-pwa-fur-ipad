@@ -210,21 +210,29 @@ def turbine_():
         if n == 0: k(mix((-2.6,-8.0,1.6),(-2.1,-7.3,1.75),e(t,0,tb)), (.0,-.6,1.95), 22, .0, .003+.010*a+stoss(t,tb,.16), t)
         else: k(mix((NX+.5,NY-7.2,1.55),(NX+.3,NY-6.5,1.50),e(t,z1,D)), (NX-.45,NY+.5,1.35), 29, 0, .003+stoss(t,tl,.10), t)
     return u
-def schaltbild(W, neu_bei6=False, sechs=True):
-    """Kleine Tafel neben dem Schalthebel mit allen Gängen. f(n) lässt Gang n leuchten. sechs: 6 statt R unten rechts."""
-    bpy.context.view_layer.update(); M = W.A.matrix_world.inverted(); p,z = (M@Vector(q) for q in W.blick('hebel')); ort = z+(Vector((-.135,-.15,.085)) if hasattr(W,'D') else Vector((-.085,-.16,.065))); g = gelenk('Schaltbild',W.A,ort); g.rotation_euler = (p-ort).to_track_quat('Z','Y').to_euler(); quader((0,0,-.012),(.235,.175,.016),mat('tafel_s',(.010,.010,.013),.30),g,.012); quader((0,0,-.016),(.247,.187,.014),mat('zieralu',(.62,.63,.66),.25),g,.014); al = mat('bahn',(.35,.35,.38),.4); we = leucht('gang_w',(.85,.85,.90),.9); gl_ = leucht('gang_an',(1,.42,.03),9); X = (-.072,0,.072); [quader((x,0,.001),(.006,.055,.004),al,g,0) for x in X]; quader((0,0,.001),(.150,.006,.004),al,g,0); D_ = {}
-    for i,tx in enumerate(('1','2','3','4','5','6' if sechs else 'R')): o = (X[i//2],.052 if i%2 == 0 else -.052,.003); D_[i+1 if sechs or i < 5 else 9] = (schrift(tx,o,.050,we,g,(0,0,0),.002),schrift(tx,o,.072,gl_,g,(0,0,0),.003))
-    if neu_bei6: o = (.150,.052,.006); D_[6] = (None,schrift('6',o,.085,gl_,g,(0,0,0),.004)); D_['kratz'] = (None,schlauch([(.072,0,.004),(.115,.004,.006),(.150,.0,.006),(.150,.024,.006)],.004,gl_,g))
-    def f(n, kratz=False):
-        for i,(a,b) in D_.items():
-            an = kratz if i == 'kratz' else i == n; b.hide_render = not an
-            if a: a.hide_render = an
-    f.g = g; return f
+def schaltbild(W, sechs=True):
+    """Ganz normale Schaltkulisse: flache Blende rund um den Hebel, die Gangzahlen sind weiß aufgedruckt. Nichts leuchtet, nichts schwebt."""
+    c_,z_,nei = ((.045,-.365),.822,.10) if hasattr(W,'D') else ((.012,-.225),.792,.10); g = gelenk('Kulisse',W.A,(c_[0],c_[1],z_)); g.rotation_euler = (nei,0,pi); bl = mat('blende',(.014,.014,.017),.28); quader((0,0,-.012),(.200,.190,.024),bl,g,.016); quader((0,0,-.026),(.210,.200,.042),mat('blenderand',(.60,.60,.64),.25),g,.018); we = mat('aufdruck',(.92,.92,.94),.5); sl = mat('schlitz',(.0015,.0015,.002),.9); X = (-.060,0,.060)
+    [quader((x,0,.0005),(.014,.090,.003),sl,g,0) for x in X]; quader((0,0,.0005),(.134,.014,.003),sl,g,0)
+    for i,tx in enumerate(('1','2','3','4','5','6' if sechs else 'R')): schrift(tx,(X[i//2],.070 if i%2 == 0 else -.070,.002),.050,we,g,(0,0,-.45),.0012)
+    return g
+def kulblick(k, W, t, zoom=0, w=.005, ziel=(0,-.29,.845)):
+    """Von schräg oben auf Hebel und Gangzahlen, etwa aus Sicht des Fahrers."""
+    hebelblick(k,W,t); bpy.context.view_layer.update(); M = W.A.matrix_world; p = Vector((-.43,.06,1.25)); z = Vector(ziel)+Vector((0,.045,0))*(not hasattr(W,'D'))-Vector((0,.06,0))*hasattr(W,'D'); k(tuple(M@(p+(z-p)*zoom)),tuple(M@z),34,.015*sin(t*3),w,t)
 class Hebel:
     """Schalthebel beider Wagen: bewegt Knauf und rechte Hand zusammen."""
     def __init__(s, W, bmw):
         s.W,s.bmw = W,bmw; s.o = [abtrennen(W.D['Plastic'][0],(-.02,-.42,.788),(.12,-.26,.95))] if bmw else [o for o in W.SHO if 'material.006' not in o.name]; s.p = (.045,-.345,.965) if bmw else (.0,-.265,.945)
-        if bmw: g = gelenk('Knueppel',W.A); al = mat('hebelchrom',(.80,.80,.84),.12); zylinder((.045,-.375,.86),.011,.17,al,g); zylinder((.045,-.375,.785),.034,.03,al,g,bevel=.008); kugel((.045,-.375,.955),(.030,.030,.034),leucht('knauf',(.40,.10,1),1.6),g); s.o.append(g)
+        if bmw:   # Automatik-Wählhebel des Modells in die Konsole versenken
+            import numpy as np
+            bpy.context.view_layer.update(); I = W.A.matrix_world.inverted(); fi = set(W.F.w.children_recursive)
+            for o in W.A.children_recursive:
+                if o.type != 'MESH' or o in fi or o.name.startswith('Knueppel'): continue
+                M = np.array(I@o.matrix_world); n = len(o.data.vertices); v = np.empty(n*3,np.float32); o.data.vertices.foreach_get('co',v); v = v.reshape(-1,3); q = v@M[:3,:3].T+M[:3,3]; w = (q[:,0] > -.03)&(q[:,0] < .12)&(q[:,1] > -.43)&(q[:,1] < -.25)&(q[:,2] > .785)&(q[:,2] < .97)
+                if w.any(): q[w,2] = .74; R_ = np.linalg.inv(M[:3,:3]); v[w] = (q[w]-M[:3,3])@R_.T; o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
+        x,y = (.045,-.365) if bmw else (.012,-.225); g = gelenk('Knueppel',W.A); al = mat('hebelchrom',(.80,.80,.84),.12); zylinder((x,y,.875),.011,.17,al,g); kugel((x,y,.795),(.027,.027,.020),mat('manschette',(.010,.010,.012),.6),g); kugel((x,y,.968),(.033,.033,.036),leucht('knauf',(.40,.10,1),1.3) if bmw else mat('knauf_r',(.95,.42,.04),.3),g)
+        for o in s.o+([] if bmw else list(W.SHO)): o.location = (0,0,-9)   # Original-Hebel des Modells verschwindet unter der Straße
+        s.o = [g]; s.p = (x,y+.022,.980)
     def __call__(s, greift, d=(0,0,0)): [setattr(o,'location',d) for o in s.o]; s.W.haltung(0); greif(s.W,greift,tuple(a+b for a,b in zip(s.p,d)))
 def los():
     """Rote Ampel. Blickduell. Grün, und beide sind weg."""
@@ -245,8 +253,8 @@ def schalten(name, bmw, n0, n1, dz, v, y0, dc, db, aussen, tk_=1.02):
     def f_():
         f = Fahrt(v,y0); W = f.b if bmw else f.c; D = DA[name]; s0 = satz(name); tg = s0+tk_; z1 = tg+.34; H = Hebel(W,bmw); SB = schaltbild(W,sechs=bmw); k = Kam(28); k.z1,k.D = z1,D; d1 = lambda q: dc(q,z1,D); d2 = lambda q: db(q,z1,D); di = Ding(); a0,a1 = dz
         def u(t):
-            g = e(t,tg-.10,tg+.03); m = sin(pi*e(t,tg-.10,tg+.05)); d = tuple(mix(a0,a1,g)); fa = 1+1.1*e(t,z1,z1+.25); n = schnitt_(t,z1); Y = f(t,d1,d2,3.4*(fa if not bmw else 1)); f.AU(t,(.45 if not bmw else .6*fa)+.15*sin(t*31),1.2*(fa if bmw else 1)); H(e(t,s0+.02,s0+.55),d); SB(n1 if t > tg-.02 else n0); SB.g.hide_render = False; f.c.F.K.rotation_euler = (.05,0,-.1); f.b.F.K.rotation_euler = (-.16,0,.1); f.b.F.mund(0,0,1); W.innen(n == 0)
-            if n == 0: hebelblick(k,W,t,.005+stoss(t,tg,.035),.10*e(t,0,tg),0)
+            g = e(t,tg-.10,tg+.03); m = sin(pi*e(t,tg-.10,tg+.05)); d = tuple(mix(a0,a1,g)); fa = 1+1.1*e(t,z1,z1+.25); n = schnitt_(t,z1); Y = f(t,d1,d2,3.4*(fa if not bmw else 1)); f.AU(t,(.45 if not bmw else .6*fa)+.15*sin(t*31),1.2*(fa if bmw else 1)); H(e(t,s0+.02,s0+.55),d); f.c.F.K.rotation_euler = (.05,0,-.1); f.b.F.K.rotation_euler = (-.16,0,.1); f.b.F.mund(0,0,1); W.innen(n == 0)
+            if n == 0: kulblick(k,W,t,.10*e(t,0,tg),.004+stoss(t,tg,.02))
             else: aussen(f,k,t,Y,e(t,z1,D),di)
         return u
     return f_
@@ -254,27 +262,27 @@ def a2(f,k,t,Y,q,di): k((3.5,f.yc-3.2+2.0*q,.62),(.35,f.yc+.7,1.25),21,-.06,.022
 def a3(f,k,t,Y,q,di): f.FL.visible_glossy = False; f.aufheller((-4.0,f.yb-2.5,3.0),(-1.25,f.yb,.8),55); k((-3.9,f.yb+4.4-1.2*q,.55),(-.9,f.yb+.6,.85),20,.06,.024+stoss(t,k.z1,.06),t)
 def a4(f,k,t,Y,q,di): k((.25*sin(t*2),min(f.yc,f.yb)-5.4,.50),(.15,Y+.5,1.25),20,.06*sin(t*3),.022+stoss(t,k.z1,.06),t)
 def a5(f,k,t,Y,q,di): b = f.b; b.haltung(.0); b.F.K.rotation_euler = (-.1,0,.75); lacht(b.F,t,1,-.2); di(b.F,t,k.z1+.55,0,.7); f.aufheller((-.2,f.yb-4.5,2.6),(-1.0,f.yb,1.0),170); k((.55,f.yb-4.1-.9*q,.95),(-.75,f.yb+.9,1.10),25,-.05,.018+stoss(t,k.z1,.05),t)
-V_,H_V,H_H = None,-.045,.055   # Hebel nach vorn und nach hinten
-gang2 = schalten('gang2',False,1,2,((0,H_V,0),(0,H_H,0)),30,34,lambda q,z,D: .8-3.6*e(q,z-.1,D),lambda q,z,D: -.6,a2)
-gang3 = schalten('gang3',True,2,3,((0,H_H,0),(0,H_V,0)),34,8,lambda q,z,D: -2.2,lambda q,z,D: .8-5.6*e(q,z-.1,D),a3)
+V_,H_V,H_H = None,-.030,.024   # Hebel nach vorn und nach hinten
+gang2 = schalten('gang2',False,1,2,((.05,H_V,0),(.05,H_H,0)),30,34,lambda q,z,D: .8-3.6*e(q,z-.1,D),lambda q,z,D: -.6,a2)
+gang3 = schalten('gang3',True,2,3,((.05,H_H,0),(0,H_V,0)),34,8,lambda q,z,D: -2.2,lambda q,z,D: .8-5.6*e(q,z-.1,D),a3)
 gang4 = schalten('gang4',False,3,4,((0,H_V,0),(0,H_H,0)),36,-14,lambda q,z,D: 1.8-4.6*e(q,z-.1,D),lambda q,z,D: -2.4,a4)
-gang5 = schalten('gang5',True,4,5,((0,H_H,0),(-.045,H_V,0)),36,-36,lambda q,z,D: 1.2+2.0*e(q,z,D),lambda q,z,D: 1.4-5.0*e(q,z-.1,D),a5)
+gang5 = schalten('gang5',True,4,5,((0,H_H,0),(-.05,H_V,0)),36,-36,lambda q,z,D: 1.2+2.0*e(q,z,D),lambda q,z,D: 1.4-5.0*e(q,z-.1,D),a5)
 def gang6():
     """Die Hand schwebt über dem Hebel. Dann ganz nah auf die Tafel: 1 bis 5, mehr gibt es nicht."""
     f = Fahrt(34,20); D = DA['gang6']; s0,s1 = satz('gang6'),satz('gang6',1); z1 = s0+1.55; H = Hebel(f.c,False); SB = schaltbild(f.c,sechs=False); k = Kam(28)
     def u(t):
-        Y = f(t,lambda q: 2.0,lambda q: -2.6); n = schnitt_(t,z1); f.c.innen(True); su = e(t,s0+.55,s0+.8)*(1-e(t,z1+.1,z1+.3)); H(e(t,s0,s0+.5),(-.02*su*sin(t*9),H_H+.02*su*cos(t*11),0)); za = int((t-s1+.15)/.17)+1; SB(4 if n == 0 else za if 1 <= za <= 5 else None if int(t*7)%2 else 5); M = f.c.A.matrix_world; bpy.context.view_layer.update(); g = SB.g.matrix_world
-        if n == 0: hebelblick(k,f.c,t,.006,.10*e(t,0,z1))
-        else: q = e(t,z1,D); k(tuple(g@Vector((-.03,.02,.62-.12*q))),tuple(g@Vector((.02,0,0))),34,.0,.0025,t)
+        Y = f(t,lambda q: 2.0,lambda q: -2.6); n = schnitt_(t,z1); f.c.innen(True); su = e(t,s0+.55,s0+.8)*(1-e(t,z1+.1,z1+.3)); H(e(t,s0,s0+.5)*(1-e(t,z1-.25,z1+.05)),(-.02*su*sin(t*9),H_H+.02*su*cos(t*11),0)); M = f.c.A.matrix_world; bpy.context.view_layer.update(); g = SB.matrix_world
+        if n == 0: kulblick(k,f.c,t,.10*e(t,0,z1))
+        else: kulblick(k,f.c,t,.22+.12*e(t,z1,D),.0015)
     return u
 def wucht():
     """Er drückt den Hebel durch das Plastik dahin, wo kein Gang ist. Funken, Risse, daneben glüht eine 6."""
-    f = Fahrt(34,20); D = DA['wucht']; H = Hebel(f.c,False); SB = schaltbild(f.c,True,False); k = Kam(28); A = f.c.A; rn = random.Random(7); tb = .62; KN = (-.05,-.25,.80); FU = [(quader((0,0,0),(.006,.030,.006),leucht('funke',(1,.55,.12),14),A,0),rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(.3,1)) for _ in range(60)]; PS = [(quader((0,0,0),(rn.uniform(.01,.035),rn.uniform(.01,.04),.006),mat('klavierlack',(.008,.008,.010),.10),A,0),rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(.3,1)) for _ in range(30)]; RI = [schlauch([(KN[0]+.02,KN[1],KN[2]),(KN[0]-.05*cos(a),KN[1]-.05*sin(a),KN[2]),(KN[0]-.10*cos(a+.3),KN[1]-.10*sin(a+.3),KN[2])],.003,leucht('gang_an',(1,.42,.03),9),A) for a in (-.9,-.3,.3,.9)]
+    f = Fahrt(34,20); D = DA['wucht']; H = Hebel(f.c,False); SB = schaltbild(f.c,False); k = Kam(28); A = f.c.A; rn = random.Random(7); tb = .62; KN = (-.108,-.262,.802); FU = [(quader((0,0,0),(.006,.030,.006),leucht('funke',(1,.55,.12),14),A,0),rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(.3,1)) for _ in range(60)]; PS = [(quader((0,0,0),(rn.uniform(.01,.035),rn.uniform(.01,.04),.006),mat('klavierlack',(.008,.008,.010),.10),A,0),rn.uniform(-1,1),rn.uniform(-1,1),rn.uniform(.3,1)) for _ in range(30)]; RI = [schlauch([(KN[0]+.02,KN[1],KN[2]),(KN[0]-.05*cos(a),KN[1]-.05*sin(a),KN[2]),(KN[0]-.10*cos(a+.3),KN[1]-.10*sin(a+.3),KN[2])],.003,leucht('gang_an',(1,.42,.03),9),A) for a in (-.9,-.3,.3,.9)]
     def u(t):
-        Y = f(t,lambda q: 2.0,lambda q: -2.6); Kam.nr = 0; f.c.innen(True); dr = e(t,.05,.35); br = raus(t,tb,tb+.10); zi = .007*sin(t*85)*dr*(1-br); H(1,(-.040*dr-.075*br+zi,H_H*(1-dr)+H_V*br,-.006*dr+zi)); SB(6 if t > tb+.18 else 5 if t < tb else None,t > tb+.05); [setattr(o,'hide_render',t < tb) for o in RI]
+        Y = f(t,lambda q: 2.0,lambda q: -2.6); Kam.nr = 0; f.c.innen(True); dr = e(t,.05,.35); br = raus(t,tb,tb+.10); zi = .007*sin(t*85)*dr*(1-br); H(1,(-.052*dr-.066*br+zi,H_H*(1-dr)+H_V*br,-.006*dr+zi)); [setattr(o,'hide_render',t < tb) for o in RI]
         for o,a,b,h in FU: p = (abs(a)*7)%1; r = t-tb-.5*p; s_ = t-.12-p*.5; r = r if r > 0 else s_*.6 if 0 < s_ < tb-.1 else 0; o.location = (KN[0]+a*.55*r,KN[1]+b*.45*r+.1*r,KN[2]+.03+.9*h*r-1.9*r*r); o.rotation_euler = (a*3+9*r,0,b*3); o.scale = (1 if 0 < r < .55 else .001,)*3
         for o,a,b,h in PS: r = max(0,t-tb); o.location = (KN[0]+a*.45*r,KN[1]+b*.4*r,KN[2]+.02+.8*h*r-1.8*r*r); o.rotation_euler = (9*r,7*r*a,b*4); o.scale = (1 if 0 < r < .6 else .001,)*3
-        bpy.context.view_layer.update(); M = A.matrix_world; q = e(t,tb+.1,D); k(tuple(M@Vector((-.36,.10-.06*q,1.22))),tuple(M@Vector((-.115,-.34,.90))),23+2*q,.02,.0015+.004*dr*(1-br)+stoss(t,tb,.02),t); f.aufheller((0,0,-50),(0,1,-50),0)
+        kulblick(k,f.c,t,.10+.14*e(t,tb+.1,D),.0015+.004*dr*(1-br)+stoss(t,tb,.02),(-.05,-.27,.835))
     return u
 def vorne():
     """Der Corsa zieht als Feuerstreif vorbei."""
