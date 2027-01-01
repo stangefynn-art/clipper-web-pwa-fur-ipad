@@ -1,8 +1,8 @@
-# Duell 4: Die Lautstärke (Entwurf, wartet auf Freigabe)
+# Duell 4: Die Lautstärke (freigegeben)
 
 Ein Ziel: Rüdiger will schlafen. Knüpft an Duell 3 an, der BMW parkt vor seiner Tür. R = „Das ham wa gleich.“
 Herkunft: Kofferraum-Anlage = Sultans Auto. Stereoanlage = steht schon im Schlafzimmer. Festivalboxen = Rückblende. Stromausfall = Folge der Boxen. BMW läuft ohne Steckdose weiter.
-Musik: Bass und Deutschrap nur mit freier Lizenz oder selbst gemacht, kein echter Künstler.
+Musik: selbst gemacht. Sultan = wummernder Bass. Rüdigers Deutschrap = Bass und unverständliches Genuschel, kein Text, kein echter Künstler.
 
 | Nr | Was man sieht | Erzähler |
 |---|---|---|
