@@ -1,28 +1,26 @@
-# Duell 6: Sultans Rache (dritte Handlung, wartet auf Freigabe)
+# Duell 6: Sultans Rache (vierte Handlung, wartet auf Freigabe)
 
-Ein Ziel: Rüdiger will seinen Corsa zurück. R = „Das ham wa gleich.“ S = „Juckt mich nicht, Bruder.“
-Auflösung: Sultan wollte nie das Auto, er wollte auf Rüdigers Namen geblitzt werden. **In jeder Szene mit dem Corsa blitzt es einmal, ohne dass es jemand erwähnt.**
-Herkunft: BMW = seit Duell 5 abgeschleppt. Rollator = Schwester aus Duell 1. Turbine und sechster Gang = Duell 1. Schiff = liegt im Hafen. Anker = vom Schiff. Maske = liegt auf dem Beifahrersitz, man sieht sie vorher kurz.
+Ein Ziel: Wer hat das schnellere Blitzerfoto? R = „Das ham wa gleich.“ S = „Juckt mich nicht, Bruder.“
+Herkunft: Turbine und Red Bull = Duell 1. Blitzer, Anzeigetafel und Polizist stehen ab der ersten Szene im Bild. Der Bus aus der Vorschau bleibt (Vorgabe).
+Verworfen: Zwerg, Haus weggeschleppt, Corsa geklaut. Was gefällt: direktes Hin und Her der beiden um eine einzige Alltagssache.
 
 | Nr | Was man sieht | Erzähler |
 |---|---|---|
-| 1 | Rüdiger poliert mit einer Zahnbürste die neue Plakette am Corsa | Rüdiger poliert seine neue TÜV-Plakette. Seit drei Stunden. |
-| 2 | Er dreht sich zum Eimer, dreht sich zurück und poliert ins Leere. Der Corsa ist weg | Er dreht sich nur kurz um. Jetzt poliert er Luft. |
-| 3 | Der Corsa driftet um die Ecke, Scheibe runter, Standbild, Ding | Doch wer fährt denn da mit seinem Corsa? Es ist Sultan. |
-| 4 | Sultan legt den Arm aus dem Fenster, es blitzt | Der BMW steht ja noch beim Abschleppdienst. Sultan findet das nicht so witzig. |
-| 5 | Knopf zu | Rüdiger will sein Auto zurück. R |
-| 6 | Gisela greift ins Leere, Rüdiger rast auf ihrem Rollator davon | Seine Schwester braucht ihren Rollator gerade nicht. Doch, eigentlich schon. |
-| 7 | Sultan fährt auf der Autobahn Kreise um ihn, es blitzt | Der Rollator schafft sechs Stundenkilometer. Sultan fährt so lange im Kreis. S |
-| 8 | Kaserne, Rüdiger sitzt im Panzer und dreht den Schlüssel, nur ein Husten | Also leiht er sich einen Panzer. Der ist von der Bundeswehr. Er springt nicht an. |
-| 9 | Hafen, ein riesiges Kreuzfahrtschiff, der Kapitän steht mit vollem Teller da | Im Hafen liegt noch ein Kreuzfahrtschiff. Der Kapitän ist am Buffet. |
-| 10 | Das Schiff fährt die Hafenrampe hoch in die Stadt, schiebt die Häuser auseinander, drinnen essen die Gäste weiter | Das Schiff passt nicht durch die Innenstadt. Jetzt schon. |
-| 11 | Gesicht ganz nah auf der Brücke, kleine Kapitänsmütze | R |
-| 12 | Der Anker fliegt und hakt sich am Corsa ein, beide hängen zusammen | Rüdiger wirft den Anker. Und er trifft. Eigentlich hat er gewonnen. |
-| 13 | Sultan legt den sechsten Gang ein, die Turbine zündet, es blitzt | Doch Sultan schaltet in den sechsten Gang. Den hat Rüdiger ja selbst eingebaut. |
-| 14 | Der Corsa zieht das ganze Schiff hinter sich her, über eine Kuppe, es hebt ab. Deutschland von oben, überall kleine Blitze | Der Corsa zieht jetzt ein Kreuzfahrtschiff. Einmal quer durch Deutschland. |
-| 15 | Vollbremsung vor Rüdigers Haus, das Schiff parkt ordentlich dahinter. Sultan steigt aus und wirft ihm den Schlüssel zu | Und dann gibt Sultan ihm das Auto einfach zurück. Warum macht er das? |
-| 16 | Ein Postlaster kippt einen Berg Briefe über Rüdiger aus | Weil er 312 Mal geblitzt wurde. Auf Rüdigers Namen. |
-| 17 | Blitzerfotos im Schnelldurchlauf: Sultan am Steuer, vor dem Gesicht eine Pappmaske von Rüdiger | (nur Ton, Klick, Klick, Klick) |
-| 18 | Nur Rüdigers Kopf schaut aus den Briefen. Sultan verschränkt die Arme, Ding. Sultan 5 : 1 | Der Führerschein ist weg. Bis 2094. Punkt für Sultan. |
-| 19 | NÄCHSTE FOLGE: Rüdiger steht an der Haltestelle, der Bus kommt quer angedriftet | In der nächsten Folge fährt Rüdiger Bus. Der Busfahrer ist Sultan. |
-| 20 | Rüdiger rennt in die Kamera | R |
+| 1 | Abend, Tempo-30-Zone, Anzeigetafel mit grünem Smiley, daneben Blitzer und Polizist | Rüdiger fährt genau dreißig. Die Anzeigetafel freut sich. |
+| 2 | BMW mit 180, Blitz, Standbild, Ding. Der Smiley fällt von der Tafel | Doch wer wird denn da geblitzt? Es ist Sultan. Mit Absicht. |
+| 3 | Das Foto: Sultan perfekt frisiert, Kinn oben. Er klemmt es Rüdiger unter den Scheibenwischer und lacht | Sultan will Rache für den TÜV. Und er hat jetzt das schönere Blitzerfoto. |
+| 4 | Knopf zu | Rüdigers Ego ist schon wieder angefressen. R |
+| 5 | Tafel: 31. Blitz. Rüdiger bremst sofort, steigt aus und gibt dem Polizisten die Hand | Rüdiger gibt alles. Einunddreißig. Er hält sofort an und entschuldigt sich. |
+| 6 | Tafel: 250. Sultan kämmt sich am Steuer den Bart, Blitz | Sultan fährt zweihundertfünfzig. Und macht sich dabei noch die Haare. S |
+| 7 | Turbine an, Blitz. Auf dem Foto sieht man nur einen karierten Hausschuh | Rüdiger nimmt die Turbine. Auf dem Foto ist leider nur noch sein Hausschuh. |
+| 8 | Dose in den Tank, Flammen, Blitz. Auf dem Foto ist nur Feuer. Dem Polizisten fliegt die Mütze weg | Sultan tankt Red Bull. Der Polizist braucht einen neuen Block. |
+| 9 | Karte von Europa: Der Corsa fährt piepend rückwärts, immer weiter | Rüdiger braucht mehr Anlauf. Er fährt ein Stück zurück. Bis nach Portugal. |
+| 10 | Gegenüber fährt der BMW rückwärts bis nach Finnland | Sultan nimmt Anlauf aus Finnland. |
+| 11 | Beide Gesichter ganz nah | R |
+| 12 | Zwei Feuerstreifen rasen über Europa aufeinander zu, der Blitzer steht genau in der Mitte. Der Polizist schaut links, schaut rechts und geht | Beide fahren auf denselben Blitzer zu. Der Polizist macht jetzt Feierabend. |
+| 13 | Zeitlupe, beide Wagen Zentimeter aneinander vorbei, dann Blitz: von oben ist ganz Deutschland kurz weiß | Es blitzt. In ganz Deutschland ist es kurz hell. |
+| 14 | Stille, der Blitzer spuckt qualmend ein Foto aus: beide Wange an Wange. Tafel: 9000 | Auf dem Foto sind beide. Eigentlich unentschieden. |
+| 15 | Der Polizist hält die Hand auf. Rüdiger gibt ihm seinen laminierten Führerschein. Sultan zuckt mit den Schultern | Rüdiger muss seinen Führerschein abgeben. Sultan nicht. Er hatte nie einen. |
+| 16 | Sultan lehnt am BMW, Ding. Sultan 5 : 1 | Punkt für Sultan. |
+| 17 | NÄCHSTE FOLGE: Rüdiger an der Haltestelle, der Bus driftet quer heran, Tür auf, Ding | In der nächsten Folge fährt Rüdiger Bus. Der Busfahrer ist Sultan. |
+| 18 | Rüdiger rennt in die Kamera | R |
