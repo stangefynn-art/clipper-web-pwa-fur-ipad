@@ -56,9 +56,9 @@ def auftritt():
     P = stadt_(); linie(); D = DA['sultan']; s0 = satz('sultan'); tf = s0-.10; c = Corsa(); b = Bmw(); U_ = eieruhr(c.A,(-.30,.10,1.83),.95); ST = ueberstrahl(None,9.5); sp = Spur((.62,.45,.78),(.45,.10,1.0),44,24,2.4); F = flaeche((.2,-7.5,2.6),(-.9,-2.5,1.4),0,2.0,(1,.95,.9)); k = Kam(30); yb = lambda t: -3.3+34*(1-raus(t,.25,tf)); gl = [quader((0,0,0),(.03,.02,.5),leucht('blinkstern',(1,.93,.7),25),None,0) for _ in (0,1)]
     def u(t):
         T_ = min(t,tf); q = raus(T_,.25,tf); P(T_,yb(T_)); dr = .55*sin(pi*q); b(-1.0,yb(T_),T_,26*(1-q),-1.02*e(T_,tf-.60,tf-.02)-dr*.3,0,.06*sin(q*pi)); c(1.75,1.1,T_,0,.10); U_.rotation_euler = (0,0,-2*T_); sp(T_,yb,-1.0,20,1-q**4)
-        c.F.K.rotation_euler = (0,0,-.1-.75*e(T_,tf-.5,tf-.2)); b.haltung(0); b.F.K.rotation_euler = (-.14*e(t,tf,tf+.2),0,.55*(1-e(T_,tf-.35,tf-.1))+1.05*e(T_,tf-.3,tf))
-        p = raus(t,tf,tf+.16); a = 1-e(t,D-.20,D-.05); ST.location = (-.5,.4,1.6); ST.rotation_euler = (0,.35*t,0); ST.scale = (max(.001,p*a),)*3; F.data.energy = 260*p*a; b_ = math.exp(-((t-tf-.75)/.10)**2); bpy.context.view_layer.update(); kp = b.F.K.matrix_world@Vector((.16,-.52,.06)); [(setattr(o,'location',kp),setattr(o,'rotation_euler',(0,i*pi/2+.4+t*2,0)),setattr(o,'scale',(max(.001,b_),)*3)) for i,o in enumerate(gl)]
-        z = raus(t,tf,tf+.14)+.15*e(t,tf+.14,D); k(mix(mix((-.3,-11.6,1.9),(-.2,-10.6,1.7),e(t,0,tf)),(-.15,-8.0,1.55),z), mix((.1,0,1.45),(-.45,-2.6,1.25),z), 29+3*z, -.05*p*a, .05*math.exp(-(t-tf)*7) if t >= tf else .006, t)
+        b.WS.hide_render = t > tf-.5; c.F.K.rotation_euler = (0,0,-.1-.75*e(T_,tf-.5,tf-.2)); b.haltung(e(t,tf-.15,tf+.12)); b.F.K.rotation_euler = (-.14*e(t,tf,tf+.2),0,.55*(1-e(T_,tf-.35,tf-.1))+1.05*e(T_,tf-.3,tf))
+        p = raus(t,tf,tf+.16); a = 1-e(t,D-.20,D-.05); ST.location = (-.5,.4,1.6); ST.rotation_euler = (0,.35*t,0); ST.scale = (max(.001,p*a),)*3; F.data.energy = 120*p*a; b_ = math.exp(-((t-tf-.75)/.10)**2); bpy.context.view_layer.update(); kp = b.F.K.matrix_world@Vector((.16,-.52,.06)); [(setattr(o,'location',kp),setattr(o,'rotation_euler',(0,i*pi/2+.4+t*2,0)),setattr(o,'scale',(max(.001,b_),)*3)) for i,o in enumerate(gl)]
+        z = raus(t,tf,tf+.14); kw = b.F.K.matrix_world.translation; na = (kw.x+.35,kw.y-3.05+.35*e(t,tf+.14,D),kw.z+.02); zi = (kw.x+.02,kw.y,kw.z-.10); F.location = (kw.x+.9,kw.y-2.6,kw.z+.9); F.rotation_euler = (kw-F.location).to_track_quat('-Z','Y').to_euler(); k(mix(mix((-.3,-11.6,1.9),(-.2,-10.6,1.7),e(t,0,tf)),na,z), mix((.1,0,1.45),zi,z), 29+5*z, -.05*p*a, .05*math.exp(-(t-tf)*7) if t >= tf else .006, t)
     return u
 def halmfeld(x0, x1, y0, y1, n, h, seed, m):
     r = random.Random(seed); v,f = [],[]
@@ -250,7 +250,7 @@ def pointe():
         q = e(t,te,s0+1.2)
         for i,g in enumerate(ZT): s = q*1.08-.062*i; p = weg_(max(0,s)); p2 = weg_(max(0,s)+.03); d = Vector(p2)-Vector(p); g.location = Vector(p)+Vector((0,0,.03*sin(i*1.7+t*5))); g.rotation_euler = d.to_track_quat('Y','Z').to_euler() if d.length > 1e-6 else (0,0,0); g.scale = (1,1,1) if s > 0 else (.001,)*3
         h = raus(t,s0+.7,s0+.95); tx.location = mix((-1.3,-1.9,1.5),(-1.25,-2.45,1.42),h); tx.scale = (max(.001,h),)*3; tx.rotation_euler = (-.15,.04*sin(t*6),.05); c.F.K.rotation_euler = (.45*e(t,s0+.6,s0+.9)*(1-e(t,s1+.5,s1+.8)),0,-.3*(1-e(t,s0+.4,s0+.7))+.85*e(t,s1+.5,s1+.8))
-        z = e(t,s1-.30,s1+.20); k(mix((-.5,-9.4,1.95),(1.15,-7.1,.95),z), mix((-.35,0,1.75),(1.35,-1.6,1.05),z), 27+3*z, .03*z, .003+stoss(t,.18,.03)+stoss(t,s1+.2,.02), t)
+        z = e(t,s1-.30,s1+.15); z2 = e(t,s1+1.0,s1+1.35); k(mix(mix((-.5,-9.4,1.95),(-.95,-5.7,.95),z),(1.05,-6.3,.90),z2), mix(mix((-.35,0,1.75),(-1.22,-2.6,.95),z),(1.30,-3.0,.95),z2), 27+2*z, .03*z, .003+stoss(t,.18,.03)+stoss(t,s1+.2,.02), t)
     return u
 BAU = {'test':test,'sultan':auftritt,'knopf':nahe('knopf',(1.0,-4.6,0),.05,0,lambda: (stadt_(((-1,-8,6),)),linie(),Corsa(fahrer=False)(-1.3,.2,0,0,.25))),'maeher':maeher,'dose':dose,'turbine':turbine_,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'los':los,'blick':blick,'gang2':gang2,'gang3':gang3,'gang4':gang4,'gang5':gang5,'gang6':gang6,'gang7':gang7,'bremsen':bremsen,'pointe':pointe,'ham3':ham3}
 SCHNITTE = [(n,a,b,BAU[n]) for n,a,b in PLAN['schnitt']]
