@@ -53,12 +53,12 @@ def test():
     return u
 def auftritt():
     """Der BMW driftet quer neben Rüdiger, das Fenster ist unten. Standbild, Strahlen, Name."""
-    P = stadt_(); linie(); D = DA['sultan']; s0 = satz('sultan'); tf = s0-.10; c = Corsa(); b = Bmw(); U_ = eieruhr(c.A,(-.30,.10,1.83),.95); ST = ueberstrahl(None,9.5); sp = Spur((.62,.45,.78),(.45,.10,1.0),44,24,2.4); F = flaeche((.2,-7.5,2.6),(-.9,-2.5,1.4),0,2.0,(1,.95,.9)); k = Kam(30); yb = lambda t: -3.3+34*(1-raus(t,.25,tf)); gl = [quader((0,0,0),(.03,.02,.5),leucht('blinkstern',(1,.93,.7),25),None,0) for _ in (0,1)]
+    P = stadt_(); linie(); D = DA['sultan']; s0 = satz('sultan'); tf = s0-.10; c = Corsa(); b = Bmw(); U_ = eieruhr(c.A,(-.30,.10,1.83),.95); ST = ueberstrahl(None,9.5); sp = Spur((.62,.45,.78),(.45,.10,1.0),44,24,2.4); F = flaeche((.2,-7.5,2.6),(-.9,-2.5,1.4),0,2.0,(1,.95,.9)); F.visible_glossy = False; k = Kam(30); yb = lambda t: -3.3+34*(1-raus(t,.25,tf)); gl = [quader((0,0,0),(.03,.02,.5),leucht('blinkstern',(1,.93,.7),25),None,0) for _ in (0,1)]
     def u(t):
         T_ = min(t,tf); q = raus(T_,.25,tf); P(T_,yb(T_)); dr = .55*sin(pi*q); b(-1.0,yb(T_),T_,26*(1-q),-1.02*e(T_,tf-.60,tf-.02)-dr*.3,0,.06*sin(q*pi)); c(1.75,1.1,T_,0,.10); U_.rotation_euler = (0,0,-2*T_); sp(T_,yb,-1.0,20,1-q**4)
         b.WS.hide_render = t > tf-.5; c.F.K.rotation_euler = (0,0,-.1-.75*e(T_,tf-.5,tf-.2)); b.haltung(e(t,tf-.15,tf+.12)); b.F.K.rotation_euler = (-.14*e(t,tf,tf+.2),0,.55*(1-e(T_,tf-.35,tf-.1))+1.05*e(T_,tf-.3,tf))
         p = raus(t,tf,tf+.16); a = 1-e(t,D-.20,D-.05); ST.location = (-.5,.4,1.6); ST.rotation_euler = (0,.35*t,0); ST.scale = (max(.001,p*a),)*3; F.data.energy = 120*p*a; b_ = math.exp(-((t-tf-.75)/.10)**2); bpy.context.view_layer.update(); kp = b.F.K.matrix_world@Vector((.16,-.52,.06)); [(setattr(o,'location',kp),setattr(o,'rotation_euler',(0,i*pi/2+.4+t*2,0)),setattr(o,'scale',(max(.001,b_),)*3)) for i,o in enumerate(gl)]
-        z = raus(t,tf,tf+.14); kw = b.F.K.matrix_world.translation; na = (kw.x+.35,kw.y-3.05+.35*e(t,tf+.14,D),kw.z+.02); zi = (kw.x+.02,kw.y,kw.z-.10); F.location = (kw.x+.9,kw.y-2.6,kw.z+.9); F.rotation_euler = (kw-F.location).to_track_quat('-Z','Y').to_euler(); k(mix(mix((-.3,-11.6,1.9),(-.2,-10.6,1.7),e(t,0,tf)),na,z), mix((.1,0,1.45),zi,z), 29+5*z, -.05*p*a, .05*math.exp(-(t-tf)*7) if t >= tf else .006, t)
+        z = raus(t,tf,tf+.14); kw = b.F.K.matrix_world.translation; na = (kw.x+.35,kw.y-2.35+.30*e(t,tf+.14,D),kw.z+.02); zi = (kw.x+.02,kw.y,kw.z-.16); F.location = (kw.x+.9,kw.y-2.6,kw.z+.9); F.rotation_euler = (kw-F.location).to_track_quat('-Z','Y').to_euler(); k(mix(mix((-.3,-11.6,1.9),(-.2,-10.6,1.7),e(t,0,tf)),na,z), mix((.1,0,1.45),zi,z), 29+5*z, -.05*p*a, .05*math.exp(-(t-tf)*7) if t >= tf else .006, t)
     return u
 def halmfeld(x0, x1, y0, y1, n, h, seed, m):
     r = random.Random(seed); v,f = [],[]
