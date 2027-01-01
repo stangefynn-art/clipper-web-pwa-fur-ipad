@@ -116,10 +116,10 @@ def cocktail(e, ort=(0,0,0)):
     g = gelenk('Cocktail',e,ort); zylinder((0,0,0),.075,.22,leucht('saft_o',(1,.45,.06),.9),g,bevel=.01); schlauch([(.02,0,.05),(.05,0,.20),(.12,0,.25)],.012,farbe('rot'),g); v = [(.11*cos(a)-.04,.11*sin(a),.17) for a in [2*pi*i/8 for i in range(8)]]+[(-.04,0,.24)]; netz(v,[(i,(i+1)%8,8) for i in range(8)],farbe('tuerkis'),g); return g
 def laster():
     """Sultan liegt entspannt im BMW auf dem Autotransporter, Rüdiger überholt mit dem Turm."""
-    autobahn(70,-280); T = transporter(); b = Bmw(); D = DA['laster']; c = Corsa(); G = Gepaeck(c); co = cocktail(b.F.w,(.47,-.66,1.42)); A = autos(); VK = [(kopie(A[i%6])[0],s,y) for i,(s,y) in enumerate(((3.4,26),(-3.2,34),(3.4,44),(-3.2,-44),(3.4,-52)))]; weg(A); k = Kam(28); w = math.atan2(3.3,9); v = 24
+    autobahn(70,-280); T = transporter(); b = Bmw(); D = DA['laster']; c = Corsa(); G = Gepaeck(c); co = cocktail(b.F.w,(.47,-.66,1.42)); A = autos(); VK = [(kopie(A[i%6])[0],s,y) for i,(s,y) in enumerate(((-3.2,24),(-3.2,34),(-3.2,47),(-3.2,-44),(3.4,-52)))]; weg(A); k = Kam(28); w = math.atan2(3.3,9); v = 24
     def u(t):
         Y = 20-v*t; T.location = (-2.9,Y,.0+.01*sin(t*33)); b(-2.9,Y-4.1,t,0,0,-w,0,1.60+.02*sin(t*33)); b.glut_.scale = (.9,1,1); b.F.arme[1].setze(((.36,0,1.46),(.62,-.22,1.30),(.40,-.56,1.42))); b.F.arme[0].setze(((-.36,0,1.46),(-.74,.10,1.62),(-.42,.30,1.92))); s1 = satz('laster',1); inn = t >= s1-.10; b.F.K.rotation_euler = (-.12,0,-.40*e(t,.6,1.0) if not inn else -.35+1.1*e(t,s1+.25,s1+.5)*(1-e(t,s1+1.0,s1+1.3))); yC = Y+13-7*e(t,.0,s1) if not inn else Y+6.5-5.5*(t-s1); c(2.6,yC,t,v,0); G(t,.07,0,5); c.F.K.rotation_euler = (-.06,0,-.75*e(t,.9,1.3)); c.F.strähne.rotation_euler = (.7+.2*sin(t*47),0,0); [setattr(o,'location',(x,y-v*t*.9,0)) for o,x,y in VK]
-        q = e(t,0,D); z = b.innen(inn,(-.60,-1.0,-.26),(.04,.05,-.50))
+        q = e(t,0,D); z = b.innen(inn,(-.60,-1.0,-.26),(.14,.05,-.46))
         if inn: k(z[0],z[1],19,.03,.006,t)
         else: k(mix((3.6,Y-15.2,5.9),(1.2,Y-13.2,5.4),q), mix((-.2,Y-3,2.7),(-.9,Y-3.5,2.8),q), 27, .0, .012, t)
     return u
