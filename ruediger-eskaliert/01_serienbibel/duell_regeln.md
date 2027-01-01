@@ -27,3 +27,10 @@
 - Ziel: ein gutes Video am Tag, am Anfang weniger. Nach 10 bis 15 Videos auswerten, erst dann Steuerzentrale und zweiter Kanal.
 - TikTok: Fassung ohne Musik hochladen, Song in der App hinzufügen. YouTube: nie die Fassung mit dem Song, denn Shorts über einer Minute mit beanspruchter Musik werden gesperrt.
 - Offen: Erzählerstimme behalten oder ElevenLabs, vor dem ersten Post festlegen.
+
+## Bildfehler, die nie wieder vorkommen dürfen (Vorgabe des Kanalinhabers)
+
+- Kein Auto fährt durch oder aus einer Wand, einem Haus, Baum oder Zaun. Straßen laufen frei bis zum Horizont.
+- Hände, Arme und Köpfe stecken nie in Rollläden, Türen, Konsolen oder Möbeln.
+- Vor jedem Rendern `blender/pruefung.py` laufen lassen und die Treffer ansehen. Absichtliche Einschläge stehen dort auf der Ausnahmeliste.
+- Was Rüdiger benutzt, hat er vorher sichtbar geholt oder geklaut.

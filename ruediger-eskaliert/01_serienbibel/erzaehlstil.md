@@ -57,3 +57,5 @@ Vorbild, wörtlich vom Kanalinhaber: „Er will rückwärts einparken. 10 Minute
 8. Ruhige, neutrale Stimme. Ein Ziel pro Duell, jede Übertreibung braucht einen Grund.
 9. **Alles muss irgendwoher kommen.** Kein Werkzeug taucht aus dem Nichts auf: Es war schon am Auto, lag sichtbar im Bild oder wird in einer kurzen Rückblende erklärt. Vor jedem Drehbuch für jeden Gegenstand prüfen.
 10. Sultan gewinnt durch Coolness und Frechheit, nicht durch Kleinkram wie Maut oder Gebühren. Am stärksten ist er, wenn er fast nichts tut und Rüdiger sich selbst fertigmacht.
+11. Kurze Sätze statt Erklärungen: „Eine Kurve.“ statt „Da kommt leider eine Kurve.“ Nie mit „Das ist Rüdiger“ anfangen, sondern mit dem, was er tut.
+12. Wiederholungen kürzen: Jede Runde eines Gags braucht einen neuen Einfall, sonst raus.
