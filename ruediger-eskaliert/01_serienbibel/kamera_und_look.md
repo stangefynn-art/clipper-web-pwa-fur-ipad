@@ -52,3 +52,10 @@ Sultan behält immer dieselbe kühle Miene. Rüdiger sagt nichts, aber sein Gesi
 - Lautheit auf etwa -11 LUFS, ohne dass es verzerrt.
 - Jeder Schnitt auf ein Auto bekommt seinen eigenen Motorklang, jeder Vorbeischuss ein Zischen.
 - Ob es gut klingt, entscheidet der Kanalinhaber.
+
+## Tacho (Vorgabe des Kanalinhabers)
+
+- Kleiner runder Tacho oben in der Mitte, Zeit und Ort direkt darunter.
+- Nur zu sehen, solange Rüdiger oder Sultan im Auto sitzt. Steigen sie aus oder zeigt das Bild nur Unbeteiligte, ist er weg.
+- Er zeigt das Auto, das gerade im Mittelpunkt steht: orange für Rüdiger, lila für Sultan. Nie zwei gleichzeitig.
+- Die km/h-Zeile unter den Untertiteln entfällt.
