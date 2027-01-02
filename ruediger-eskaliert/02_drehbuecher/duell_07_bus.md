@@ -1,6 +1,6 @@
 # Duell 7: Der Bus (Vorschlag für die PC-Version, wartet auf Freigabe)
 
-Schließt direkt an Duell 6 an. Eine durchgehende Fahrt von der Haltestelle bis vor Rüdigers Haustür. Ziel: Rüdiger will nach Hause. Etwa 80 Sekunden. **Rüdiger gewinnt, 5 : 2, und bekommt seinen Corsa zurück.** R = „Das ham wa gleich.“
+Schließt direkt an Duell 6 an. Eine durchgehende Fahrt von der Haltestelle bis vor Rüdigers Haustür. Ziel: Rüdiger will nach Hause. Etwa 80 Sekunden. **Rüdiger bekommt seinen Corsa zurück, Sultan gewinnt trotzdem, 6 : 1.** R = „Das ham wa gleich.“
 17:30 bis 18:00 Uhr, eine Sonne. Sultan wie gewohnt, ohne den Aura-Look aus Duell 6. Kamerakürzel siehe `01_serienbibel/kamera_und_look.md`.
 
 | Nr | Uhr, Ort | Was man sieht | Kamera | Erzähler |
@@ -21,10 +21,11 @@ Schließt direkt an Duell 6 an. Eine durchgehende Fahrt von der Haltestelle bis 
 | 14 | 17:50 Berghang | Er schaut auf die Uhr und setzt sich nach hinten ins Nichts, genau wie Sultan in Duell 6. Er landet auf dem Hintern. Dann schaufelt ihn der Corsa durch die offene Tür ein | K4 in Zeitlupe | Rüdiger setzt sich ins Auto. So wie Sultan. Fast. |
 | 15 | 17:55 Siedlung | Der Corsa rast auf Rüdigers Haus zu. Im Fußraum: Wo die Bremse war, klemmt ein kleiner türkiser Würfel | K1, nah, K7 | Der Corsa ist wieder ganz. Nur die Bremse ist noch ein Würfel. |
 | 16 | 17:55 Siedlung | Das geflickte Loch kommt näher, genau wie in Duell 1. Er hebt den Stopp-Knopf hoch. Pling | K8, nah | R |
-| 17 | 17:55 vor dem Haus | Der Corsa steht. Einen Zentimeter vor der Tür, genau auf der Parkplatz-Platte aus Duell 3. Ein Brett fällt ab. Sultan 5 : 2 | K9, ruhig, dann K7 | Er hält. Auf seinem eigenen Parkplatz. Und diesmal steht keiner drauf. Punkt für Rüdiger. |
-| 18 | 18:00 vor dem Haus | Der Bus rollt an, der Mann in Uniform kommt schnaufend dazu. Sultan wirft ihm im Gehen den Schlüssel zu | K9 | Der echte Busfahrer ist jetzt auch da. |
-| 19 | 18:00 vor dem Haus | Über den Zaun steigt Rauch auf: Sultan steht schon am Grill, Ding. NÄCHSTE FOLGE | Schwenk | In der nächsten Folge wird gegrillt. |
-| 20 | 18:00 | Geteiltes Bild, Rüdiger mit Grillzange, Sultan mit Flammen | schräg geteilt | Team Rüdiger oder Team Sultan? R |
+| 17 | 17:55 vor dem Haus | Der Corsa steht, einen Zentimeter vor dem Bus. Der parkt schon quer auf der Parkplatz-Platte aus Duell 3, die Tür offen, niemand drin | K9, ruhig, dann K7 | Er hält. Eigentlich perfekt. Nur steht auf seinem Parkplatz schon ein Bus. |
+| 18 | 17:56 Wohnzimmer | Rüdiger schließt ordentlich die Haustür auf. Auf seinem Sofa liegt Sultan, Füße hoch, Erdnüsse, Fernbedienung in der Hand, Ding. Er rückt kein Stück. Sultan 6 : 1 | K9 im Zimmer, langsame Fahrt | Rüdiger ist endlich zu Hause. Sultan schon länger. Punkt für Sultan. |
+| 19 | 18:00 vor dem Haus | Der Mann in Uniform kommt schnaufend am Bus an. Aus dem offenen Fenster fliegt ihm der Schlüssel in die Hand | K9 | Der echte Busfahrer ist jetzt auch da. |
+| 20 | 18:01 Garten | Rauch steigt über Rüdigers Gartenzaun auf: Sultan steht an Rüdigers Grill. NÄCHSTE FOLGE | Schwenk | In der nächsten Folge wird gegrillt. Bei Rüdiger. |
+| 21 | 18:01 | Geteiltes Bild, Rüdiger mit Grillzange, Sultan mit Flammen | schräg geteilt | Team Rüdiger oder Team Sultan? R |
 
 Tacho: lila, solange Sultan den Bus fährt, orange ab Nr 15 im Corsa. In Nr 1, 9, 12 bis 14 und ab Nr 18 ist er weg.
 
@@ -32,10 +33,10 @@ Tacho: lila, solange Sultan den Bus fährt, orange ab Nr 15 im Corsa. In Nr 1, 9
 
 | Gegenstand | Herkunft | Verbleib |
 |---|---|---|
-| Bus | gehört dem Mann in Uniform, er rennt in Nr 1 und 7 hinterher | bekommt ihn in Nr 18 zurück |
+| Bus | gehört dem Mann in Uniform, er rennt in Nr 1 und 7 hinterher | bekommt ihn in Nr 19 zurück |
 | Würfel mit Plakette und Turbine | Duell 6 | wieder der Corsa |
 | Stopp-Knopf | Nr 5 zu sehen, Nr 10 abgebrochen | bleibt im Corsa, ersetzt die Bremse |
-| Parkplatz-Platte | Duell 3, der BMW steht noch am Schrottplatz | ab jetzt Rüdigers Parkplatz |
+| Parkplatz-Platte | Duell 3, der BMW steht noch am Schrottplatz | der Bus steht darauf |
 | Geflicktes Haus | Duell 1 | bleibt diesmal heil |
 
 Offen: Der Grill als Duell 8 ist nur ein Vorschlag.

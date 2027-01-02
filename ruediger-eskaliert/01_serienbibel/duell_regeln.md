@@ -34,3 +34,9 @@
 - Hände, Arme und Köpfe stecken nie in Rollläden, Türen, Konsolen oder Möbeln.
 - Vor jedem Rendern `blender/pruefung.py` laufen lassen und die Treffer ansehen. Absichtliche Einschläge stehen dort auf der Ausnahmeliste.
 - Was Rüdiger benutzt, hat er vorher sichtbar geholt oder geklaut.
+
+## Wer gewinnt (Vorgabe des Kanalinhabers)
+
+- Sultan gewinnt fast immer. Rüdiger gewinnt äußerst selten, sein Sieg ist ein Ereignis.
+- Bisher einziger Sieg: Duell 5, der TÜV. Vor einem zweiten Sieg erst beim Kanalinhaber nachfragen.
+- Rüdiger kommt jedes Mal fast ans Ziel. Der Punkt geht erst in den letzten Sekunden an Sultan, und jedes Mal auf eine neue Art.

@@ -59,4 +59,4 @@ Tacho in Nr 1, 3, 4, 6 und 7, er zeigt Rüdiger. Sultan im Kran hat keinen.
 
 ## Für Duell 7 merken
 
-Der Würfel entfaltet sich am Ende der Bus-Folge wieder zum Corsa, samt Turbine und Plakette. Stand danach 5 : 2.
+Der Würfel entfaltet sich am Ende der Bus-Folge wieder zum Corsa, samt Turbine und Plakette. Sultan gewinnt trotzdem, Stand danach 6 : 1.
