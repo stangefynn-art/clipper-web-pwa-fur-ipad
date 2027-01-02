@@ -97,8 +97,8 @@ def buero():
     """Beide bremsen gleichzeitig vor dem Reisebüro. Es hat zu."""
     G = reisebuero(); D = DA['buero']; z1 = satz('buero',1)-.06; z2 = satz('buero',2)-.06; c = Corsa(); b = Bmw(); AU = auspuff(b); dachturbine(c)[2](0,0); motor(c.A); k = Kam(26); tb = satz('buero')+.35; sp = [(kugel((0,0,0),1,dunst('schwaden.7',(.70,.66,.64),.17)),random.Random(i).uniform(-1,1),random.Random(i+9).random(),i%2) for i in range(30)]; ts = z1+.40
     def u(t):
-        n = schnitt_(t,z1,z2); q = raus(t,-.1,tb); w = math.exp(-max(0,t-tb)*6)*sin(max(0,t-tb)*18)*(t > tb); c(-3.4-17*(1-q),1.6 if n < 2 else 300,t,16*(1-q),pi/2+.95*e(t,tb-.5,tb-.05),.05*w); b(3.1+17*(1-q),1.5 if n < 2 else 300,t,16*(1-q),-pi/2-.95*e(t,tb-.5,tb-.05),.05*w); AU(t,.3*(1-q),1.0); c.F.K.rotation_euler = (-.1,0,.0); b.F.K.rotation_euler = (-.14,0,.0)
-        for o,a,p,s_ in sp: r = (t-tb+.55-p*.5)/1.0; x = (-3.9 if s_ else 4.0); o.location = (x+a*.8+(-.8 if s_ else .8)*r,.9+a*.5,.2+.9*max(0,r)); o.scale = (max(.001,(.25+.8*r)*(1-r)**.7) if 0 < r < 1 else .001,)*3
+        n = schnitt_(t,z1,z2); q = raus(t,-.1,tb); w = math.exp(-max(0,t-tb)*6)*sin(max(0,t-tb)*18)*(t > tb); c(-2.4,.8-26*(1-q) if n < 2 else 300,t,20*(1-q),pi-.62*e(t,tb-.5,tb-.05),0,.05*w); b(2.3,.6-26*(1-q) if n < 2 else 300,t,20*(1-q),pi+.62*e(t,tb-.5,tb-.05),0,.05*w); AU(t,.3*(1-q),1.0); c.F.K.rotation_euler = (-.1,0,.0); b.F.K.rotation_euler = (-.14,0,.0)
+        for o,a,p,s_ in sp: r = (t-tb+.55-p*.5)/1.0; x = (-3.5 if s_ else 3.5); o.location = (x+a*.8+(-.8 if s_ else .8)*r,-1.0+a*.5,.2+.9*max(0,r)); o.scale = (max(.001,(.25+.8*r)*(1-r)**.7) if 0 < r < 1 else .001,)*3
         G.rotation_euler = (0,.28*math.exp(-max(0,t-.0)*.4)*sin(t*7),0)
         if n == 0: k(mix((0,-9.0,2.7),(0,-7.6,2.5),e(t,0,z1)), (0,7,2.45), 25, 0, .004+stoss(t,tb,.05), t)
         elif n == 1: k(mix((2.0,4.9,1.72),(2.15,5.7,1.76),e(t,z1,z2)), (2.3,8.2,1.78), 32, 0, .003, t)
