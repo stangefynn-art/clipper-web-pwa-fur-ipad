@@ -59,3 +59,13 @@ Sultan behält immer dieselbe kühle Miene. Rüdiger sagt nichts, aber sein Gesi
 - Nur zu sehen, solange Rüdiger oder Sultan im Auto sitzt. Steigen sie aus oder zeigt das Bild nur Unbeteiligte, ist er weg.
 - Er zeigt das Auto, das gerade im Mittelpunkt steht: orange für Rüdiger, lila für Sultan. Nie zwei gleichzeitig.
 - Die km/h-Zeile unter den Untertiteln entfällt.
+
+## Sultans Aura im Bild (Vorschlag)
+
+Nur Sultan hat sie. Man soll sie ohne Ton und ohne Text sofort erkennen.
+
+- **Stufe 1, in jeder Folge beim Auftritt:** Umgebung dunkler und blasser, nur er behält volle Farbe. Lila Licht von hinten zeichnet eine helle Kante um ihn. Ein Lichtstreif wandert über die Brille. Kamera tief, langsame Fahrt auf ihn zu.
+- **Stufe 2, wenn er etwas tut:** Lila Lichtwelle am Boden, Staub und Kiesel heben ab und bleiben stehen. Die Jacke bewegt sich leicht, auch ohne Wind.
+- **Stufe 3, höchstens einmal pro Folge:** Die Welt läuft fast in Zeitlupe, er in normalem Tempo. Trümmer weichen ihm aus, der Boden leuchtet unter jedem Schritt.
+
+Regeln: kein Comic-Feuer, keine Blitze, keine Schrift um ihn herum. Das Gesicht bleibt klar lesbar. Verliert er (Duell 5), geht das lila Licht aus. Rüdiger bekommt nie eine Aura, bei ihm flackert höchstens die Warnblinkanlage.
