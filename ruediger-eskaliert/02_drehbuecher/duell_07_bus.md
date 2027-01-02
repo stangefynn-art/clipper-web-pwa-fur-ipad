@@ -22,9 +22,9 @@ Schließt direkt an Duell 6 an. Eine durchgehende Fahrt von der Haltestelle bis 
 | 15 | 17:55 Siedlung | Der Corsa rast auf Rüdigers Haus zu. Im Fußraum: Wo die Bremse war, klemmt ein kleiner türkiser Würfel | K1, nah, K7 | Der Corsa ist wieder ganz. Nur die Bremse ist noch ein Würfel. |
 | 16 | 17:55 Siedlung | Das geflickte Loch kommt näher, genau wie in Duell 1. Er hebt den Stopp-Knopf hoch. Pling | K8, nah | R |
 | 17 | 17:55 vor dem Haus | Der Corsa steht, einen Zentimeter vor dem Bus. Der parkt schon quer auf der Parkplatz-Platte aus Duell 3, die Tür offen, niemand drin | K9, ruhig, dann K7 | Er hält. Eigentlich perfekt. Nur steht auf seinem Parkplatz schon ein Bus. |
-| 18 | 17:56 Wohnzimmer | Rüdiger schließt ordentlich die Haustür auf. Auf seinem Sofa liegt Sultan, Füße hoch, Erdnüsse, Fernbedienung in der Hand, Ding. Er rückt kein Stück. Sultan 6 : 1 | K9 im Zimmer, langsame Fahrt | Rüdiger ist endlich zu Hause. Sultan schon länger. Punkt für Sultan. |
+| 18 | 17:56 Wohnzimmer | Rüdiger schließt ordentlich die Haustür auf. Auf seinem Sofa liegt Sultan, Füße hoch, Erdnüsse, Rüdigers Telefon am Ohr, im Fernseher läuft Teleshopping mit Sonnenbrillen, Ding. Niemand sagt etwas dazu, es ist die Vorbereitung für Duell 8. Er rückt kein Stück. Sultan 6 : 1 | K9 im Zimmer, langsame Fahrt | Rüdiger ist endlich zu Hause. Sultan schon länger. Punkt für Sultan. |
 | 19 | 18:00 vor dem Haus | Der Mann in Uniform kommt schnaufend am Bus an. Aus dem offenen Fenster fliegt ihm der Schlüssel in die Hand | K9 | Der echte Busfahrer ist jetzt auch da. |
-| 20 | 18:01 | NÄCHSTE FOLGE, Bild und Satz offen, bis Duell 8 feststeht | | offen |
+| 20 | 18:01 Haustür | Ein gelber Zettel klebt an Rüdigers Haustür: LEIDER NICHT ANGETROFFEN. NÄCHSTE FOLGE | Fahrt auf den Zettel | In der nächsten Folge bekommt Rüdiger ein Paket. Fast. |
 | 21 | 18:01 | Geteiltes Bild, beide Gesichter | schräg geteilt | Team Rüdiger oder Team Sultan? R |
 
 Tacho: lila, solange Sultan den Bus fährt, orange ab Nr 15 im Corsa. In Nr 1, 9, 12 bis 14 und ab Nr 18 ist er weg.

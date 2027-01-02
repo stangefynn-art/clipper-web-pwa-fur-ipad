@@ -41,3 +41,4 @@
 - Bisher einziger Sieg: Duell 5, der TÜV. Vor einem zweiten Sieg erst beim Kanalinhaber nachfragen.
 - Rüdiger kommt jedes Mal fast ans Ziel. Der Punkt geht erst in den letzten Sekunden an Sultan, und jedes Mal auf eine neue Art.
 - Verworfenes Thema: Grillen.
+- Sultans Haus, Auto und Kleidung gehen nicht kaputt. Was Rüdiger dagegen wirft, kommt zu Rüdiger zurück.
