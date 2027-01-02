@@ -24,8 +24,8 @@ Schließt direkt an Duell 6 an. Eine durchgehende Fahrt von der Haltestelle bis 
 | 17 | 17:55 vor dem Haus | Der Corsa steht, einen Zentimeter vor dem Bus. Der parkt schon quer auf der Parkplatz-Platte aus Duell 3, die Tür offen, niemand drin | K9, ruhig, dann K7 | Er hält. Eigentlich perfekt. Nur steht auf seinem Parkplatz schon ein Bus. |
 | 18 | 17:56 Wohnzimmer | Rüdiger schließt ordentlich die Haustür auf. Auf seinem Sofa liegt Sultan, Füße hoch, Erdnüsse, Fernbedienung in der Hand, Ding. Er rückt kein Stück. Sultan 6 : 1 | K9 im Zimmer, langsame Fahrt | Rüdiger ist endlich zu Hause. Sultan schon länger. Punkt für Sultan. |
 | 19 | 18:00 vor dem Haus | Der Mann in Uniform kommt schnaufend am Bus an. Aus dem offenen Fenster fliegt ihm der Schlüssel in die Hand | K9 | Der echte Busfahrer ist jetzt auch da. |
-| 20 | 18:01 Garten | Rauch steigt über Rüdigers Gartenzaun auf: Sultan steht an Rüdigers Grill. NÄCHSTE FOLGE | Schwenk | In der nächsten Folge wird gegrillt. Bei Rüdiger. |
-| 21 | 18:01 | Geteiltes Bild, Rüdiger mit Grillzange, Sultan mit Flammen | schräg geteilt | Team Rüdiger oder Team Sultan? R |
+| 20 | 18:01 | NÄCHSTE FOLGE, Bild und Satz offen, bis Duell 8 feststeht | | offen |
+| 21 | 18:01 | Geteiltes Bild, beide Gesichter | schräg geteilt | Team Rüdiger oder Team Sultan? R |
 
 Tacho: lila, solange Sultan den Bus fährt, orange ab Nr 15 im Corsa. In Nr 1, 9, 12 bis 14 und ab Nr 18 ist er weg.
 
@@ -39,4 +39,4 @@ Tacho: lila, solange Sultan den Bus fährt, orange ab Nr 15 im Corsa. In Nr 1, 9
 | Parkplatz-Platte | Duell 3, der BMW steht noch am Schrottplatz | der Bus steht darauf |
 | Geflicktes Haus | Duell 1 | bleibt diesmal heil |
 
-Offen: Der Grill als Duell 8 ist nur ein Vorschlag.
+Grillfolge vom Kanalinhaber verworfen.
