@@ -1,4 +1,4 @@
-# Duell 3: Der letzte Parkplatz, Fassung 2 (Vorschlag für die PC-Version, wartet auf Freigabe)
+# Duell 3: Der letzte Parkplatz, Fassung 2 (freigegeben, für die PC-Version)
 
 Eine durchgehende Fahrt durch die Stadt bis vor Rüdigers Haus. Ziel: die Lücke. Etwa 70 Sekunden. R = „Das ham wa gleich.“
 Ein Nachmittag, eine Sonne. Kamerakürzel siehe `01_serienbibel/kamera_und_look.md`.
