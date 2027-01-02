@@ -1,4 +1,4 @@
-# Duell 6: Sultans Rache, Fassung 3 (Vorschlag für die PC-Version, Handlung freigegeben, Aura-Look wartet auf Freigabe)
+# Duell 6: Sultans Rache, Fassung 3 (Vorschlag für die PC-Version, freigegeben)
 
 Schließt fünf Minuten nach Duell 5 an. Ziel: Rüdiger will seinen Corsa retten. Etwa 80 Sekunden. R = „Das ham wa gleich.“
 **Vorgabe: Sultan hat unendlich Aura und dominiert komplett.** Alles, was Rüdiger versucht, gehört schon zu Sultans Plan.
@@ -34,7 +34,7 @@ Tacho in Nr 1, 3, 4, 6 und 7, er zeigt Rüdiger. Sultan im Kran hat keinen.
 - Er erklärt nichts und freut sich nicht. Das halbe Grinsen kommt erst in Nr 16.
 - Rüdiger bleibt auch trocken. Er verliert, weil Sultan schon vorher da war, nicht weil er dumm ist.
 
-## Aura im Bild (Stufen siehe `01_serienbibel/kamera_und_look.md`)
+## Aura im Bild, nur in dieser Folge (Stufen siehe `01_serienbibel/kamera_und_look.md`)
 
 | Nr | Stufe | Was man sieht |
 |---|---|---|
