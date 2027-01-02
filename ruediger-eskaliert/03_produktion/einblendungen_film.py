@@ -63,14 +63,15 @@ def rueckblick(t):
             b = ImageOps.colorize(b,(38,20,12),(255,238,205),(176,120,74)).convert('RGBA'); v = Image.new('L',(W,H_),150); ImageDraw.Draw(v).rounded_rectangle((70,90,W-70,H_-90),160,fill=0); b.paste((24,12,8),(0,0,W,H_),v.resize((W//8,H_//8)).filter(ImageFilter.GaussianBlur(12)).resize((W,H_))); k = 1+.10*(t-a); b = b.resize((int(W*k),int(H_*k))).crop((int(W*(k-1)/2),int(H_*(k-1)/2),int(W*(k-1)/2)+W,int(H_*(k-1)/2)+H_)); w = max(0,1-(t-a)/.10,1-(a+d-t)/.10); return Image.blend(b,Image.new('RGBA',b.size,(255,244,225,255)),min(1,w)*.85)
     return None
 def bild(t):
-    im = rueckblick(t) or Image.new('RGBA', (W,H_)); da = lambda n: L[n][0] <= t < L[n][1]
-    for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',0,.7),('tragen',0,.7),('gang2',1.6,.5),('gang3',1.9,.5),('vorne',.95,.8),('los',2.4,.8),('laster',0,.3)):
+    rb = rueckblick(t); im = rb or Image.new('RGBA', (W,H_)); da = lambda n: L[n][0] <= t < L[n][1]
+    for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',3.1 if D2 else 0,.7),('tragen',0,.7),('gang2',1.6,.5),('gang3',1.9,.5),('vorne',.95,.8),('los',2.4,.8),('laster',0,.3)):
         if n in L and da(n) and t-L[n][0] >= x: linien(im,t,y*min(1,(t-L[n][0]-x)/.5))
     if t > HAM[-1][1]+.25: linien(im,t,1)
     for v,n,ort,uhr in ORT:
         a, b = L[v][0], L[n][1]
+        if rb: lege(im, stempel('NEULICH','17:22' if t < L['tunnel'][0] else '17:50' if t < L['flug'][0] else '17:25',0), 420, 250, 1, 2.5, 1); break
         if a <= t < b: q = t-a; s = stempel(ort,uhr,0); br = min(1,960/s.width); k = 1+.9*max(0,1-q/.13); lege(im, s, 40+s.width*br/2+4*math.sin(q*60)*math.exp(-q*14), 250, k*br, 2.5, min(1,q/.05+.2)); break
-    q = meter(t)
+    q = None if rb else meter(t)
     if q: f = F(46); w = int(f.getlength(q[0])); d = ImageDraw.Draw(im); d.rounded_rectangle((52,328,52+w+44,408), 20, fill=(20,125,95) if q[1] else OR, outline=AU, width=6); d.text((74+w/2,367), q[0], font=f, fill=CR, anchor='mm', stroke_width=3, stroke_fill=AU)
     if tf <= t < (satz('sultan',2)-.06 if D1 else L['sultan'][1]-.02) if tf < 1e8 else False: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN',NAME,LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
     im = blitz(im,t,tf,.16,.85)

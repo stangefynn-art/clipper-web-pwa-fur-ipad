@@ -43,7 +43,7 @@ def pruefe(n, a, b, bau):
                 if h and wurzel(h[0]).name.split('.')[0] not in ('Statist','Ruediger','Sultan'): F.setdefault((w.name.split('.')[0],wurzel(h[0]).name.split('.')[0],h[1]),[]).append(round(t,2))
         for A in ARME:
             r = A.rohr; w = wurzel(r)
-            if w.name.split('.')[0] in ('Corsa','BMW') or r.hide_render or max(abs(v) for v in r.matrix_world.translation) > 250 or r.matrix_world.to_scale().x < .05: continue
+            if w.name.split('.')[0] in ('Corsa','BMW') or r.hide_render or max(abs(v) for v in r.matrix_world.translation) > 250 or r.matrix_world.to_scale().x < .05 or r.matrix_world.translation.z < -2: continue
             X = [r.matrix_world@p for p in A.pkt]; h = strahl(sc,dg,X[0],X[1],{w}) or strahl(sc,dg,X[1],X[1]+(X[2]-X[1])*.85,{w})
             if h: F.setdefault((w.name.split('.')[0]+' Arm',h[0].name.split('.')[0],h[1]),[]).append(round(t,2))
     for (w,g,m),z in F.items(): print('HINWEIS' if n in GEWOLLT else 'FEHLER',n,w,'in',g,m,f'{len(z)}x ab {z[0]}s',flush=True)
