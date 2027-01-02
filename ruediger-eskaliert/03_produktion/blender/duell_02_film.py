@@ -123,7 +123,9 @@ def stau():
     def u(t):
         for o,s,y,d in Q: a = s1+.25+d+.02*abs(y); q = e(t,a,a+.6); w = .10*math.exp(-abs(t-(tb+(yC-y)/46))*5)*sin(t*40); o.location = (s*(1.75+2.15*q),y,0); o.rotation_euler = (0,w,s*.14*sin(pi*q))
         q = e(t,s1+.1,s1+.8); ws = math.exp(-max(0,t-tb)*3.5)*(t > tb-.05); c(1.75+2.15*q,yC,t,2*sin(pi*q),.14*sin(pi*q),0,.06*ws*sin(t*30)); c.haltung(0); c.F.K.rotation_euler = (.04,0,-.2-.25*e(t,s1,s1+.3)+.9*e(t,tb+.05,tb+.3)); c.F.strähne.rotation_euler = (0,1.0*ws,0); y = yb(t); b(0,y if y < 66 else 300,t,46); AU(t,.9,1.6); b.F.K.rotation_euler = (-.12,0,0); z = e(t,s1-.1,s1+.6)
-        k(mix(mix((-.5,-13.5,3.6),(-1.2,-10.6,3.0),z),(.9,-9.0,1.15),e(t,s2-.45,s2-.15)), mix(mix((.4,2,2.6),(.9,1.5,1.8),z),(.9,yC,1.25),e(t,s2-.45,s2-.15)), 26, 0, .003+.10*math.exp(-abs(t-tb-.12)*7), t)
+        v = e(t,s2-.45,s2-.15); n = schnitt_(t,tb+.42); c.innen(n == 1)   # Kamera neben der Gasse, danach zu Rüdiger ins Auto
+        if n == 0: k(mix(mix((-.5,-13.5,3.6),(-1.2,-10.6,3.0),z),(1.62,-9.0,1.15),v), mix(mix((.4,2,2.6),(.9,1.5,1.8),z),(.9,yC,1.25),v), 26, 0, .003+.10*math.exp(-abs(t-tb-.12)*7), t)
+        else: c.F.K.rotation_euler = (.04,0,-.75+.75*e(t,tb+1.1,tb+1.5)); p_,z_ = c.innen(True,(-.50,-.96,-.35),(-.02,0,-.50)); k(mix(p_,z_,.12*e(t,tb+.42,D)),z_,20,.02,.004+.03*math.exp(-(t-tb-.42)*4),t)
     return u
 def felsen(ort, gr, m, e=None, rn=random):
     """Kantiger Felsbrocken: konvexe Hülle aus Zufallspunkten."""
