@@ -1,4 +1,4 @@
-# Duell 2: Mallorca, Fassung 2 (Vorschlag für die PC-Version, wartet auf Freigabe)
+# Duell 2: Mallorca, Fassung 2 (freigegeben, für die PC-Version)
 
 Eine durchgehende Reise ohne Ortssprung. Ziel: der letzte Platz nach Mallorca. Etwa 75 Sekunden. R = „Das ham wa gleich.“
 Ein Abend, eine Sonne: 18:00 bis 18:57 Uhr. Kamerakürzel siehe `01_serienbibel/kamera_und_look.md`.
