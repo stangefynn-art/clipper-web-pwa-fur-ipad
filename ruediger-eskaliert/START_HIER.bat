@@ -18,7 +18,8 @@ if not exist ".pc\uv\uv.exe" goto fehler
 ".pc\uv\uv.exe" pip install --python ".pc\venv\Scripts\python.exe" -r "pc\pakete.txt" || goto fehler
 echo ok> ".pc\fertig.txt"
 :start
-".pc\venv\Scripts\python.exe" "pc\pc.py"
+set PATH=%~dp0.pc\bin;%PATH%
+".pc\venv\Scripts\python.exe" "pc\einrichten.py"
 echo.
 pause
 exit /b

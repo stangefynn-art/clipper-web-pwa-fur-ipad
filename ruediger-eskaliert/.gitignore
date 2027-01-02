@@ -8,3 +8,8 @@ ton/*.json
 03_produktion/texturen/*.jpg
 03_produktion/texturen/*.png
 03_produktion/modelle/
+
+# Arbeitsmaterial, liegt nur privat vor
+material/
+*.zip
+03_produktion/texturen/*.webp
