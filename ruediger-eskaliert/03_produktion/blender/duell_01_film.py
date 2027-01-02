@@ -436,7 +436,7 @@ def ende():
         h0 = M@(S.arme[1].ende+Vector((0,0,.10))); h1 = S.K.matrix_world@Vector((0,-.40,-.17)); f_ = min(1,max(0,(ph-.20)/.55)); NU.location = Vector(h0).lerp(h1,f_)+Vector((0,-.05,1.0*4*f_*(1-f_)*.55)); NU.rotation_euler = (9*ph,5*ph,0); NU.scale = ((.045,.06,.040) if ph < .76 else (.001,)*3); di(S,t,z2+.95,0,1.2)
         fa = max(0,t-tb); LB.rotation_euler = (0,(-1.15*min(1,rein(fa,0,.38))-.10*math.exp(-max(0,fa-.38)*4)*sin(max(0,fa-.38)*13)) if fa else -.03,0)
         if n == 1: q = e(t,s2-.15,s2+.55); k(mix((0,-64.6,60.1),(-.12,-62.6,60.02),q),mix((0,-60,60.05),(-.12,-60,60.02),q),40,0,.002,t)
-        else: k((.05,-25.9,4.42),(.05,0,4.42),110,0,.0,t)
+        else: k((.05,-25.9,3.85),(.05,0,3.85),84,0,.0,t)
     return u
 BAU = {'fenster':fenster,'sultan':auftritt,'plan':plan_,'knopf':nahe('knopf',(-1.72,-.35,.03),.10,0,lambda: tags(lambda: gasse(False))),'test':test,'vier':vier,'maeher':maeher,'dose':dose,'turbine':turbine_,'los':los,'gang2':gang2,'gang3':gang3,'gang4':gang4,'klau':klau,'flughafen':flughafen,'gang6':gang6,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'wucht':wucht,'vorne':vorne,'kurve':kurve,'pointe':pointe,'ende':ende,'ham3':nahe('ham3',(-1.75,-2.6,.05),.10,4,lambda: tags(lambda: gasse(False)),True)}
 SCHNITTE = []
