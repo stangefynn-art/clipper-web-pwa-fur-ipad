@@ -1,5 +1,5 @@
 """Duell 1: Wer ist schneller auf 100? Aufruf wie folge_01_film.py. Schnittplan: ton/plan_duell_01.json"""
-import os; os.environ['RUEDI_PLAN'] = 'plan_duell_01.json'
+import os; os.environ.setdefault('RUEDI_PLAN','plan_duell_01.json')
 from folge_01_film import *
 from folge_02_film import erde_
 from wagen import *
@@ -409,7 +409,7 @@ def flughafen():
             y = -5.2-3.4*q-1.1*q*q; R.ort(5.9,y,0,0); R.renn(t,3.5,.24,griff=(.46,.98)); b_ = .03*abs(sin(t*19)); SK.location = (5.9,y+.46,b_); SK.rotation_euler = (0,0,pi); TG.location = (5.9,y+2.10,1.04+b_); TG.rotation_euler = (0,.03*sin(t*17),0); SL.scale = (.001,)*3
         for o,p,a in ST: v = r/1.0-p*.25; o.location = (-5.6+a*(1.0+2.2*max(0,v)),-1.5+1.6*a,.3+.8*max(0,v)); o.scale = (max(.001,(.4+1.2*v)*(1-v)**.6) if 0 < v < 1 else .001,)*3
         if n == 0: licht_an(FL,(9.0,-6.5,4.0),(6.3,-1.8,2.0),190); k(mix((10.1,-8.4,1.15),(9.3,-7.4,1.25),e(t,0,z1)),(6.25,-1.9,1.95),27,-.02,.003,t)
-        else: y = R.w.location.y; licht_an(FL,(8.5,y-6.5,4.2),(5.9,y,1.4),230); k((8.9-.3*q,y-9.3+.5*q,1.05),(3.6,y+3.0,2.75),23,-.03,.006+stoss(t,tk,.14),t)
+        else: y = R.w.location.y; licht_an(FL,(10.5,y-4.5,4.2),(5.9,y+.8,1.4),300); k((11.9-.4*q,y-5.6+.6*q,1.0),(4.9,y+1.6,2.35),23,-.03,.006+stoss(t,tk,.14),t)
     return u
 def gardine(y, x0, x1, z0, z1_, m, e_=None): return quader(((x0+x1)/2,y,(z0+z1_)/2),(x1-x0,.05,z1_-z0),m,e_,0)
 def flickwerk():
@@ -421,24 +421,25 @@ def hightech(z):
     """Sultans Haus: dunkler Glanzboden, Lichtleisten, goldener Löwe, der BMW steht als Möbel im Wohnzimmer."""
     dk = mat('ht_wand',(.030,.024,.055),.35); bo = mat('ht_boden',(.014,.012,.022),.08); li = leucht('ht_lila',(.50,.10,1),5); tk_ = leucht('ht_tuerk',(.05,.75,1),4); go = gold(); quader((0,1.0,z-.06),(8.4,6.6,.12),bo,None,0); quader((0,4.25,z+2.1),(8.4,.12,4.3),dk,None,0); [quader((s_*4.1,1.0,z+2.1),(.2,6.6,4.3),dk,None,0) for s_ in (-1,1)]; quader((0,1.0,z+4.25),(8.4,6.6,.12),dk,None,0)
     [quader((0,4.14,z+h),(8.0,.04,.05),li,None,0) for h in (.12,3.95)]; [quader((s_*3.96,1.0,z+3.95),(.04,6.4,.05),li,None,0) for s_ in (-1,1)]
-    for i,(x,h,m) in enumerate(((-3.0,2.75,li),(-2.36,3.12,tk_),(-1.72,2.75,li),(-2.36,2.38,dk),(-1.08,3.12,tk_))): pts = [(x+.34*cos(pi/3*q),4.12,z+h+.34*sin(pi/3*q)) for q in range(7)]; schlauch(pts,.018,m if m is not dk else li); netz([(x+.31*cos(pi/3*q),4.15,z+h+.31*sin(pi/3*q)) for q in range(6)],[tuple(range(6))],mat('ht_hex',(.06,.03,.14),.3))
-    for i in range(18): h = .12+.42*abs(sin(i*1.7)); quader((.55+.16*i,4.13,z+2.95),(.09,.03,h*1.6),tk_ if i%2 else li,None,0)
-    SO = gelenk('SofaS',None,(-1.25,.1,z)); le = mat('ht_leder',(.020,.018,.026),.30); quader((0,.05,.26),(2.9,.95,.36),le,SO,.10); quader((0,.50,.62),(2.9,.28,.72),le,SO,.12); [quader((s_*1.38,.05,.48),(.30,.95,.50),le,SO,.12) for s_ in (-1,1)]; quader((0,-.44,.10),(2.8,.02,.04),li,SO,0); TI = gelenk('Tisch',None,(-1.25,-1.15,z)); quader((0,0,.34),(1.5,.62,.05),mat('ht_glas',(.05,.06,.09),.04),TI,.02); [quader((a*.6,0,.16),(.06,.5,.32),go,TI,.01) for a in (-1,1)]
+    for i,(x,h,m) in enumerate(((-2.05,2.95,li),(-1.41,3.32,tk_),(-.77,2.95,li),(-1.41,2.58,dk),(-.13,3.32,tk_))): pts = [(x+.34*cos(pi/3*q),4.12,z+h+.34*sin(pi/3*q)) for q in range(7)]; schlauch(pts,.018,m if m is not dk else li); netz([(x+.31*cos(pi/3*q),4.15,z+h+.31*sin(pi/3*q)) for q in range(6)],[tuple(range(6))],mat('ht_hex',(.06,.03,.14),.3))
+    for i in range(18): h = .12+.42*abs(sin(i*1.7)); quader((.60+.105*i,4.13,z+2.95),(.06,.03,h*1.6),tk_ if i%2 else li,None,0)
+    SO = gelenk('SofaS',None,(-.80,.1,z)); le = mat('ht_leder',(.020,.018,.026),.30); quader((0,.05,.26),(2.9,.95,.36),le,SO,.10); quader((0,.50,.62),(2.9,.28,.72),le,SO,.12); [quader((s_*1.38,.05,.48),(.30,.95,.50),le,SO,.12) for s_ in (-1,1)]; quader((0,-.44,.10),(2.8,.02,.04),li,SO,0); TI = gelenk('Tisch',None,(-.80,-1.15,z)); quader((0,0,.34),(1.5,.62,.05),mat('ht_glas',(.05,.06,.09),.04),TI,.02); [quader((a*.6,0,.16),(.06,.5,.32),go,TI,.01) for a in (-1,1)]
     SC = gelenk('Schale',TI,(.38,0,.37)); zylinder((0,0,.05),.19,.10,go,SC,bevel=.03); nu = mat('nuss',(.62,.36,.13),.6); rn = random.Random(1); [kugel((.14*rn.uniform(-1,1),.14*rn.uniform(-1,1),.11+.05*rn.random()),(.035,.05,.03),nu,SC) for _ in range(40)]; return SO,nu,li
 def ende():
     """Vorschau als geteiltes Bild: oben Sultan im High-Tech-Haus mit Erdnüssen und Dose, unten Rüdiger vor dem geflickten Loch. Beide sehen dieselbe Werbung."""
-    wohnzimmer(); LB = flickwerk(); ZO = 4.62; SO2,nu,li = hightech(ZO); D = DA['ende']; s0,s1,s2 = (satz('ende',i) for i in range(3)); z1 = s1-.06; z2 = s2+.72; SO = gelenk('Sofa',None,(-1.35,.1,0)); SO.scale = (1.15,)*3; sofa_(SO); c = Corsa(fahrer=False); c(2.25,-.1,0,0,0); c.A.rotation_euler = (.0,.03,0); b = Bmw(fahrer=False); b(1.75,2.55,0,0,pi/2+.18,0,0,ZO); R = ruediger(4,.3); R.w.scale = (.86,)*3; S = sultan(.94); dz = rbdose(); NU = kugel((0,0,0),(.045,.06,.040),nu); di = Ding(); k = Kam(60)
+    wohnzimmer(); LB = flickwerk(); ZO = 4.62; SO2,nu,li = hightech(ZO); D = DA['ende']; s0,s1,s2 = (satz('ende',i) for i in range(3)); z1 = s1-.06; z2 = s2+.72; SO = gelenk('Sofa',None,(-.80,.1,0)); SO.scale = (1.15,)*3; sofa_(SO); c = Corsa(fahrer=False); c(2.25,-.1,0,0,0); c.A.rotation_euler = (.0,.03,0); b = Bmw(fahrer=False); b(1.75,2.55,0,0,pi/2+.18,0,0,ZO); R = ruediger(4,.3); R.w.scale = (.86,)*3; S = sultan(.94); dz = rbdose(); NU = kugel((0,0,0),(.045,.06,.040),nu); di = Ding(); k = Kam(60)
     quader((0,-5.86,4.40),(30,.10,.20),leucht('trenner',(1,.96,.88),1.6),None,0); [quader((0,-2.5,z_),(30,.10,6),mat('rahmen_d',(.010,.008,.016),.9),None,0) for z_ in (ZO+4.15+3,-3.02)]; TV = gelenk('TVO',None,(0,-60,60)); g,A = fernseher(TV); quader((0,-59,60),(30,.1,30),mat('schwarz_w',(.004,.004,.006),1),None,0); L1 = flaeche((-1.0,-4.2,1.5),(-1.3,0,1.3),130,1.8,(.55,.78,1)); L2 = flaeche((-1.0,-4.2,ZO+1.7),(-1.25,0,ZO+1.4),130,1.8,(.55,.78,1)); L3 = flaeche((1.5,-1.5,ZO+3.9),(1.7,2.5,ZO+.8),200,2.0,(.80,.60,1)); L4 = flaeche((-1.2,-2.0,ZO+3.9),(-1.25,0,ZO+.8),110,1.5,(1,.84,.70)); tb = s0+.55; per = 1.15; hw = e
     def u(t):
-        n = schnitt_(t,z1,z2); A.scale = (1+.06*sin(t*9),)*3; fl_ = 1+.18*sin(t*13)+.10*sin(t*29); L1.data.energy = 130*fl_; L2.data.energy = 130*fl_; bl = e(t,z2+.35,z2+.62); R.ort(-1.35,-.02,.02,0); sitzen(R); [a.setze(((a.s*.40,0,1.24),(a.s*.62,-.26,1.0),(a.s*.34,-.60,.86))) for a in R.arme]; R.K.rotation_euler = (.04-.42*bl,.0,.16*bl); S.ort(-1.25,.02,ZO-.02,0); sitzen(S,-1.35); S.w.rotation_euler[0] = -.10
+        n = schnitt_(t,z1,z2); A.scale = (1+.06*sin(t*9),)*3; fl_ = 1+.18*sin(t*13)+.10*sin(t*29); L1.data.energy = 130*fl_; L2.data.energy = 130*fl_; bl = e(t,z2+.35,z2+.62); R.ort(-.80,-.02,.02,0); sitzen(R); [a.setze(((a.s*.40,0,1.24),(a.s*.62,-.26,1.0),(a.s*.34,-.60,.86))) for a in R.arme]; R.K.rotation_euler = (.04-.42*bl,.0,.16*bl); S.ort(-.80,.02,ZO-.02,0); sitzen(S,-1.35); S.w.rotation_euler[0] = -.10
         ph = ((t+.35)%per)/per; auf = e(ph,0,.22)*(1-e(ph,.22,.40)); S.arme[1].setze(((.36,0,1.46),(.70,-.16,1.12),(.52,-.52,1.22+.26*auf))); S.arme[0].setze(((-.36,0,1.46),(-.70,-.10,1.20),(-.58,-.50,1.36))); S.K.rotation_euler = (-.16+.50*bl,0,0); S.mund(.55*(e(ph,.40,.55)-e(ph,.74,.80)),.1,.8); bpy.context.view_layer.update(); M = S.w.matrix_world; dz.location = M@(S.arme[0].ende+Vector((0,-.10,.07))); dz.rotation_euler = (.1,0,.3); dz.scale = (.95,)*3
         h0 = M@(S.arme[1].ende+Vector((0,0,.10))); h1 = S.K.matrix_world@Vector((0,-.40,-.17)); f_ = min(1,max(0,(ph-.20)/.55)); NU.location = Vector(h0).lerp(h1,f_)+Vector((0,-.05,1.0*4*f_*(1-f_)*.55)); NU.rotation_euler = (9*ph,5*ph,0); NU.scale = ((.045,.06,.040) if ph < .76 else (.001,)*3); di(S,t,z2+.95,0,1.2)
         fa = max(0,t-tb); LB.rotation_euler = (0,(-1.15*min(1,rein(fa,0,.38))-.10*math.exp(-max(0,fa-.38)*4)*sin(max(0,fa-.38)*13)) if fa else -.03,0)
         if n == 1: q = e(t,s2-.15,s2+.55); k(mix((0,-64.6,60.1),(-.12,-62.6,60.02),q),mix((0,-60,60.05),(-.12,-60,60.02),q),40,0,.002,t)
-        else: k((0,-25.9,3.85),(0,0,3.85),60,0,.0,t)
+        else: k((.05,-25.9,4.42),(.05,0,4.42),110,0,.0,t)
     return u
 BAU = {'fenster':fenster,'sultan':auftritt,'plan':plan_,'knopf':nahe('knopf',(-1.72,-.35,.03),.10,0,lambda: tags(lambda: gasse(False))),'test':test,'vier':vier,'maeher':maeher,'dose':dose,'turbine':turbine_,'los':los,'gang2':gang2,'gang3':gang3,'gang4':gang4,'klau':klau,'flughafen':flughafen,'gang6':gang6,'ham2':ham_innen(lambda: satz('ham2'),feuerkulisse),'wucht':wucht,'vorne':vorne,'kurve':kurve,'pointe':pointe,'ende':ende,'ham3':nahe('ham3',(-1.75,-2.6,.05),.10,4,lambda: tags(lambda: gasse(False)),True)}
-TEIL = {'vorne':round((satz('vorne',2)-.12)*12)/12}   # diese Einstellung wechselt mittendrin den Schauplatz
 SCHNITTE = []
-for n,a,b in PLAN['schnitt']: SCHNITTE += [(n,a,b,BAU[n])] if n not in TEIL else [(n,a,a+TEIL[n],BAU[n]),(n,a+TEIL[n],b,vorne2)]
+if 'vorne' in DA:   # nur wenn der Schnittplan von Duell 1 geladen ist, Duell 2 benutzt dieselben Bausteine
+    TEIL = {'vorne':round((satz('vorne',2)-.12)*12)/12}   # diese Einstellung wechselt mittendrin den Schauplatz
+    for n,a,b in PLAN['schnitt']: SCHNITTE += [(n,a,b,BAU[n])] if n not in TEIL else [(n,a,a+TEIL[n],BAU[n]),(n,a+TEIL[n],b,vorne2)]
 if __name__ == '__main__': werkzeug.haupt(SCHNITTE)

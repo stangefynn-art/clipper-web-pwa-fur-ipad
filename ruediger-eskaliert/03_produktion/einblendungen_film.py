@@ -17,14 +17,14 @@ DREI = 'flur' in L
 if DREI:
     STAND, NEXT = '3 : 0', 'RÜDIGER MÄHT DEN RASEN'; WEG_ = {}
     ORT = [('flur','flur','FLUR','19:56'),('leiter','knopf','VORGARTEN','19:57'),('turm','turm','FLUR','19:57'),('dach','fern','DACH','19:58'),('tragen','tragen','INNENSTADT','19:58'),('dreh','dreh','VORGARTEN','19:59'),('ham2','ham2','FLUR','19:59'),('dunkel','dunkel','DEUTSCHLAND','19:59'),('schiff','schiff','VORGARTEN','19:59'),('schwester','schwester','FLUR','20:00'),('pointe','pointe','HAUSWAND','20:00')]
-D1 = 'maeher' in L; D2 = 'packen' in L; DUELL = D1 or D2
+D1 = 'maeher' in L; D2 = 'haustuer' in L; DUELL = D1 or D2
 if D1:
     NAME, STAND, WEG_, NEXT = 'BREMST NUR FÜR SELFIES', '1 : 0', {}, 'NUR EINER FLIEGT NACH MALLORCA'
     ORT = [('fenster','knopf','RÜDIGERS FENSTER','16:58'),('test','vier','INNENSTADT','17:10'),('klau','klau','NACHBARS GARTEN','17:12'),('maeher','maeher','RÜDIGERS GARAGE','17:22'),('dose','dose','INNENSTADT','17:25'),('flughafen','flughafen','FLUGHAFEN','17:40'),('turbine','turbine','RÜDIGERS GARAGE','17:50'),('los','vorne','INNENSTADT','18:00'),('kurve','pointe','RÜDIGERS HAUS','18:01'),('ende','ende','BEI BEIDEN ZU HAUSE','20:15')]
 if D2:
-    NAME, STAND, ZIEL = 'HAT ALLES DABEI', '1 : 0', 'BIS MALLORCA: '
-    ORT = [('packen','auftritt','VORGARTEN','06:00'),('wette','wette','MALLORCA','06:01'),('knopf','knopf','VORGARTEN','06:02'),('stau','stau','AUTOBAHN','08:30'),('alpen','alpen','ALPEN','10:00'),('laster','laster','AUTOBAHN','11:30'),('hafen','ham2','HAFEN','14:00'),('meer','meer','MITTELMEER','14:05'),('insel','insel','MITTELMEER','14:10'),('liege','pointe','AM POOL','14:11')]
-    WEG_ = {'stau':(1400000,1380000),'alpen':(900000,840000),'laster':(600000,560000),'hafen':(240000,240000),'meer':(230000,60000)}
+    NAME, STAND, ZIEL, NEXT = 'GUCKT MIT, ZAHLT NICHT', '2 : 0', 'BIS MALLORCA: ', 'NUR NOCH EIN PARKPLATZ'
+    ORT = [('sofa','knopf','RÜDIGERS WOHNZIMMER','20:15'),('haustuer','haustuer','VORGARTEN','20:16'),('buero','buero','REISEBÜRO','20:20'),('los','los','AUTOBAHN','20:30'),('stau','stau','AUTOBAHN','23:30'),('alpen','alpen','ALPEN','07:00'),('tunnel','lawine','ALPEN','08:00'),('hafen','ham2','HAFEN','12:00'),('meer','flug','MITTELMEER','12:05'),('strand','pointe','MALLORCA','12:30'),('ende','ende','MORGEN','09:00')]
+    WEG_ = {'los':(1846000,1830000),'stau':(1400000,1400000),'alpen':(980000,980000),'tunnel':(970000,965000),'hafen':(260000,260000),'flug':(180000,20000)}
 def meter(t):
     for n,(v0,v1) in WEG_.items():
         a, b = L[n]; a += 2.4 if n == 'start' else 0
@@ -49,8 +49,21 @@ def tafel():
     if 'tafel' not in _k:
         im = Image.new('RGBA',(980,230)); d = ImageDraw.Draw(im); d.rounded_rectangle((6,6,974,224), 34, fill=CR, outline=AU, width=9); d.rounded_rectangle((6,6,330,224), 34, fill=LI, outline=AU, width=9); d.rounded_rectangle((650,6,974,224), 34, fill=(20,125,125), outline=AU, width=9); d.text((168,112),'SULTAN',font=F(80),fill=CR,anchor='mm',stroke_width=4,stroke_fill=AU); d.text((812,112),'RÜDIGER',font=F(72),fill=CR,anchor='mm',stroke_width=4,stroke_fill=AU); d.text((490,112),STAND,font=F(130),fill=OR,anchor='mm',stroke_width=8,stroke_fill=AU); _k['tafel'] = im
     return _k['tafel']
+import os
+RUECK = []
+if D2:   # Rückblenden: echte Bilder aus Duell 1, warm eingefärbt. (ab, Dauer, Einstellung in Duell 1, Startzeit dort)
+    P1 = json.load(open(H/'ton/plan_duell_01.json')); L1 = {n:(a,b) for n,a,b in P1['schnitt']}; S1 = lambda n,k=0: [q for q in P1['saetze'] if q[0] == n][k][1]; BILD1 = Path(os.environ.get('RUECKBLICK',H/'bilder_duell_01')); me = max(q[2] for q in P['saetze'] if q[0] == 'meer')
+    RUECK = [(satz('alpen',2)-.06,1.0,S1('maeher',1)-1.25),(me+.06,1.05,S1('turbine',1)-.95),(satz('flug',1)-.06,1.0,L1['dose'][0]+.55)]
+def rueckblick(t):
+    for a,d,q in RUECK:
+        if a <= t < a+d:
+            i = int((q+t-a)*24); i -= i%2; f = BILD1/f'{i:05d}.png'
+            if not f.exists(): return None
+            b = Image.open(f).convert('L').resize((W,H_),Image.LANCZOS); from PIL import ImageOps, ImageFilter
+            b = ImageOps.colorize(b,(38,20,12),(255,238,205),(176,120,74)).convert('RGBA'); v = Image.new('L',(W,H_),150); ImageDraw.Draw(v).rounded_rectangle((70,90,W-70,H_-90),160,fill=0); b.paste((24,12,8),(0,0,W,H_),v.resize((W//8,H_//8)).filter(ImageFilter.GaussianBlur(12)).resize((W,H_))); k = 1+.10*(t-a); b = b.resize((int(W*k),int(H_*k))).crop((int(W*(k-1)/2),int(H_*(k-1)/2),int(W*(k-1)/2)+W,int(H_*(k-1)/2)+H_)); w = max(0,1-(t-a)/.10,1-(a+d-t)/.10); return Image.blend(b,Image.new('RGBA',b.size,(255,244,225,255)),min(1,w)*.85)
+    return None
 def bild(t):
-    im = Image.new('RGBA', (W,H_)); da = lambda n: L[n][0] <= t < L[n][1]
+    im = rueckblick(t) or Image.new('RGBA', (W,H_)); da = lambda n: L[n][0] <= t < L[n][1]
     for n,x,y in (('lauf',.9,1),('ueber',.0,.75),('held',0,.85),('stuhl',2.6,.9),('meer',0,.7),('tragen',0,.7),('gang2',1.6,.5),('gang3',1.9,.5),('vorne',.95,.8),('los',2.4,.8),('laster',0,.3)):
         if n in L and da(n) and t-L[n][0] >= x: linien(im,t,y*min(1,(t-L[n][0]-x)/.5))
     if t > HAM[-1][1]+.25: linien(im,t,1)
@@ -59,7 +72,7 @@ def bild(t):
         if a <= t < b: q = t-a; s = stempel(ort,uhr,0); br = min(1,960/s.width); k = 1+.9*max(0,1-q/.13); lege(im, s, 40+s.width*br/2+4*math.sin(q*60)*math.exp(-q*14), 250, k*br, 2.5, min(1,q/.05+.2)); break
     q = meter(t)
     if q: f = F(46); w = int(f.getlength(q[0])); d = ImageDraw.Draw(im); d.rounded_rectangle((52,328,52+w+44,408), 20, fill=(20,125,95) if q[1] else OR, outline=AU, width=6); d.text((74+w/2,367), q[0], font=f, fill=CR, anchor='mm', stroke_width=3, stroke_fill=AU)
-    if tf <= t < (satz('sultan',2)-.06 if D1 else L['sultan'][1]) if tf < 1e8 else False: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN',NAME,LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
+    if tf <= t < (satz('sultan',2)-.06 if D1 else L['sultan'][1]-.02) if tf < 1e8 else False: q = t-tf; k = min(1,q/.13); lege(im, schild('SULTAN',NAME,LI), 540-900*(1-k)**2, 1205, 1+.12*max(0,1-abs(q-.17)/.08), 4)
     im = blitz(im,t,tf,.16,.85)
     for n,v0,v1,fa in (('lauf',12,247,OR),('ueber',247,260,LI)):
         if n in L and da(n):
@@ -72,7 +85,7 @@ def bild(t):
     if tb <= t < L.get('blitz',(0,0))[1]:
         im = blitz(im,t,tb,.22,1)
         if t >= tb+.16: q = min(1,(t-tb-.16)/.12); lege(im, FO, 555, 830, .7+.3*q, 7-4*q)
-    a = (satz('pointe',1)+.20 if D1 else satz('pointe')+2.0) if DUELL else satz('pointe',1)+1.9 if DREI else satz('pointe',1)+1.5 if ZWEI else satz('alt',1)+1.25
+    a = (satz('pointe',1 if D1 else 2)+.20) if DUELL else satz('pointe',1)+1.9 if DREI else satz('pointe',1)+1.5 if ZWEI else satz('alt',1)+1.25
     if a <= t < L['pointe' if ZWEI or DREI or DUELL else 'alt'][1]: q = t-a; lege(im, tafel(), 540, 1705, 1+.8*max(0,1-q/.14), -2, min(1,q/.05+.2))
     if 'ende' in L and t >= L['ende'][0]:
         k = min(1,(t-L['ende'][0])/.25); k = 1-(1-k)**3; d = ImageDraw.Draw(im); o = int(190*k); d.rectangle((0,0,W,o),fill=AU); d.rectangle((0,1920-int(330*k),W,1920),fill=AU); d.rectangle((0,o,W,o+10),fill=OR); d.rectangle((0,1920-int(330*k)-10,W,1920-int(330*k)),fill=OR); lege(im, schild('NÄCHSTE FOLGE',NEXT,OR), 540, 1720+400*(1-k), .92, 0)

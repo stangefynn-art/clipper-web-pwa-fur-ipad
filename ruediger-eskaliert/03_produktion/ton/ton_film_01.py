@@ -22,7 +22,7 @@ def ruckel(n):
     for q in (0,.30,.62): g(n, s(n)+q, '389665', -21, .35, .5, .7)
 def rollt(n, a, b, db=-26): g(n, a, '105053', db, 0, b-a, 1.25, loop=True, ab=.1)   # E-Roller
 def rasen(n, a, b, db=0): lauf(n,a,b,-22+db); g(n,a,'386384',-25+db,0,b-a,.8,loop=True,an=.2,ab=.1); g(n,a,'407029',-25+db,1,b-a,1.4,an=.2,ab=.1)
-ZWEI = 'tor' in D; DREI = 'flur' in D; D1 = 'maeher' in D; D2 = 'packen' in D
+ZWEI = 'tor' in D; DREI = 'flur' in D; D1 = 'maeher' in D; D2 = 'haustuer' in D
 if not ZWEI and not DREI and not D1 and not D2:
     g('start',0,'389742',-33,0,D['start'],loop=True,ab=.3); tb = s('start',1)+.35; g('start',tb,'426256',-28,.3,.5); g('start',tb+.02,'414671',-23,pan=.3)
     tf = s('sultan')-.10; g('sultan',0,'389742',-36,0,.6); g('sultan',.45,'411841',-20,3.2,1.0,1.4,an=.3,ab=.2,pan=.5); rollt('sultan',.45,tf-.1,-24); g('sultan',tf-.45,'340606',-17,.2,.5,1.3); g('sultan',tf-.03,'402238',-14,0,.5,.7); g('sultan',tf,'332668',-11,0,.5,.8); g('sultan',tf,'435414',-22,0,.8,.6); g('sultan',tf+.80,'418229',-24,.2,.4,2.2)
@@ -83,14 +83,14 @@ def auftritt_(n):
     tf = s(n)-.10; g(n,tf-.45,'340606',-16,.2,.5,1.2); g(n,tf-.03,'402238',-14,0,.5,.7); g(n,tf,'332668',-11,0,.5,.8); g(n,tf,'435414',-22,0,.8,.6); g(n,tf+.80,'418229',-24,.2,.4,2.2); return tf
 def lossatz(): ruckel('ham3'); l_ = s('ham3')+1.10; g('ham3',l_+.1,'389658',-14,2.2,D['ham3']-l_-.1,1.2); g('ham3',l_+.2,'402238',-12,0,.4,.8); g('ham3',D['ham3']-.16,'332668',-9,0,.16,.8,ab=.03)
 def knopf_(): g('knopf',.46,'418229',-15,.2,.5,1.5); g('knopf',.10,'426256',-31,.5,.4); ruckel('knopf')
+def v8(n, a, b, db=-17, ab_=0, te=1.0): g(n,a,'339703',db,ab_,b-a,te,an=.04,ab=.12)
+def knall(n, t, db=-13): g(n,t,'385935',db,0,.45,1.1); g(n,t+.11,'385935',db-3,0,.4,1.35); g(n,t+.20,'332668',db-4,0,.3,1.4)   # Fehlzündung im Auspuff
+def drift(n, t, d, db=-13, te=1.0): g(n,t,'426021',db,.10,min(d,1.15/te),te,an=.05,ab=.2); g(n,t+.1,'411841',db-4,3.2,d,1.2,an=.15,ab=.25)   # quietschende Reifen
+def ding(n, t, db=-15): g(n,t,'383593',db,0,1.4,1.25,an=.001,ab=.9)
+def lachen(n, t, d, db=-15): g(n,t,'393342',db,0,d,1.0,an=.02,ab=.2)
+def turb(n, a, b, db=-20, te=1.3): g(n,a,'187708',db,2.0,b-a,te,an=.08,ab=.12)
 if D1:
     # Motorenklang je Wagen: Rüdiger = Kleinwagen mit Mäher und Turbine, Sultan = V8
-    def v8(n, a, b, db=-17, ab_=0, te=1.0): g(n,a,'339703',db,ab_,b-a,te,an=.04,ab=.12)
-    def knall(n, t, db=-13): g(n,t,'385935',db,0,.45,1.1); g(n,t+.11,'385935',db-3,0,.4,1.35); g(n,t+.20,'332668',db-4,0,.3,1.4)   # Fehlzündung im Auspuff
-    def drift(n, t, d, db=-13, te=1.0): g(n,t,'426021',db,.10,min(d,1.15/te),te,an=.05,ab=.2); g(n,t+.1,'411841',db-4,3.2,d,1.2,an=.15,ab=.25)   # quietschende Reifen
-    def ding(n, t, db=-15): g(n,t,'383593',db,0,1.4,1.25,an=.001,ab=.9)
-    def lachen(n, t, d, db=-15): g(n,t,'393342',db,0,d,1.0,an=.02,ab=.2)
-    def turb(n, a, b, db=-20, te=1.3): g(n,a,'187708',db,2.0,b-a,te,an=.08,ab=.12)
     g('fenster',0,'389742',-31,0,D['fenster'],loop=True,ab=.3); g('fenster',.75,'340606',-20,.2,.5,1.2); g('fenster',s('fenster')+1.0,'414671',-24,pan=.3)
     tf = s('sultan',1)-.08; v8('sultan',0,tf,-17,1.0); drift('sultan',max(0,tf-.95),.95,-10); g('sultan',tf,'332668',-10,0,.5,.7); g('sultan',tf,'435414',-20,0,.8,.6); knall('sultan',tf+.28,-15); ding('sultan',tf+.50,-13); g('sultan',0,'113184',-27,0,.6); lachen('sultan',s('sultan',2)+.1,D['sultan']-s('sultan',2)-.1,-14); ding('sultan',s('sultan',2)+1.05,-16)
     g('plan',0,'389742',-33,0,D['plan'],loop=True); lachen('plan',0,.55,-24); g('plan',D['plan']-.72,'402238',-22,0,.35,1.3); g('plan',D['plan']-.24,'402238',-12,0,.22,1.1); g('plan',D['plan']-.11,'332668',-12,0,.11,.9); knopf_()
@@ -114,19 +114,30 @@ if D1:
     z = s('pointe',1)-.06; g('pointe',0,'132929',-24,3.0,z); [g('pointe',q,'427390',-24,0,.3,1.1) for q in (.25,.6)]; g('pointe',.85,'332668',-15,0,.4,1.1); g('pointe',.85,'276938',-20,0,.5,1.4); g('pointe',z-.9,'113184',-20,0,.6); lachen('pointe',z,D['pointe']-z,-12); ding('pointe',z+.55,-13); g('pointe',s('pointe',1)+.20,'332668',-12,0,.4,.9)
     tb = s('ende')+.55; z2 = s('ende',2)+.72; g('ende',0,'402238',-16,0,.6,.7); g('ende',0,'425074',-33,1,D['ende'],1.4); [g('ende',q,'406278',-25,0,.10,1.5) for q in np.arange(.60,D['ende']-.2,1.15)]; g('ende',tb+.05,'245410',-21,0,.35,1.6); g('ende',tb+.38,'427390',-16,0,.4,.9); g('ende',s('ende',2)+.15,'332668',-15,0,.4,1.0); g('ende',z2+.35,'402238',-18,0,.4,1.3); ding('ende',z2+.95,-14); lossatz()
 if D2:
-    t1 = s('packen',1); tw = t1+.55; g('packen',0,'389742',-33,0,D['packen'],loop=True,ab=.3); g('packen',tw-.05,'402238',-17,0,.5,1.5); g('packen',tw+.55,'332668',-17,0,.3,1.5); g('packen',t1-.3,'426256',-25,.5,.3)
-    tf = auftritt_('auftritt'); motor('auftritt',0,tf,-22,.8); g('auftritt',tf-.9,'340606',-13,0,.9,.9,ab=.15); [g('auftritt',q,'427390',-20+2*i,0,.4,1.2-.2*i) for i,q in enumerate((.35,.75,tf-.25))]; g('wette',0,'425074',-27,1,D['wette'],1.3); g('wette',s('wette')+.4,'418229',-20,.2,.8,2.0); g('wette',s('wette')+.5,'332668',-16,0,.3,1.2); knopf_()
-    t1,t2 = s('stau',1),s('stau',2); tv = t2-.25; motor('stau',0,tv-.3,-29,.6); [g('stau',q,'420716',-26,.5,.35,2.0,pan=p) for q,p in ((.3,-.6),(.9,.5),(1.3,-.2))]; g('stau',t1+.2,'340606',-22,.2,.6,1.3); motor('stau',max(0,tv-.5),D['stau'],-18,1.2); g('stau',tv,'411841',-12,3.7,1.0,1.3,an=.2,ab=.5); g('stau',tv+.05,'402238',-13,0,.6,.8); g('stau',tv+.6,'414671',-23,pan=.4)
-    DROP = .25; dt = (D['alpen']-.30)/5; g('alpen',0,'407029',-24,1,D['alpen'],1.1,loop=True); [(g('alpen',.25+dt*i,'332668',-10,0,.4,.8),g('alpen',.25+dt*i,'427390',-19),g('alpen',.28+dt*i,'399453',-19,.4,.35,.7),g('alpen',.3+dt*i,'402238',-16,0,.6,.8)) for i in range(5)]; motor('alpen',0,D['alpen'],-24,1.2)
-    motor('laster',0,D['laster'],-20,.5); rasen('laster',0,D['laster'],-8); g('laster',0,'407029',-26,1,D['laster'],1.3); g('laster',1.2,'402238',-20,0,.6,1.0); g('laster',s('laster',1)+.2,'418229',-26,.2,.3,2.6)
-    t1 = s('hafen',1); g('hafen',0,'425074',-25,1,D['hafen'],1.1); g('hafen',.25,'340606',-13,0,.55,.9); [g('hafen',.78+.16*q,'427390',-20,0,.3,1.1) for q in range(2)]; g('hafen',.95,'420716',-16,0,1.9,.8,an=.05,ab=.4); g('hafen',t1-.3,'402238',-18,0,.5,1.1); g('hafen',t1+.1,'426256',-22,.5,.5); ruckel('ham2'); g('ham2',0,'425074',-27,1,D['ham2'])
-    t1 = s('meer',1); g('meer',0,'425074',-19,.5,D['meer'],1.1,an=.03,ab=.1); motor('meer',0,D['meer'],-20,1.2); g('meer',0,'417752',-13,.4,1.4,.9,ab=.5); g('meer',t1-.25,'402238',-16,0,.5,1.0); g('meer',t1,'425074',-19,2,D['meer']-t1,1.6,an=.1,ab=.1); g('meer',1.6,'420716',-25,0,1.2,1.0,ab=.5,pan=-.5)
-    th = s('insel')+1.15; g('insel',0,'407029',-25,1,D['insel'],.7); motor('insel',0,th,-22,1.3); g('insel',max(0,th-.8),'340606',-14,0,.8,.8); g('insel',th,'332668',-7,0,.6,.55); g('insel',th,'435414',-12,0,1.0,.7); g('insel',th,'427390',-15,0,.5,.7); g('insel',th+.05,'402465',-14,1.0,1.1,.4,ab=.5); g('insel',th+1.2,'402465',-16,1.0,1.1,.4,ab=.5); g('insel',th,'417752',-16,.4,1.7,.7,ab=.5); g('insel',s('insel',1)+1.5,'332668',-14,0,.5,.6)
-    t1 = s('liege',1); [g(n,0,'425074',-31,1,D[n],1.2) for n in ('liege','pointe')]; [g('liege',q,'399453',-22,.4,.25,1.4) for q in np.arange(.2,t1-.5,.35)]; g('liege',t1+.05,'402238',-18,0,.5,1.3); g('liege',t1+.3,'426256',-22,.5,.9); g('liege',t1+1.15,'332668',-20,0,.3,1.4)
-    tw = s('pointe')+.55; [g('pointe',q,'426256',-24,.5,.14,1.4) for q in np.arange(.15,tw-.2,.17)]; g('pointe',tw,'402238',-12,0,.7,.9); g('pointe',tw+.02,'332668',-11,0,.5,.8); g('pointe',tw+.7,'418229',-22,.2,.4,2.4); g('pointe',s('pointe')+2.05,'332668',-12,0,.4,.9); lossatz()
+    def voegel(n, db=-33): g(n,0,'389742',db,0,D[n],loop=True,ab=.2)
+    def welle_(n, db=-22, a=0, t=1.0): g(n,a,'425074',db,.5,D[n]-a,t,an=.1,ab=.2)
+    def rueck(n, a, d=1.0): g(n,a,'340606',-17,0,.4,1.5); g(n,a+d-.06,'402238',-16,0,.35,1.5)
+    me = max(q[2] for q in P['saetze'] if q[0] == 'meer')-A['meer']
+    [g(n,0,'425074',-33,1,D[n],1.4) for n in ('sofa',)]; g('sofa',0,'426256',-30,.5,.4); g('sofa',s('sofa',1)-.06,'402238',-19,0,.4,1.4)
+    tf = s('sultan',1)-.08; tb = tf-.34; g('sultan',tb-.02,'427390',-10,0,.6); g('sultan',tb,'354095',-14,0,.5); g('sultan',tb,'182821',-15,0,.6); g('sultan',tb,'332668',-9,0,.5,.7); g('sultan',tf,'332668',-11,0,.5,.8); g('sultan',tf,'435414',-21,0,.8,.6); ding('sultan',tf+.62,-13); [g('sultan',tf+.7+.25*q,'406278',-25,0,.08,2.0) for q in range(3)]
+    tw = s('ort',1)+.95; g('ort',0,'425074',-34,1,D['ort'],1.4); g('ort',tw,'402238',-17,0,.3,1.6); ding('ort',tw+.55,-15); knopf_()
+    ti = s('haustuer',1)-.16; DROP = ti; voegel('haustuer'); motor('haustuer',0,ti,-22,1.2); turb('haustuer',0,D['haustuer'],-20,.8); g('haustuer',ti,'427390',-7); g('haustuer',ti,'332668',-6,0,.6,.5); g('haustuer',ti,'182821',-10,0,.6); g('haustuer',ti,'109359',-12,.95,.7); g('haustuer',ti+.05,'354095',-15); drift('haustuer',ti+.62,.55,-13); v8('haustuer',ti+.85,D['haustuer'],-13,3.0,1.1)
+    tb = s('buero')+.35; z1 = s('buero',1)-.06; g('buero',0,'319184',-33,2,D['buero'],ab=.2); drift('buero',max(0,tb-.65),.70,-10); v8('buero',0,tb,-17,3.0,.9); [g('buero',z1+q,'406278',-20,0,.1,.8) for q in (.1,.55)]; g('buero',z1+.05,'418229',-18,.2,.5,1.2); g('buero',s('buero',2)-.06,'402238',-18,0,.4,1.3); g('buero',s('buero',2)+.1,'332668',-14,0,.4,.8)
+    v8('los',0,D['los'],-13,4.0,1.1); turb('los',0,D['los'],-13,1.0); motor('los',0,D['los'],-22,1.5); g('los',s('los')+.9,'402238',-13,0,.5,.8); [g('los',q,'411841',-21,3.9,.6,1.5,pan=(-1)**i*.7,an=.1,ab=.3) for i,q in enumerate((.4,1.0,1.6,2.1)) if q < D['los']-.3]
+    t1,t2 = s('stau',1),s('stau',2); tb = t2+.05; g('stau',0,'386384',-27,0,tb,.6,loop=True,ab=.1); g('stau',.15,'411841',-22,3.2,.5,.9); rollt('stau',t1+.2,t1+1.0,-20); [g('stau',t1+.3+.33*q,'406278',-24,0,.1,1.4) for q in range(4)]; v8('stau',max(0,tb-1.0),min(D['stau'],tb+.5),-11,4.0,1.15); g('stau',tb-.06,'402238',-9,0,.7,.7); g('stau',tb,'340606',-13,0,.8,.8)
+    z2 = s('alpen',2)-.06; ta = s('alpen',2)+1.10; ti = ta+.60; g('alpen',0,'407029',-25,1,D['alpen'],.9); drift('alpen',0,.7,-17); rueck('alpen',z2); g('alpen',z2,'431478',-17,0,.95,1.1); g('alpen',z2+.95,'431478',-15,3.2,D['alpen']-z2-.95,1.25,an=.05,ab=.05); [(g('alpen',ti+.28*q,'427390',-13,0,.35,.8+.07*(q%3)),g('alpen',ti+.28*q+.1,'354095',-17,0,.3,.9)) for q in range(int(max(1,(D['alpen']-ti-.1)/.28)))]
+    z1 = s('tunnel',1)-.06; g('tunnel',0,'431478',-19,3.2,1.2,.9,ab=.5); g('tunnel',.1,'182821',-13,0,.6); g('tunnel',.1,'332668',-12,0,.6,.6); g('tunnel',0,'407029',-25,1,D['tunnel'],1.1); v8('tunnel',z1,D['tunnel'],-13,4.0,1.1); drift('tunnel',z1+.1,min(2.2,D['tunnel']-z1-.15),-13)
+    z1 = s('lawine')-.10; z2 = max(q[2] for q in P['saetze'] if q[0] == 'lawine')-A['lawine']+.12; g('lawine',0,'402465',-12,1.0,z1+.3,.5,an=.05,ab=.3); g('lawine',0,'332668',-10,0,.7,.45); g('lawine',.45,'332668',-7,0,.7,.45); g('lawine',.5,'435414',-14,0,1.0,.5); g('lawine',z1+.1,'407029',-25,1,D['lawine']-z1-.1); v8('lawine',z2,D['lawine'],-22,2,.8); ding('lawine',z2+.80,-14)
+    tb = .55; drift('hafen',0,.6,-12); v8('hafen',0,tb,-18,3.0,.9); welle_('hafen',-25); g('hafen',.7,'420716',-17,0,2.2,.9,an=.05,ab=.5); g('hafen',s('hafen',1)+.9,'414671',-22,pan=.4); ruckel('ham2'); welle_('ham2',-27)
+    z1 = me+1.10; welle_('meer',-28); rueck('meer',me+.06,1.05); turb('meer',me+.3,D['meer'],-9,1.0); g('meer',z1,'332668',-9,0,.6,.5); g('meer',z1,'417752',-12,.4,min(1.7,D['meer']-z1),1.0,ab=.3); welle_('meer',-17,z1,1.2)
+    z1,z2 = s('flug',1)-.06,s('flug',2)-.10; turb('flug',0,z1,-16,1.0); welle_('flug',-18,0,1.2); rueck('flug',z1); g('flug',z1+.1,'123003',-16,0,.8,1.2); v8('flug',z2,D['flug'],-11,4.0,1.25); g('flug',z2,'402238',-10,0,.8,.6); g('flug',z2+.5,'340606',-13,0,.8,.7); ding('flug',z2+.75,-16); g('flug',z2,'418385',-19,2,D['flug']-z2,1.2,ab=.1)
+    th = s('strand',1)+.22; welle_('strand',-28); lauf('strand',0,th,-15); g('strand',th,'332668',-10,0,.4,1.0); ding('strand',th+.02,-9); g('strand',th+.05,'418229',-16,.2,.5,2.2); g('strand',s('strand',2)+.35,'406278',-18,0,.2,1.2); g('strand',s('strand',2)+.4,'399453',-22,.4,.3,1.8)
+    welle_('ticket',-31); [(g('ticket',s('ticket',q)-.05,'402238',-18,0,.35,1.5),g('ticket',s('ticket',q)+.1,'332668',-12,0,.4,.8)) for q in (1,2)]
+    z1 = s('pointe',1)-.08; turb('pointe',0,z1,-9,1.0); g('pointe',.1,'402238',-11,0,.7,.6); g('pointe',.45,'417752',-14,.4,1.2,ab=.4); welle_('pointe',-27); [g('pointe',q,'406278',-24,0,.10,1.5) for q in np.arange(z1+.7,D['pointe']-.2,1.25)]; ding('pointe',s('pointe',2)+.55,-13); g('pointe',s('pointe',2)+.20,'332668',-12,0,.4,.9)
+    g('ende',0,'402238',-16,0,.6,.7); g('ende',.02,'332668',-14,0,.5,.7); g('ende',0,'319184',-32,2,D['ende'],ab=.2); v8('ende',.3,D['ende'],-22,2.0,.8); motor('ende',.3,D['ende'],-26,.8); lossatz()
 V, sr = sf.read(sys.argv[3]); V = np.interp(np.arange(N)*sr/R, np.arange(len(V)), V); V = pegel(V, -16.5); h = np.convolve(np.abs(V), np.ones(int(.12*R))/int(.12*R), 'same'); duck = 1-.42*np.clip(h/h.max()*6, 0, 1); O = S*duck[:,None]+V[:,None]
 if sys.argv[4] != '-':   # Musik: kräftiger Teil vorweg, dann Aufbau, Drop genau auf den ersten Schubs, danach Schleife ohne Loch
-    x = pegel(lade(sys.argv[4]), -20); dr = A['los']+DROP if D1 else A['alpen']+DROP if D2 else A['stuhl']+DROP if ZWEI else A['dach']+DROP if DREI else A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
+    x = pegel(lade(sys.argv[4]), -20); dr = A['los']+DROP if D1 else A['haustuer']+DROP if D2 else A['stuhl']+DROP if ZWEI else A['dach']+DROP if DREI else A['stoss']+.52; f = int(.35*R); teil = lambda a, b: x[int(a*R):int(b*R)].copy()
     def dran(o, n): o = o.copy(); n = n.copy(); o[-f:] *= np.linspace(1,0,f); o[-f:] += n[:f]*np.linspace(0,1,f); return np.concatenate([o, n[f:]])
     auf = 3.7; m = dran(teil(24,24+dr-auf+.35), teil(7.45-auf,55)); 
     while len(m) < N: m = dran(m, teil(7.45,55))
