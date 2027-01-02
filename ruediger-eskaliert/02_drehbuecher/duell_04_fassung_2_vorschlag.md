@@ -1,4 +1,4 @@
-# Duell 4: Die Lautstärke, Fassung 2 (Vorschlag für die PC-Version, wartet auf Freigabe)
+# Duell 4: Die Lautstärke, Fassung 2 (freigegeben, für die PC-Version)
 
 Eine durchgehende Nacht in einer Straße. Ziel: Rüdiger will schlafen. Etwa 70 Sekunden. R = „Das ham wa gleich.“
 22:00 bis 22:30 Uhr, ein Mond, warme Fenster, lila Licht vom BMW. Kamerakürzel siehe `01_serienbibel/kamera_und_look.md`.
