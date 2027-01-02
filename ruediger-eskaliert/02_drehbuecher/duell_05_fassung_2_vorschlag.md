@@ -1,4 +1,4 @@
-# Duell 5: Der TÜV, Fassung 2 (Vorschlag für die PC-Version, wartet auf Freigabe)
+# Duell 5: Der TÜV, Fassung 2 (freigegeben, für die PC-Version)
 
 Eine durchgehende Fahrt bis in die Prüfhalle. Ziel: die Plakette. Etwa 75 Sekunden. **Rüdiger gewinnt zum ersten Mal, 4 : 1.** R = „Das ham wa gleich.“
 16:45 bis 17:00 Uhr, ein Nachmittag, eine Sonne. Kamerakürzel siehe `01_serienbibel/kamera_und_look.md`.
