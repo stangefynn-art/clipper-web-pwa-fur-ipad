@@ -181,7 +181,7 @@ def lawine():
         n = schnitt_(t,z1,z2); c(0,9.4,t,0,0); HA.scale = (1,1,max(.001,rein(t,tl-.15,tl+.05))) if n == 0 else (1,1,1); R.ort(0,6.2 if n == 1 else 60,.62,0); R.K.rotation_euler = (.05,0,.55*sin(t*2.2)); R.strähne.rotation_euler = (.1*sin(t*9),0,0)
         for o,a,b_,p in BL: q = min(1.0,max(0,(t-.02-.35*p)/(tl-.1))); y = 27-(18.6+b_*2.2)*q; z = max(.3+.9*abs(a),(y-12)*.68+.9)+1.2*sin(pi*q*3+p*6)**2*(1-q); o.location = (a*(2.6+2.0*q)+b_*.6,y,z); o.rotation_euler = (9*q,a*5*q,0); o.scale = (1 if n == 0 else .001,)*3
         for o,a,h,p in WO: q = (t-.15-.5*p)/1.7; o.location = (a*(2.2+3.2*max(0,q)),max(6.5,24-19*min(1,max(0,q)*1.9))+h,1.0+2.5*h+2*max(0,q)); o.scale = (max(.001,(.6+1.9*q)*(1-q)**.5) if 0 < q < 1 and n < 1 else .001,)*3
-        b(-14+8*t,25.6,t,14,pi/2,0,0,7.95); b.innen(n == 2); b.haltung(0); b.F.mund(0,0,1); b.F.K.rotation_euler = (-.16,0,-.55*e(t,z2+.1,z2+.35)*(1-e(t,z2+.75,z2+1.0))); di(b.F,t,z2+.80,0,.45)
+        b(-14+8*t,25.6,t,14,pi/2,0,0,7.95 if n < 2 else 13.5); b.innen(n == 2); b.haltung(0); b.F.mund(0,0,1); b.F.K.rotation_euler = (-.16,0,-.55*e(t,z2+.1,z2+.35)*(1-e(t,z2+.75,z2+1.0))); di(b.F,t,z2+.80,0,.45)
         if n == 0: k(mix((-4.6,-4.2,1.4),(-4.4,-5.4,1.7),e(t,0,z1)), (.2,11.5,3.4), 23, 0, .008+.05*e(t,.3,tl), t)
         elif n == 1: k(mix((-.5,2.2,2.75),(-.35,2.9,2.70),e(t,z1,z2)), (0,6.2,2.46), 33, 0, .003, t)
         else: p_,z_ = b.innen(True,(-.50,-.96,-.36),(-.03,0,-.48)); k(mix(p_,z_,.14*e(t,z2,D)),z_,20,.02,.005,t)
@@ -214,7 +214,7 @@ def meer():
     return u
 def flug():
     """Rüdiger fährt übers Wasser. Dann hebt am Kai der BMW ab und fliegt über ihn weg."""
-    W = see(); c = Corsa(); tg,TF,fl = dachturbine(c); GI = Gischt(150,0); D = DA['flug']; s1 = satz('flug',1); z1 = satz('flug',1)-.06; z2 = satz('flug',2)-.10; b = Bmw(); AU = auspuff(b); k = Kam(25); di = Ding(); FJ = [jet(b.A,(x,1.5 if y else -1.5,.10),.16) for x in (-.8,.8) for y in (0,1)]; [setattr(o,'hide_render',False) for o in ()]; F = flaeche((0,0,0),(0,1,0),0,2,(1,.95,.9)); WK = [(kugel((0,0,0),1,dunst('flugwolke',(.95,.96,1.0),.16)),random.Random(i).uniform(-1,1),random.Random(i+5).random()) for i in range(16)]
+    W = see(); c = Corsa(); tg,TF,fl = dachturbine(c); GI = Gischt(150,0); D = DA['flug']; s1 = satz('flug',1); z1 = satz('flug',1)-.06; z2 = satz('flug',2)-.10; b = Bmw(); AU = auspuff(b); k = Kam(25); di = Ding(); F = flaeche((0,0,0),(0,1,0),0,2,(1,.95,.9))
     dz = rbdose()
     def u(t):
         n = schnitt_(t,z1,z2); W.location = (0,(-32*t)%4.0,0); h = .07*sin(t*7)+.05*sin(t*11.3); c(0,0,t,32,.03*sin(t*2),.05*sin(t*7+1)-.05,.04*sin(t*5),.10+h); TF.rotation_euler = (0,t*60,0); fl(t,1,3.4); GI(t); c.F.K.rotation_euler = (-.55*e(t,z2+.35,z2+.6),0,-.3*e(t,z2+.35,z2+.6)); c.F.strähne.rotation_euler = (.8+.2*sin(t*47),0,0); q = t-z2; yb = 20-31*max(0,q)/(D-z2); b(-1.5+.4*sin(t*2),yb if n == 2 else 0,t,0,.05*sin(t*2),-.10+.05*sin(t*3),.10*sin(t*2.4),(4.2+.35*sin(t*2.6)) if n == 2 else 30); AU(t,1,2.4); b.F.K.rotation_euler = (.10,0,.2); b.haltung(1); dz.location = (0,0,-9)
@@ -285,4 +285,9 @@ def parkplatz():
 def satz_ende(n): return max(b for m,a,b,_ in PLAN['saetze'] if m == n)-{m:a for m,a,b in PLAN['schnitt']}[n]
 BAU = {'sofa':sofa,'sultan':auftritt,'ort':ort,'knopf':nahe('knopf',(-1.0,-1.6,0),.05,0,lambda: [setattr(o,'location',(0,0,-9)) for o in wohn_()[2]]),'haustuer':haustuer,'buero':buero,'los':los,'stau':stau,'alpen':alpen,'tunnel':tunnel,'lawine':lawine,'hafen':hafen,'ham2':ham_innen(lambda: satz('ham2'),hafen_innen),'meer':meer,'flug':flug,'strand':strand,'ticket':ticket,'pointe':pointe,'ende':parkplatz,'ham3':nahe('ham3',(0,-2.6,0),.0,4,lambda: (parkplatz()(0),None),True)}
 SCHNITTE = [(n,a,b,BAU[n]) for n,a,b in PLAN['schnitt']]
+def licht_fest(name, f):
+    """Jede Szene bekommt ihr Licht passend zur eingeblendeten Uhrzeit, unabhängig davon, was vorher gebaut wurde."""
+    def g(): stadt.licht = abend if name in ('buero','los','stau','alpen') else TAGLICHT; return f()
+    return g
+SCHNITTE = [(n,a,b,licht_fest(n,f)) for n,a,b,f in SCHNITTE]
 if __name__ == '__main__': werkzeug.haupt(SCHNITTE)
