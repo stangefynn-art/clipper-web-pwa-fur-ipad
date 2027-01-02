@@ -1,4 +1,4 @@
-# Duell 1, Fassung 5 (Vorschlag für die PC-Version, wartet auf Freigabe)
+# Duell 1, Fassung 5 (Handlung freigegeben, für die PC-Version)
 
 Eine einzige Fahrt, ohne Ortssprung. Ziel: Rüdiger will seinen Spiegel zurück. Etwa 70 Sekunden. R = „Das ham wa gleich.“
 
@@ -24,3 +24,24 @@ Eine einzige Fahrt, ohne Ortssprung. Ziel: Rüdiger will seinen Spiegel zurück.
 | 18 | Geteiltes Bild, beide Gesichter. Der Fernseher zeigt Mallorca | Team Rüdiger oder Team Sultan? R |
 
 Mäher, Turbine und der fehlende Spiegel bleiben bis zum Schluss am Auto sichtbar. Ein Licht, ein Himmel.
+
+## Kameraplan (Vorschlag, Kürzel siehe `01_serienbibel/kamera_und_look.md`)
+
+| Nr | Kamera |
+|---|---|
+| 1 | K1 tief vor dem Corsa, der BMW wird im Hintergrund größer, reißt den Spiegel ab und zieht dicht an der Kamera vorbei (K5) |
+| 2 | K6 durch Sultans Seitenfenster, im Spiegel sieht man sein Gesicht |
+| 3 | K8 langsam auf Rüdigers Gesicht |
+| 4 | K3 seitlich mitfahrend, Gisela fährt von links nach rechts durchs Bild |
+| 5 | K3 seitlich, der Arm greift aus dem Fenster, Schwenk zurück zum Nachbarn |
+| 6 | K1 tief vor beiden, Rüdiger schließt auf, dann K6 von Auto zu Auto |
+| 7 | K4 im Halbkreis um den BMW, während Sultan draußen steht |
+| 8 | K7 von oben, Abzweig durch den Zaun und zurück auf die Straße in einer Aufnahme |
+| 9 | K9 ruhig stehend beim Mann mit Kaffee, beide Streifen schießen durch |
+| 10 | K9 stehend neben dem Blitzer, Foto, dann K6 zu Sultan |
+| 11, 12 | Hebel nah und hell, danach vier Außenkameras ohne Text: K2, K4, K1, K7 |
+| 13 | K3 seitlich, Hand greift den Spiegel, K8 Gesicht |
+| 14 | Blick in den Spiegel: Bremslichter. Schwenk nach vorne: Kurve |
+| 15 | K7 von oben für beide Wege, K9 im Wohnzimmer, die Wand bricht auf die Kamera zu |
+| 16, 17 | Ruhige, stehende Kamera. Nach 60 Sekunden Tempo wirkt die Ruhe |
+| 18 | Geteiltes Bild, schräg |
